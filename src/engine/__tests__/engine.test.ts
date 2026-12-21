@@ -240,6 +240,52 @@ describe("Assistente de Loja, Pool por Herói, Penalidade -50% e Inflação", ()
     expect(getRerollAdvice(3, 600, 800).allowReroll).toBe(false);
     expect(getRerollAdvice(3, 1200, 800).allowReroll).toBe(true);
   });
+
+  it("restringe must_buy quando item é inacessível ou quebra reserva de Vida Extra", () => {
+    const largoRoute = getRoutesForHero("largo")[0];
+
+    const affordableSafe = evaluateShopOffer({
+      offer: { itemId: "spell_prism", name: "Spell Prism", basePrice: 4600 },
+      heroId: "largo",
+      route: largoRoute,
+      currentGold: 6000,
+      chapter: 3,
+      extraLifeReserveGold: 800,
+    });
+    expect(affordableSafe.affordable).toBe(true);
+    expect(affordableSafe.breaksExtraLifeReserve).toBe(false);
+    expect(affordableSafe.buyNowAllowed).toBe(true);
+    expect(affordableSafe.holdReason).toBeNull();
+    expect(affordableSafe.verdict).toBe("must_buy");
+
+    const unaffordable = evaluateShopOffer({
+      offer: { itemId: "spell_prism", name: "Spell Prism", basePrice: 4600 },
+      heroId: "largo",
+      route: largoRoute,
+      currentGold: 1200,
+      chapter: 3,
+      extraLifeReserveGold: 800,
+    });
+    expect(unaffordable.affordable).toBe(false);
+    expect(unaffordable.buyNowAllowed).toBe(false);
+    expect(unaffordable.holdReason).toContain("Não comprar agora");
+    expect(unaffordable.verdict).not.toBe("must_buy");
+
+    const breaksReserve = evaluateShopOffer({
+      offer: { itemId: "spell_prism", name: "Spell Prism", basePrice: 4600 },
+      heroId: "largo",
+      route: largoRoute,
+      currentGold: 5000,
+      chapter: 3,
+      extraLifeReserveGold: 800,
+    });
+    expect(breaksReserve.affordable).toBe(true);
+    expect(breaksReserve.breaksExtraLifeReserve).toBe(true);
+    expect(breaksReserve.buyNowAllowed).toBe(false);
+    expect(breaksReserve.holdReason).toContain("Não comprar agora");
+    expect(breaksReserve.holdReason).toContain("reserva de Vida Extra");
+    expect(breaksReserve.verdict).not.toBe("must_buy");
+  });
 });
 
 describe("Avaliador Eldritch, Validação de Item Extra Charge e Chefe Cogliacci", () => {

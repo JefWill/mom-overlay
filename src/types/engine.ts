@@ -84,6 +84,11 @@ export interface ShopRecommendation {
   verdict: "must_buy" | "good_buy" | "component_bait" | "skip_warn_50" | "avoid";
   score: number;
   inflatedByGold: number;
+  effectivePrice: number;
+  affordable: boolean | null;
+  breaksExtraLifeReserve: boolean | null;
+  buyNowAllowed: boolean | null;
+  holdReason: string | null;
   reasons: string[];
   skipPenaltyWarning: string | null;
 }

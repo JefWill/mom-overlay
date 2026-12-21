@@ -125,6 +125,9 @@ export function evaluateShopOffer(params: {
   route?: RouteRecord | null;
   ownedInventoryItems?: string[];
   skippedItemIds?: string[];
+  currentGold?: number | null;
+  chapter?: 1 | 2 | 3 | null;
+  extraLifeReserveGold?: number | null;
 }): ShopRecommendation {
   const { offer, heroId, route } = params;
   const hero = getHeroById(heroId);
@@ -136,6 +139,9 @@ export function evaluateShopOffer(params: {
   const reasons: string[] = [];
   let score = 0;
 
+  const inflatedByGold = calculateAugmentPriceInflation(offer.preSocketedRarities);
+  const effectivePrice = offer.listedPrice ?? offer.basePrice + inflatedByGold;
+
   // 1. Filtro estrito de pool para Antiguidades finais
   if (antique && !antique.is_intermediate && hero && !hero.allowed_antiques.includes(antique.id)) {
     return {
@@ -145,6 +151,11 @@ export function evaluateShopOffer(params: {
       verdict: "avoid",
       score: -100,
       inflatedByGold: 0,
+      effectivePrice,
+      affordable: params.currentGold != null ? params.currentGold >= effectivePrice : null,
+      breaksExtraLifeReserve: null,
+      buyNowAllowed: false,
+      holdReason: "Fora do pool permitido do herói.",
       reasons: [
         `Fora do pool permitido de ${hero.name} (allowed_antiques). Nunca recomendar.`,
       ],
@@ -166,6 +177,16 @@ export function evaluateShopOffer(params: {
   if (isRouteTarget) {
     score += 50;
     reasons.push("Item prioritário da rota ativa.");
+  }
+
+  if (route && params.chapter != null && isRouteTarget) {
+    const inCurrentOrEarlier =
+      (params.chapter >= 1 && route.chapter_buy_order.chapter_1.map(normalizeItemId).includes(itemId)) ||
+      (params.chapter >= 2 && route.chapter_buy_order.chapter_2.map(normalizeItemId).includes(itemId)) ||
+      (params.chapter >= 3 && route.chapter_buy_order.chapter_3.map(normalizeItemId).includes(itemId));
+    if (!inCurrentOrEarlier) {
+      reasons.push(`Item previsto para capítulo posterior ao Capítulo ${params.chapter}.`);
+    }
   }
 
   // 2. Regra de Componentes: verifica se o item é componente de alguma Antiguidade alvo da rota
@@ -201,7 +222,6 @@ export function evaluateShopOffer(params: {
     reasons.push("Em promoção (SALE) — prioridade econômica alta.");
   }
 
-  const inflatedByGold = calculateAugmentPriceInflation(offer.preSocketedRarities);
   if (inflatedByGold > 0) {
     score -= inflatedByGold >= 800 ? 15 : 8;
     reasons.push(
@@ -226,6 +246,14 @@ export function evaluateShopOffer(params: {
     reasons.push("Marcado anteriormente como ignorado (-50% chance de reaparecer).");
   }
 
+  // 6. Restrições de acessibilidade e reserva de Vida Extra (sem recalibrar scores por chute)
+  const affordable =
+    params.currentGold != null ? params.currentGold >= effectivePrice : null;
+  const breaksExtraLifeReserve =
+    params.currentGold != null && params.extraLifeReserveGold != null && affordable
+      ? params.currentGold - effectivePrice < params.extraLifeReserveGold
+      : null;
+
   let verdict: ShopRecommendation["verdict"] = "avoid";
   if (isRouteTarget && score >= 45) {
     verdict = "must_buy";
@@ -237,6 +265,32 @@ export function evaluateShopOffer(params: {
     verdict = "skip_warn_50";
   }
 
+  let buyNowAllowed: boolean | null =
+    params.currentGold != null ? true : null;
+  let holdReason: string | null = null;
+
+  if (affordable === false && params.currentGold != null) {
+    const deficit = effectivePrice - params.currentGold;
+    buyNowAllowed = false;
+    holdReason = `Não comprar agora: inacessível (faltam ${deficit}g — ${params.currentGold}g / ${effectivePrice}g).`;
+    reasons.push(holdReason);
+    if (verdict === "must_buy") {
+      verdict = "good_buy";
+    }
+  } else if (
+    breaksExtraLifeReserve === true &&
+    params.currentGold != null &&
+    params.extraLifeReserveGold != null
+  ) {
+    const leftover = params.currentGold - effectivePrice;
+    buyNowAllowed = false;
+    holdReason = `Não comprar agora: compra quebraria a reserva de Vida Extra (sobrariam ${leftover}g < mínimo ${params.extraLifeReserveGold}g).`;
+    reasons.push(holdReason);
+    if (verdict === "must_buy") {
+      verdict = "good_buy";
+    }
+  }
+
   return {
     itemId,
     name: offer.name,
@@ -244,6 +298,11 @@ export function evaluateShopOffer(params: {
     verdict,
     score,
     inflatedByGold,
+    effectivePrice,
+    affordable,
+    breaksExtraLifeReserve,
+    buyNowAllowed,
+    holdReason,
     reasons,
     skipPenaltyWarning,
   };
