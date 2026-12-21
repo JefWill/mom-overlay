@@ -24,7 +24,8 @@ Os dados foram migrados para **Schema v2** separando catálogo determinístico (
   - `data/antiques.json` (Schema v2): **24 antiguidades** da união do slice reconciliadas com receitas, custos e `base_items` (42 componentes), mantendo `augment_slots: null` e `roles: null` (não publicados na fonte pública); **6 antiguidades** reais fora do slice preservadas como `unverified`. Snapshot integral do legado `7.42a` arquivado em `data/legacy/antiques-7.42a.snapshot.json`.
   - `data/souvenirs.json`: souvenirs observados nos 3 heróis (`scope: "unknown"`).
   - `data/items.json`: 14 itens normais visualmente inequívocos (`cost: null`, `has_active_cooldown: null`, `gsi_name: null`).
-  - `data/routes.json`: 3 builds empíricas (`Captain's Wheel`, `Stonehall Gauntlet`, `Training Scope`), preservando amostras arredondadas como texto aproximado (`"1.2k runs"`, `"1.3k runs"`, `"2.2k runs"` com `souvenir_runs_exact: null`).
+  - `data/routes.json`: 3 builds empíricas (`Captain's Wheel`, `Stonehall Gauntlet`, `Training Scope`), com **4/4 core items verificados** em cada uma (`watchers_gaze` na LC, `treads_of_ermacor` e `Concussive Grenade` no Sniper), preservando amostras arredondadas como texto aproximado (`"1.2k runs"`, `"1.3k runs"`, `"2.2k runs"` com `souvenir_runs_exact: null`).
+- **HUD Visual v2 (alpha UX):** faixa fixa sempre visível com retrato do herói, ouro, reserva de Vida Extra e ícones dos 4 core items + progresso `X/4`, receita visual inline em 1 clique, grade visual compacta de antiguidades e faixa **"Componentes Úteis Agora"** na aba `Loja`, janela redimensionada para `1366×768` (`344×670`) + **Modo Compacto** (`316×176`), normalização de aliases GSI reais (`item_vladmir`, `item_greater_crit`, `item_ultimate_scepter`, `item_dc_*`), preservação do último JSON GSI *in-game* redigido com botão **Copiar JSON** em `Config`, e limpeza do prefixo `\\?\` em caminhos exibidos.
 - **Demais 28 heróis:** mantidos em `heroes.json` de forma mínima e explícita como `unverified`, sem souvenirs, atributos, custos de desbloqueio ou antiguidades inventadas.
 
 ## Lacunas de Dados Abertas
@@ -36,9 +37,7 @@ Execute `npm run validate:data` para listar automaticamente as inconsistências 
 - **Heróis fora do slice:** 28 heróis sem souvenirs, sem build empírica e sem atributos verificados.
 - **`gsi_name` desconhecido:** `bex_and_bogg` e `largo` aguardam captura GSI ao vivo.
 - **Custos de itens normais:** todos os 14 itens em `data/items.json` estão com `cost: null` (sem fonte primária de preço no pacote).
-- **Ícones não verificados (`unverified_icon`):**
-  - `15-legion-commander-slide3.jpg row 2 (Stonehall Gauntlet), core item #1`
-  - `24-sniper-slide3.jpg row 4 (Training Scope), core item #2`
+- **Ícones não verificados (`unverified_icon`):** `0` restantes nos 3 heróis do slice (`watchers_gaze` e `treads_of_ermacor` fechados contra Slide 2 + `catalog.json`).
 - **Arquivos legados não reconciliados:** `augments.json` e `strange_exchange.json` continuam marcados como patch `"7.42a"` enquanto os arquivos v2 (`heroes`, `souvenirs`, `items`, `routes`, `antiques`) usam `"2026-12-09"`.
 - **Templates visuais (`F8`):** `templates/souvenirs`, `templates/antiques` e `templates/items` estão empacotados como recursos Tauri, porém ainda vazios.
 
