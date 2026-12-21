@@ -1,0 +1,206 @@
+{
+  "patch": "7.42a",
+  "rarity_price_surcharge": {
+    "common": 250,
+    "uncommon": 500,
+    "rare": 800,
+    "legendary": 1200,
+    "eldritch": 0
+  },
+  "item_support": [
+    {
+      "id": "item_base_stats",
+      "name": "Item Base Stats",
+      "category": "item_support",
+      "description": "Amplifica os atributos base do item onde está encaixado.",
+      "requires_active_cooldown": false,
+      "positioning_rule": null
+    },
+    {
+      "id": "item_active_ability",
+      "name": "Item Active Ability",
+      "category": "item_support",
+      "description": "Potencializa dano, cura ou duração da habilidade ativa do item.",
+      "requires_active_cooldown": true,
+      "positioning_rule": null
+    },
+    {
+      "id": "item_extra_charge",
+      "name": "Item Extra Charge",
+      "category": "item_support",
+      "description": "Adiciona +1 carga a itens com recarga ativa (ex.: Eul's, Blink, Greaves, Shiva's).",
+      "requires_active_cooldown": true,
+      "positioning_rule": "Nunca encaixar em itens puramente passivos ou sem recarga (ex.: Kaya & Sange, Daedalus, Heart, Apex)."
+    },
+    {
+      "id": "adjacent_amplifier",
+      "name": "Adjacent Amplifier",
+      "category": "item_support",
+      "description": "Amplifica os efeitos dos Augments posicionados diretamente acima e abaixo dele na coluna de sockets.",
+      "requires_active_cooldown": false,
+      "positioning_rule": "Posicione diretamente ACIMA ou ABAIXO do seu Augment principal de dano/CDR para maximizar o multiplicador."
+    }
+  ],
+  "socket_tools": [
+    {
+      "id": "augment_duplicator",
+      "name": "Augment Duplicator",
+      "category": "socket_tools",
+      "description": "Duplica um Augment de alto impacto (ex.: Lendário de skill principal ou Adjacent Amplifier)."
+    },
+    {
+      "id": "augment_extractor",
+      "name": "Augment Extractor",
+      "category": "socket_tools",
+      "description": "Remove um Augment valioso de um item antigo para transferir para uma Antiguidade com 6–8 sockets."
+    },
+    {
+      "id": "augment_upgrader",
+      "name": "Augment Upgrader",
+      "category": "socket_tools",
+      "description": "Eleva a raridade de um Augment existente (Comum → Incomum → Raro → Lendário)."
+    },
+    {
+      "id": "augment_cleanser",
+      "name": "Augment Cleanser",
+      "category": "socket_tools",
+      "description": "Remove um Augment Eldritch negativo travado no socket (alternativa à tática de comprar e descartar item)."
+    }
+  ],
+  "passive_or_no_cooldown_items": [
+    "kaya_and_sange",
+    "sange_and_yasha",
+    "kaya_and_yasha",
+    "trident",
+    "daedalus",
+    "crystalys",
+    "heart_of_tarrasque",
+    "skadi",
+    "desolator",
+    "stygian_desolator",
+    "butterfly",
+    "assault_cuirass",
+    "vambrace",
+    "apex",
+    "treads_of_ermacor",
+    "ballista",
+    "spell_prism",
+    "vermillion_robe",
+    "devils_will"
+  ],
+  "eldritch_modifiers": [
+    {
+      "id": "eldritch_minus_attack_damage",
+      "name": "-Attack Damage",
+      "category": "eldritch",
+      "penalty_type": "physical_damage",
+      "description": "Reduz dano de ataque físico base/bônus.",
+      "profile_severity": {
+        "magic": "acceptable",
+        "support": "acceptable",
+        "pure": "neutral",
+        "physical": "dangerous"
+      }
+    },
+    {
+      "id": "eldritch_minus_attack_speed",
+      "name": "-Attack Speed",
+      "category": "eldritch",
+      "penalty_type": "attack_speed",
+      "description": "Reduz velocidade de ataque.",
+      "profile_severity": {
+        "magic": "acceptable",
+        "support": "acceptable",
+        "pure": "neutral",
+        "physical": "dangerous"
+      }
+    },
+    {
+      "id": "eldritch_minus_spell_amp",
+      "name": "-Spell Amplification",
+      "category": "eldritch",
+      "penalty_type": "spell_amp",
+      "description": "Reduz amplificação mágica de habilidades.",
+      "profile_severity": {
+        "magic": "dangerous",
+        "support": "neutral",
+        "pure": "dangerous",
+        "physical": "acceptable"
+      }
+    },
+    {
+      "id": "eldritch_increased_cooldown",
+      "name": "+Cooldown Duration",
+      "category": "eldritch",
+      "penalty_type": "cdr",
+      "description": "Aumenta o tempo de recarga das habilidades.",
+      "profile_severity": {
+        "magic": "dangerous",
+        "support": "dangerous",
+        "pure": "dangerous",
+        "physical": "neutral"
+      }
+    },
+    {
+      "id": "eldritch_minus_max_hp",
+      "name": "-Max Health",
+      "category": "eldritch",
+      "penalty_type": "survivability",
+      "description": "Reduz vida máxima (alto risco nas rodas do Cogliacci e Encore).",
+      "profile_severity": {
+        "magic": "dangerous",
+        "support": "dangerous",
+        "pure": "dangerous",
+        "physical": "dangerous"
+      }
+    },
+    {
+      "id": "eldritch_minus_armor",
+      "name": "-Armor",
+      "category": "eldritch",
+      "penalty_type": "armor",
+      "description": "Reduz armadura física.",
+      "profile_severity": {
+        "magic": "neutral",
+        "support": "neutral",
+        "pure": "neutral",
+        "physical": "dangerous"
+      }
+    },
+    {
+      "id": "eldritch_minus_move_speed",
+      "name": "-Move Speed",
+      "category": "eldritch",
+      "penalty_type": "mobility",
+      "description": "Reduz velocidade de movimento (perigoso para esquivar rodas no 50% e 25% HP).",
+      "profile_severity": {
+        "magic": "dangerous",
+        "support": "dangerous",
+        "pure": "dangerous",
+        "physical": "dangerous"
+      }
+    },
+    {
+      "id": "eldritch_minus_mana_regen",
+      "name": "-Mana Regen",
+      "category": "eldritch",
+      "penalty_type": "mana",
+      "description": "Reduz regeneração de mana.",
+      "profile_severity": {
+        "magic": "neutral",
+        "support": "neutral",
+        "pure": "neutral",
+        "physical": "acceptable"
+      }
+    }
+  ],
+  "categories": [
+    "hero_skill",
+    "souvenir",
+    "item_support",
+    "socket_tools",
+    "eldritch",
+    "encounter",
+    "tarot"
+  ]
+}

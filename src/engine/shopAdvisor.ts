@@ -1,0 +1,250 @@
+import heroesDbRaw from "@data/heroes.json";
+import augmentsDbRaw from "@data/augments.json";
+import type {
+  AntiqueRecord,
+  AugmentRarity,
+  AugmentsDatabase,
+  HeroRecord,
+  HeroesDatabase,
+  RouteRecord,
+} from "@/types/data";
+import type { ScoredAntique, ShopOfferInput, ShopRecommendation } from "@/types/engine";
+import {
+  getAllAntiques,
+  getAllComponentIdsForAntique,
+  getAntiqueById,
+  normalizeItemId,
+} from "./recipes";
+
+const heroesDb = heroesDbRaw as HeroesDatabase;
+const augmentsDb = augmentsDbRaw as AugmentsDatabase;
+
+export function getAllHeroes(): HeroRecord[] {
+  return heroesDb.heroes;
+}
+
+export function getHeroById(heroId: string): HeroRecord | undefined {
+  return heroesDb.heroes.find((h) => h.id === heroId);
+}
+
+export function getHeroByGsiName(gsiName: string | null): HeroRecord | undefined {
+  if (!gsiName) return undefined;
+  const target = gsiName.trim().toLowerCase();
+  return heroesDb.heroes.find((h) => h.gsi_name.toLowerCase() === target);
+}
+
+/**
+ * Filtro obrigatório de pool: retorna APENAS Antiguidades permitidas para o herói,
+ * ordenadas por densidade de sockets por 1.000g (com bônus se pertencerem à rota ativa).
+ */
+export function getAllowedAntiquesRanked(
+  heroId: string,
+  route?: RouteRecord | null
+): ScoredAntique[] {
+  const hero = getHeroById(heroId);
+  if (!hero) return [];
+
+  const allowedSet = new Set(hero.allowed_antiques);
+  const routeItems = new Set<string>(
+    route
+      ? [
+          ...route.chapter_buy_order.chapter_1,
+          ...route.chapter_buy_order.chapter_2,
+          ...route.chapter_buy_order.chapter_3,
+        ].map(normalizeItemId)
+      : []
+  );
+
+  return getAllAntiques()
+    .filter((a) => !a.is_intermediate && allowedSet.has(a.id))
+    .map((antique) => ({
+      antique,
+      slotsPer1000Gold: Number(
+        ((antique.augment_slots / Math.max(1, antique.total_cost)) * 1000).toFixed(2)
+      ),
+      matchesRoute: routeItems.has(antique.id),
+    }))
+    .sort((a, b) => {
+      if (a.matchesRoute !== b.matchesRoute) return a.matchesRoute ? -1 : 1;
+      if (b.slotsPer1000Gold !== a.slotsPer1000Gold) {
+        return b.slotsPer1000Gold - a.slotsPer1000Gold;
+      }
+      return b.antique.augment_slots - a.antique.augment_slots;
+    });
+}
+
+/**
+ * Calcula inflação de preço causada por Augments pré-encaixados na vitrine da loja:
+ * Comum +250g, Incomum +500g, Raro +800g, Lendário +1.200g, Eldritch +0g.
+ */
+export function calculateAugmentPriceInflation(
+  rarities: AugmentRarity[] = []
+): number {
+  return rarities.reduce(
+    (sum, rarity) => sum + (augmentsDb.rarity_price_surcharge[rarity] ?? 0),
+    0
+  );
+}
+
+/**
+ * Disciplina de reroll por capítulo: desencoraja rerolls nos Capítulos 1–2.
+ */
+export function getRerollAdvice(chapter: 1 | 2 | 3, currentGold: number, extraLifeGold: number): {
+  allowReroll: boolean;
+  message: string;
+} {
+  if (chapter <= 2) {
+    return {
+      allowReroll: false,
+      message: `Capítulo ${chapter}: evite dar reroll na loja; guarde ouro para promoções (sale) e para o Capítulo 3.`,
+    };
+  }
+  if (currentGold < extraLifeGold) {
+    return {
+      allowReroll: false,
+      message: `Capítulo 3: segure rerolls até garantir a reserva de Vida Extra (${extraLifeGold}g).`,
+    };
+  }
+  return {
+    allowReroll: true,
+    message:
+      "Capítulo 3 com reserva de Vida Extra segura: reroll liberado para fechar Antiguidades finais ou peças-chave.",
+  };
+}
+
+/**
+ * Avalia uma oferta da loja aplicando todas as regras de RNG do Midway of Madness:
+ * 1. Filtro estrito de hero.allowed_antiques
+ * 2. Destaque de componentes base que aumentam a chance de rolar a Antiguidade alvo
+ * 3. Aviso de penalidade -50% ao ignorar item-chave sem possuir componente dele
+ * 4. Priorização de promoções (sale) e alerta de inflação por Augments pré-encaixados
+ */
+export function evaluateShopOffer(params: {
+  offer: ShopOfferInput;
+  heroId: string;
+  route?: RouteRecord | null;
+  ownedInventoryItems?: string[];
+  skippedItemIds?: string[];
+}): ShopRecommendation {
+  const { offer, heroId, route } = params;
+  const hero = getHeroById(heroId);
+  const itemId = normalizeItemId(offer.itemId);
+  const antique: AntiqueRecord | undefined = getAntiqueById(itemId);
+  const ownedSet = new Set((params.ownedInventoryItems ?? []).map(normalizeItemId));
+  const skippedSet = new Set((params.skippedItemIds ?? []).map(normalizeItemId));
+
+  const reasons: string[] = [];
+  let score = 0;
+
+  // 1. Filtro estrito de pool para Antiguidades finais
+  if (antique && !antique.is_intermediate && hero && !hero.allowed_antiques.includes(antique.id)) {
+    return {
+      itemId,
+      name: offer.name,
+      allowedForHero: false,
+      verdict: "avoid",
+      score: -100,
+      inflatedByGold: 0,
+      reasons: [
+        `Fora do pool permitido de ${hero.name} (allowed_antiques). Nunca recomendar.`,
+      ],
+      skipPenaltyWarning: null,
+    };
+  }
+
+  const routeTargetIds = new Set<string>(
+    route
+      ? [
+          ...route.chapter_buy_order.chapter_1,
+          ...route.chapter_buy_order.chapter_2,
+          ...route.chapter_buy_order.chapter_3,
+        ].map(normalizeItemId)
+      : []
+  );
+
+  const isRouteTarget = routeTargetIds.has(itemId);
+  if (isRouteTarget) {
+    score += 50;
+    reasons.push("Item prioritário da rota ativa.");
+  }
+
+  // 2. Regra de Componentes: verifica se o item é componente de alguma Antiguidade alvo da rota
+  const feedsTargetAntiques: string[] = [];
+  for (const targetId of routeTargetIds) {
+    const compSet = getAllComponentIdsForAntique(targetId);
+    if (compSet.has(itemId)) {
+      const targetAntique = getAntiqueById(targetId);
+      if (targetAntique) feedsTargetAntiques.push(targetAntique.name);
+    }
+  }
+  if (feedsTargetAntiques.length > 0 && !isRouteTarget) {
+    score += 35;
+    reasons.push(
+      `Componente de ${feedsTargetAntiques.join(", ")} — comprá-lo aumenta a chance de a loja rolar a Antiguidade alvo.`
+    );
+  }
+
+  // 3. Densidade de sockets
+  if (antique && antique.augment_slots >= 6) {
+    score += 20;
+    reasons.push(
+      `Alta densidade de sockets (${antique.augment_slots} slots • ${(
+        (antique.augment_slots / Math.max(1, antique.total_cost)) *
+        1000
+      ).toFixed(2)} slots/1k ouro).`
+    );
+  }
+
+  // 4. Promoções (sale) e inflação por Augments pré-encaixados
+  if (offer.onSale) {
+    score += 20;
+    reasons.push("Em promoção (SALE) — prioridade econômica alta.");
+  }
+
+  const inflatedByGold = calculateAugmentPriceInflation(offer.preSocketedRarities);
+  if (inflatedByGold > 0) {
+    score -= inflatedByGold >= 800 ? 15 : 8;
+    reasons.push(
+      `Preço inflacionado em +${inflatedByGold}g por Augment(s) pré-encaixado(s). Verifique se o Augment serve na sua rota.`
+    );
+  }
+
+  // 5. Penalidade -50% ao ignorar item-chave sem ter componente dele
+  let skipPenaltyWarning: string | null = null;
+  if (isRouteTarget && !ownedSet.has(itemId)) {
+    const componentsOfThisItem = getAllComponentIdsForAntique(itemId);
+    const ownsAnyComponent = Array.from(componentsOfThisItem).some((c) =>
+      ownedSet.has(c)
+    );
+    if (!ownsAnyComponent) {
+      skipPenaltyWarning =
+        "ALERTA -50% RNG: passar este item-chave sem possuir um componente dele reduz em 50% a chance de reaparecer na loja pelo resto da partida.";
+    }
+  }
+
+  if (skippedSet.has(itemId)) {
+    reasons.push("Marcado anteriormente como ignorado (-50% chance de reaparecer).");
+  }
+
+  let verdict: ShopRecommendation["verdict"] = "avoid";
+  if (isRouteTarget && score >= 45) {
+    verdict = "must_buy";
+  } else if (feedsTargetAntiques.length > 0) {
+    verdict = "component_bait";
+  } else if (score >= 20) {
+    verdict = "good_buy";
+  } else if (skipPenaltyWarning) {
+    verdict = "skip_warn_50";
+  }
+
+  return {
+    itemId,
+    name: offer.name,
+    allowedForHero: true,
+    verdict,
+    score,
+    inflatedByGold,
+    reasons,
+    skipPenaltyWarning,
+  };
+}

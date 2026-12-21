@@ -1,0 +1,259 @@
+{
+  "patch": "7.42a",
+  "routes": [
+    {
+      "id": "largo_feast_auto_stomp",
+      "hero_id": "largo",
+      "name": "Feast & Grow — Auto-Stomp W",
+      "starting_souvenir": "Feast & Grow",
+      "alternate_souvenirs": ["Perfect Rhythm"],
+      "damage_profile": "magic",
+      "chapter_buy_order": {
+        "chapter_1": ["arcane_boots", "voodoo_mask", "quickening_charm"],
+        "chapter_2": ["aghanims_scepter", "ristuls_devotion", "kaya_and_sange"],
+        "chapter_3": ["octarine_core", "guardian_greaves", "spell_prism", "trickster_cloak"]
+      },
+      "priority_augments": [
+        "Auto-Stomp W Cooldown & AoE",
+        "Adjacent Amplifier (acima/abaixo do W principal)",
+        "Item Extra Charge (Guardian Greaves / Eul's)"
+      ],
+      "boss_survival_items": ["trickster_cloak", "guardian_greaves", "blink_dagger", "euls_scepter"],
+      "synergy_notes": "Aghanim's + Ristul's Devotion + Octarine criam ciclo quase contínuo de Auto-Stomp W com spell lifesteal massivo. Trickster Cloak oferece 7 sockets e save confiável nas rodas.",
+      "souvenir_pivots": {
+        "Perfect Rhythm": "Priorize Spell Prism e Octarine ainda mais cedo no Capítulo 2 para manter stacks rítmicos sem queda durante a transição do Encore."
+      }
+    },
+    {
+      "id": "kunkka_torrent_fleet",
+      "hero_id": "kunkka",
+      "name": "Torrent Fleet — Captain's Wheel",
+      "starting_souvenir": "Captain's Wheel",
+      "alternate_souvenirs": ["Tiny Boat", "Tidebringer Cleave"],
+      "damage_profile": "magic",
+      "chapter_buy_order": {
+        "chapter_1": ["arcane_boots", "quickening_charm", "voodoo_mask"],
+        "chapter_2": ["aghanims_scepter", "octarine_core", "ristuls_devotion"],
+        "chapter_3": ["shivas_guard", "sabatons_of_mordiggian", "spell_prism"]
+      },
+      "priority_augments": [
+        "Torrent Storm / Ghostship Cooldown",
+        "Spell Amplification + Adjacent Amplifier",
+        "Item Extra Charge (Shiva's Guard / Eul's)"
+      ],
+      "boss_survival_items": ["sabatons_of_mordiggian", "euls_scepter", "blink_dagger"],
+      "synergy_notes": "Dano mágico contínuo da Torrent Storm derrete a alta armadura do Cogliacci (~3x mais eficiente que físico). Sabatons + Ristul's garantem sustain em Tier 4+.",
+      "souvenir_pivots": {
+        "Tiny Boat": "Acelere Aghanim's + Spell Prism para spam de Ghostship com redução de dano Rum permanente.",
+        "Tidebringer Cleave": "Migre o perfil para físico/híbrido com Daedalus e Stygian Desolator, mantendo Blink/Eul's para as rodas."
+      }
+    },
+    {
+      "id": "sniper_magic_assassinate",
+      "hero_id": "sniper",
+      "name": "Magic Assassinate — Training Scope",
+      "starting_souvenir": "Training Scope",
+      "alternate_souvenirs": ["Rapid Fire"],
+      "damage_profile": "magic",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "kaya", "quickening_charm"],
+        "chapter_2": ["aghanims_scepter", "kaya_and_sange", "treads_of_ermacor"],
+        "chapter_3": ["spell_prism", "hydras_breath", "daedalus"]
+      },
+      "priority_augments": [
+        "Assassinate Damage & Cooldown",
+        "Adjacent Amplifier no Treads of Ermacor (7 sockets)",
+        "Item Base Stats (Spell Prism / Treads)"
+      ],
+      "boss_survival_items": ["treads_of_ermacor", "blink_dagger", "euls_scepter"],
+      "synergy_notes": "Training Scope + Aghanim's transforma Assassinate em nuke mágico rápido e seguro à distância. Treads of Ermacor entrega 7 sockets de excelente custo-benefício.",
+      "souvenir_pivots": {
+        "Rapid Fire": "Priorize Hydra's Breath + Daedalus + Ballista no lugar de Kaya & Sange; evite Eldritch de -Attack Speed."
+      }
+    },
+    {
+      "id": "muerta_veil_harvest",
+      "hero_id": "muerta",
+      "name": "Veil Harvest — Pierce the Veil Magic",
+      "starting_souvenir": "Veil Harvest",
+      "alternate_souvenirs": ["Ricochet"],
+      "damage_profile": "magic",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "kaya", "voodoo_mask"],
+        "chapter_2": ["kaya_and_sange", "spell_prism", "vermillion_robe"],
+        "chapter_3": ["octarine_core", "trickster_cloak", "hydras_breath"]
+      },
+      "priority_augments": [
+        "Pierce the Veil Duration & Cooldown",
+        "Dead Shot / Gunslinger Proc",
+        "Adjacent Amplifier em Trickster Cloak (7 sockets)"
+      ],
+      "boss_survival_items": ["trickster_cloak", "euls_scepter", "blink_dagger"],
+      "synergy_notes": "Durante Pierce the Veil, todo ataque da Muerta vira dano mágico, ignorando a armadura absurda do Cogliacci e entregando DPS consistente no Encore.",
+      "souvenir_pivots": {
+        "Ricochet": "Adicione Treads of Ermacor e Daedalus para limpar ondas rapidamente, mantendo Spell Prism para uptime da ult no chefe."
+      }
+    },
+    {
+      "id": "legion_commander_stonehall",
+      "hero_id": "legion_commander",
+      "name": "Stonehall Army — Tibia Refresh",
+      "starting_souvenir": "Stonehall Army",
+      "alternate_souvenirs": ["Press the Advantage"],
+      "damage_profile": "physical",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "blade_mail", "quickening_charm"],
+        "chapter_2": ["aggrons_lucky_tibia", "sabatons_of_mordiggian", "blink_dagger"],
+        "chapter_3": ["octarine_core", "spell_prism", "arcanists_armor"]
+      },
+      "priority_augments": [
+        "Overwhelming Odds / Press the Attack CDR",
+        "Moment of Courage Proc & Lifesteal",
+        "Item Extra Charge (Blink Dagger / Blade Mail)"
+      ],
+      "boss_survival_items": ["blink_dagger", "sabatons_of_mordiggian", "arcanists_armor"],
+      "synergy_notes": "Aggron's Lucky Tibia + CDR multiplica resets de Press the Attack e Overwhelming Odds. Arcanist's Armor (7 sockets) segura dano mágico no Tier 4+.",
+      "souvenir_pivots": {
+        "Press the Advantage": "Foque em Press the Attack AoE + Ristul's Devotion para sustentar a equipe toda nas fases de Encore."
+      }
+    },
+    {
+      "id": "troll_warlord_whirling_trance",
+      "hero_id": "troll_warlord",
+      "name": "Extended Trance — Whirling Axes Low CD",
+      "starting_souvenir": "Extended Trance",
+      "alternate_souvenirs": ["Whirling Tempest"],
+      "damage_profile": "physical",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "quickening_charm", "morbid_mask"],
+        "chapter_2": ["aghanims_scepter", "spell_prism", "treads_of_ermacor"],
+        "chapter_3": ["octarine_core", "devils_will", "satanic"]
+      },
+      "priority_augments": [
+        "Whirling Axes Cooldown & Dispel",
+        "Battle Trance Duration",
+        "Adjacent Amplifier em Treads of Ermacor"
+      ],
+      "boss_survival_items": ["treads_of_ermacor", "euls_scepter", "blink_dagger"],
+      "synergy_notes": "Aghanim's + Spell Prism derrubam o CD de Whirling Axes para dispels constantes e uptime quase permanente de sobrevivência durante Battle Trance.",
+      "souvenir_pivots": {
+        "Whirling Tempest": "Priorize Kaya & Sange + Spell Prism para escalar o dano mágico dos machados contra a armadura do Cogliacci."
+      }
+    },
+    {
+      "id": "timbersaw_chakram_stack",
+      "hero_id": "timbersaw",
+      "name": "Chakram Stacking — Eul's 3-3 Tech",
+      "starting_souvenir": "Sawblade Overdrive",
+      "alternate_souvenirs": ["Reactive Fortress"],
+      "damage_profile": "pure",
+      "chapter_buy_order": {
+        "chapter_1": ["arcane_boots", "voodoo_mask", "quickening_charm"],
+        "chapter_2": ["kaya_and_sange", "euls_scepter", "ristuls_devotion"],
+        "chapter_3": ["octarine_core", "spell_prism", "arcanists_armor"]
+      },
+      "priority_augments": [
+        "Chakram Damage & Cooldown",
+        "Item Extra Charge no Eul's Scepter (+1 carga p/ estágio 3-3 e rodas)",
+        "Adjacent Amplifier no Arcanist's Armor (7 sockets)"
+      ],
+      "boss_survival_items": ["euls_scepter", "arcanists_armor", "ristuls_devotion"],
+      "synergy_notes": "Dano puro ignora tanto armadura quanto resistência mágica escalada do Tier 4+. Eul's com +1 carga salva o Timbersaw nos padrões duplos do 3-3 e nas rodas do chefe.",
+      "souvenir_pivots": {
+        "Reactive Fortress": "Priorize Sabatons of Mordiggian e Arcanist's Armor para tanquear ondas Eldritch em Tier 5+."
+      }
+    },
+    {
+      "id": "snapfire_spread_kisses",
+      "hero_id": "snapfire",
+      "name": "Spread Shooter — Autocannon Kisses",
+      "starting_souvenir": "Spread Shooter",
+      "alternate_souvenirs": ["Autocannon Kisses"],
+      "damage_profile": "magic",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "kaya", "quickening_charm"],
+        "chapter_2": ["kaya_and_sange", "spell_prism", "vermillion_robe"],
+        "chapter_3": ["octarine_core", "stygian_desolator", "trickster_cloak"]
+      },
+      "priority_augments": [
+        "Mortimer Kisses Glob Count & Damage",
+        "Lil' Shredder Armor Reduction",
+        "Adjacent Amplifier em Trickster Cloak"
+      ],
+      "boss_survival_items": ["trickster_cloak", "blink_dagger", "euls_scepter"],
+      "synergy_notes": "Spread Shooter reduz a armadura de chefes para o time todo enquanto Mortimer Kisses aplica alto dano mágico à distância segura.",
+      "souvenir_pivots": {
+        "Autocannon Kisses": "Acelere Vermillion Robe + Octarine + Spell Prism; ignore itens puramente físicos."
+      }
+    },
+    {
+      "id": "hoodwink_scurry_acorn",
+      "hero_id": "hoodwink",
+      "name": "Scurry Acorn Trees — Bandit's Net",
+      "starting_souvenir": "Scurry Grove",
+      "alternate_souvenirs": ["Bandit's Net"],
+      "damage_profile": "magic",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "quickening_charm", "kaya"],
+        "chapter_2": ["aghanims_scepter", "spell_prism", "slippers_of_the_abyss"],
+        "chapter_3": ["octarine_core", "hydras_breath", "trickster_cloak"]
+      },
+      "priority_augments": [
+        "Acorn Shot Bounces & Bushwhack Stun",
+        "Scurry Charges & Cooldown",
+        "Adjacent Amplifier em Slippers of the Abyss (6 sockets)"
+      ],
+      "boss_survival_items": ["slippers_of_the_abyss", "trickster_cloak", "euls_scepter"],
+      "synergy_notes": "Árvores do Acorn + Bushwhack controlam grupos Eldritch com segurança; alta mobilidade do Scurry facilita desviar das rodas sem depender só de Blink.",
+      "souvenir_pivots": {
+        "Bandit's Net": "Priorize Spell Prism + Octarine para encadear controle de área e dano mágico em ondas densas."
+      }
+    },
+    {
+      "id": "kez_shard_boss_stun",
+      "hero_id": "kez",
+      "name": "Kazurai Control — Shard Low-CD Stun",
+      "starting_souvenir": "Kazurai Mastery",
+      "alternate_souvenirs": ["Shodo Tempo"],
+      "damage_profile": "physical",
+      "chapter_buy_order": {
+        "chapter_1": ["boots_of_speed", "quickening_charm", "morbid_mask"],
+        "chapter_2": ["aghanims_shard", "treads_of_ermacor", "spell_prism"],
+        "chapter_3": ["octarine_core", "princes_knife", "devils_will"]
+      },
+      "priority_augments": [
+        "Falcon Rush / Grappling Claw Cooldown",
+        "Adjacent Amplifier em Prince's Knife (8 sockets)",
+        "Item Extra Charge (Blink / Eul's)"
+      ],
+      "boss_survival_items": ["treads_of_ermacor", "blink_dagger", "euls_scepter"],
+      "synergy_notes": "Aghanim's Shard com CDR alto permite interromper padrões perigosos do chefe repetidamente. Prince's Knife (8 sockets) oferece a maior densidade de sockets do jogo.",
+      "souvenir_pivots": {
+        "Shodo Tempo": "Foque em lifesteal com Devil's Will + Sabatons para sustentar dano contínuo em melee."
+      }
+    },
+    {
+      "id": "dawnbreaker_solar_wheels",
+      "hero_id": "dawnbreaker",
+      "name": "Solar Guardian — CDR & Wheel Heal",
+      "starting_souvenir": "Celestial Beacon",
+      "alternate_souvenirs": ["Starbreaker Impact"],
+      "damage_profile": "support",
+      "chapter_buy_order": {
+        "chapter_1": ["arcane_boots", "quickening_charm", "voodoo_mask"],
+        "chapter_2": ["aghanims_scepter", "guardian_greaves", "ristuls_devotion"],
+        "chapter_3": ["octarine_core", "spell_prism", "arcanists_armor"]
+      },
+      "priority_augments": [
+        "Solar Guardian Heal & Cooldown",
+        "Adjacent Amplifier em Arcanist's Armor (7 sockets)",
+        "Item Extra Charge (Guardian Greaves)"
+      ],
+      "boss_survival_items": ["arcanists_armor", "guardian_greaves", "euls_scepter"],
+      "synergy_notes": "Aghanim's + Octarine + Spell Prism permitem usar Solar Guardian para curar e reposicionar aliados durante as fases de rodas (50% e 25% HP) do Cogliacci.",
+      "souvenir_pivots": {
+        "Starbreaker Impact": "Troque Guardian Greaves por Sabatons of Mordiggian + Kaya & Sange para escalar dano de área."
+      }
+    }
+  ]
+}

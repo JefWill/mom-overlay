@@ -1,0 +1,652 @@
+{
+  "patch": "7.42a",
+  "total_nodes": 64,
+  "total_points": 146,
+  "cogs_formula": {
+    "base": 20,
+    "per_point_step": 2,
+    "expression": "20 + 2p"
+  },
+  "tracks": [
+    {
+      "id": "power",
+      "name": "Power",
+      "description": "Dano base, atributos primários e escalonamento geral.",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "power_1",
+          "track_id": "power",
+          "rank": 1,
+          "name": "Power 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 1"
+        },
+        {
+          "id": "power_2",
+          "track_id": "power",
+          "rank": 2,
+          "name": "Power 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 2"
+        },
+        {
+          "id": "power_3",
+          "track_id": "power",
+          "rank": 3,
+          "name": "Power 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 3"
+        },
+        {
+          "id": "power_4",
+          "track_id": "power",
+          "rank": 4,
+          "name": "Power 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 4"
+        },
+        {
+          "id": "power_5",
+          "track_id": "power",
+          "rank": 5,
+          "name": "Power 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 5"
+        },
+        {
+          "id": "power_6",
+          "track_id": "power",
+          "rank": 6,
+          "name": "Power 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 6"
+        },
+        {
+          "id": "power_7",
+          "track_id": "power",
+          "rank": 7,
+          "name": "Power 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Power nível 7"
+        },
+        {
+          "id": "power_8",
+          "track_id": "power",
+          "rank": 8,
+          "name": "Power 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Power nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "name": "Resources",
+      "description": "Ouro inicial, ganho por estágio e reserva econômica.",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "resources_1",
+          "track_id": "resources",
+          "rank": 1,
+          "name": "Resources 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 1"
+        },
+        {
+          "id": "resources_2",
+          "track_id": "resources",
+          "rank": 2,
+          "name": "Resources 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 2"
+        },
+        {
+          "id": "resources_3",
+          "track_id": "resources",
+          "rank": 3,
+          "name": "Resources 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 3"
+        },
+        {
+          "id": "resources_4",
+          "track_id": "resources",
+          "rank": 4,
+          "name": "Resources 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 4"
+        },
+        {
+          "id": "resources_5",
+          "track_id": "resources",
+          "rank": 5,
+          "name": "Resources 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 5"
+        },
+        {
+          "id": "resources_6",
+          "track_id": "resources",
+          "rank": 6,
+          "name": "Resources 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 6"
+        },
+        {
+          "id": "resources_7",
+          "track_id": "resources",
+          "rank": 7,
+          "name": "Resources 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Resources nível 7"
+        },
+        {
+          "id": "resources_8",
+          "track_id": "resources",
+          "rank": 8,
+          "name": "Resources 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Resources nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "name": "Attack",
+      "description": "Velocidade de ataque, crítico e dano físico.",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "attack_1",
+          "track_id": "attack",
+          "rank": 1,
+          "name": "Attack 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 1"
+        },
+        {
+          "id": "attack_2",
+          "track_id": "attack",
+          "rank": 2,
+          "name": "Attack 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 2"
+        },
+        {
+          "id": "attack_3",
+          "track_id": "attack",
+          "rank": 3,
+          "name": "Attack 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 3"
+        },
+        {
+          "id": "attack_4",
+          "track_id": "attack",
+          "rank": 4,
+          "name": "Attack 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 4"
+        },
+        {
+          "id": "attack_5",
+          "track_id": "attack",
+          "rank": 5,
+          "name": "Attack 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 5"
+        },
+        {
+          "id": "attack_6",
+          "track_id": "attack",
+          "rank": 6,
+          "name": "Attack 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 6"
+        },
+        {
+          "id": "attack_7",
+          "track_id": "attack",
+          "rank": 7,
+          "name": "Attack 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Attack nível 7"
+        },
+        {
+          "id": "attack_8",
+          "track_id": "attack",
+          "rank": 8,
+          "name": "Attack 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Attack nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "spells",
+      "name": "Spells",
+      "description": "Amplificação mágica, CDR e mana para rotas caster.",
+      "total_cost": 20,
+      "nodes": [
+        {
+          "id": "spells_1",
+          "track_id": "spells",
+          "rank": 1,
+          "name": "Spells 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 1"
+        },
+        {
+          "id": "spells_2",
+          "track_id": "spells",
+          "rank": 2,
+          "name": "Spells 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 2"
+        },
+        {
+          "id": "spells_3",
+          "track_id": "spells",
+          "rank": 3,
+          "name": "Spells 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 3"
+        },
+        {
+          "id": "spells_4",
+          "track_id": "spells",
+          "rank": 4,
+          "name": "Spells 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 4"
+        },
+        {
+          "id": "spells_5",
+          "track_id": "spells",
+          "rank": 5,
+          "name": "Spells 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 5"
+        },
+        {
+          "id": "spells_6",
+          "track_id": "spells",
+          "rank": 6,
+          "name": "Spells 6",
+          "cost": 4,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 6"
+        },
+        {
+          "id": "spells_7",
+          "track_id": "spells",
+          "rank": 7,
+          "name": "Spells 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Spells nível 7"
+        },
+        {
+          "id": "spells_8",
+          "track_id": "spells",
+          "rank": 8,
+          "name": "Spells 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Spells nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "survival",
+      "name": "Survival",
+      "description": "HP máximo, armadura, resistência mágica e vidas extras.",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "survival_1",
+          "track_id": "survival",
+          "rank": 1,
+          "name": "Survival 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 1"
+        },
+        {
+          "id": "survival_2",
+          "track_id": "survival",
+          "rank": 2,
+          "name": "Survival 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 2"
+        },
+        {
+          "id": "survival_3",
+          "track_id": "survival",
+          "rank": 3,
+          "name": "Survival 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 3"
+        },
+        {
+          "id": "survival_4",
+          "track_id": "survival",
+          "rank": 4,
+          "name": "Survival 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 4"
+        },
+        {
+          "id": "survival_5",
+          "track_id": "survival",
+          "rank": 5,
+          "name": "Survival 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 5"
+        },
+        {
+          "id": "survival_6",
+          "track_id": "survival",
+          "rank": 6,
+          "name": "Survival 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 6"
+        },
+        {
+          "id": "survival_7",
+          "track_id": "survival",
+          "rank": 7,
+          "name": "Survival 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Survival nível 7"
+        },
+        {
+          "id": "survival_8",
+          "track_id": "survival",
+          "rank": 8,
+          "name": "Survival 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Survival nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "Shop",
+      "description": "Slots extras na loja, raridade de Antiguidades e qualidade de oferta.",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "shop_1",
+          "track_id": "shop",
+          "rank": 1,
+          "name": "Shop 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 1"
+        },
+        {
+          "id": "shop_2",
+          "track_id": "shop",
+          "rank": 2,
+          "name": "Shop 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 2"
+        },
+        {
+          "id": "shop_3",
+          "track_id": "shop",
+          "rank": 3,
+          "name": "Shop 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 3"
+        },
+        {
+          "id": "shop_4",
+          "track_id": "shop",
+          "rank": 4,
+          "name": "Shop 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 4"
+        },
+        {
+          "id": "shop_5",
+          "track_id": "shop",
+          "rank": 5,
+          "name": "Shop 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 5"
+        },
+        {
+          "id": "shop_6",
+          "track_id": "shop",
+          "rank": 6,
+          "name": "Shop 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 6"
+        },
+        {
+          "id": "shop_7",
+          "track_id": "shop",
+          "rank": 7,
+          "name": "Shop 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Shop nível 7"
+        },
+        {
+          "id": "shop_8",
+          "track_id": "shop",
+          "rank": 8,
+          "name": "Shop 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Shop nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "discounts",
+      "name": "Discounts",
+      "description": "Descontos em itens, promoções (sale) e rerolls mais baratos.",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "discounts_1",
+          "track_id": "discounts",
+          "rank": 1,
+          "name": "Discounts 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 1"
+        },
+        {
+          "id": "discounts_2",
+          "track_id": "discounts",
+          "rank": 2,
+          "name": "Discounts 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 2"
+        },
+        {
+          "id": "discounts_3",
+          "track_id": "discounts",
+          "rank": 3,
+          "name": "Discounts 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 3"
+        },
+        {
+          "id": "discounts_4",
+          "track_id": "discounts",
+          "rank": 4,
+          "name": "Discounts 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 4"
+        },
+        {
+          "id": "discounts_5",
+          "track_id": "discounts",
+          "rank": 5,
+          "name": "Discounts 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 5"
+        },
+        {
+          "id": "discounts_6",
+          "track_id": "discounts",
+          "rank": 6,
+          "name": "Discounts 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 6"
+        },
+        {
+          "id": "discounts_7",
+          "track_id": "discounts",
+          "rank": 7,
+          "name": "Discounts 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Discounts nível 7"
+        },
+        {
+          "id": "discounts_8",
+          "track_id": "discounts",
+          "rank": 8,
+          "name": "Discounts 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Discounts nível 8 — Capstone de alto impacto"
+        }
+      ]
+    },
+    {
+      "id": "fortune",
+      "name": "Fortune",
+      "description": "Atributo Luck (cuidado: >4 inflaciona preços na loja sem aumentar a chance base de 1% de Lendários).",
+      "total_cost": 18,
+      "nodes": [
+        {
+          "id": "fortune_1",
+          "track_id": "fortune",
+          "rank": 1,
+          "name": "Fortune 1",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 1"
+        },
+        {
+          "id": "fortune_2",
+          "track_id": "fortune",
+          "rank": 2,
+          "name": "Fortune 2",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 2"
+        },
+        {
+          "id": "fortune_3",
+          "track_id": "fortune",
+          "rank": 3,
+          "name": "Fortune 3",
+          "cost": 1,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 3"
+        },
+        {
+          "id": "fortune_4",
+          "track_id": "fortune",
+          "rank": 4,
+          "name": "Fortune 4",
+          "cost": 3,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 4"
+        },
+        {
+          "id": "fortune_5",
+          "track_id": "fortune",
+          "rank": 5,
+          "name": "Fortune 5",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 5"
+        },
+        {
+          "id": "fortune_6",
+          "track_id": "fortune",
+          "rank": 6,
+          "name": "Fortune 6",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 6"
+        },
+        {
+          "id": "fortune_7",
+          "track_id": "fortune",
+          "rank": 7,
+          "name": "Fortune 7",
+          "cost": 2,
+          "is_capstone": false,
+          "effect": "Bônus de Fortune nível 7"
+        },
+        {
+          "id": "fortune_8",
+          "track_id": "fortune",
+          "rank": 8,
+          "name": "Fortune 8 (Capstone)",
+          "cost": 6,
+          "is_capstone": true,
+          "effect": "Bônus de Fortune nível 8 — Capstone de alto impacto"
+        }
+      ]
+    }
+  ]
+}
