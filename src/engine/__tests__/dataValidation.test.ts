@@ -36,17 +36,31 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
     expect(report.hardErrors).toEqual([]);
     expect(report.summary.canonicalHeroCount).toBe(31);
     expect(report.summary.verifiedSliceHeroes).toEqual([
+      "arc_warden",
+      "axe",
+      "crystal_maiden",
+      "dark_seer",
+      "dawnbreaker",
+      "dazzle",
+      "gyrocopter",
       "kunkka",
       "legion_commander",
       "sniper",
     ]);
-    expect(report.summary.unverifiedHeroes).toHaveLength(28);
+    expect(report.summary.unverifiedHeroes).toHaveLength(21);
     expect(report.summary.verifiedAntiquePoolHeroes).toEqual([
+      "arc_warden",
+      "axe",
+      "crystal_maiden",
+      "dark_seer",
+      "dawnbreaker",
+      "dazzle",
+      "gyrocopter",
       "kunkka",
       "legion_commander",
       "sniper",
     ]);
-    expect(report.summary.heroesWithUnverifiedAntiquePool).toHaveLength(28);
+    expect(report.summary.heroesWithUnverifiedAntiquePool).toHaveLength(21);
     expect(report.summary.reconciledAntiquesCount).toBe(31);
     expect(report.summary.unverifiedAntiques).toHaveLength(0);
     expect(report.summary.antiquesMissingSlotsOrRoles).toHaveLength(31);

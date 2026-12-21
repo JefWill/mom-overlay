@@ -36,14 +36,33 @@ const EXPECTED_ITEMS: Record<
   stygian_desolator: { gsi_name: "item_dc_stygian_desolator", cost: 5700, has_active_cooldown: null },
   armlet: { gsi_name: "item_armlet", cost: 2500, has_active_cooldown: null },
   hurricane_pike: { gsi_name: "item_hurricane_pike", cost: 4550, has_active_cooldown: true },
+  aghanims_shard: { gsi_name: "item_aghanims_shard", cost: 1400, has_active_cooldown: null },
+  arcane_blink: { gsi_name: "item_arcane_blink", cost: 6800, has_active_cooldown: true },
+  berserkers_sabatons: { gsi_name: "item_berserkers_sabatons", cost: 5950, has_active_cooldown: null },
+  black_king_bar: { gsi_name: "item_black_king_bar", cost: 4050, has_active_cooldown: true },
+  bloodstone: { gsi_name: "item_bloodstone", cost: 4700, has_active_cooldown: true },
+  caduceus: { gsi_name: "item_caduceus", cost: 5400, has_active_cooldown: true },
+  crellas_crozier: { gsi_name: "item_crellas_crozier", cost: 4800, has_active_cooldown: true },
+  boots_of_bearing: { gsi_name: "item_dc_boots_of_bearing", cost: 4225, has_active_cooldown: true },
+  guardian_greaves: { gsi_name: "item_guardian_greaves", cost: 4350, has_active_cooldown: true },
+  gleipnir: { gsi_name: "item_gungir", cost: 4650, has_active_cooldown: true },
+  harpoon: { gsi_name: "item_harpoon", cost: 4700, has_active_cooldown: true },
+  hydras_breath: { gsi_name: "item_hydras_breath", cost: 5900, has_active_cooldown: null },
+  manta_style: { gsi_name: "item_manta", cost: 4550, has_active_cooldown: true },
+  moon_shard: { gsi_name: "item_moon_shard", cost: 4000, has_active_cooldown: null },
+  overwhelming_blink: { gsi_name: "item_overwhelming_blink", cost: 6800, has_active_cooldown: true },
+  ristuls_devotion: { gsi_name: "item_ristuls_devotion", cost: 3800, has_active_cooldown: null },
+  starforge: { gsi_name: "item_starforge", cost: 6000, has_active_cooldown: true },
+  swift_blink: { gsi_name: "item_swift_blink", cost: 6800, has_active_cooldown: true },
+  wind_waker: { gsi_name: "item_wind_waker", cost: 6800, has_active_cooldown: true },
 };
 
 describe("Catálogo de itens reconciliado (items.json + itemCosts.ts)", () => {
   const itemsDb = itemsDbRaw as ItemsDatabase;
   const augmentsDb = augmentsDbRaw as AugmentsDatabase;
 
-  it("contém 21 itens com gsi_name, cost e has_active_cooldown fiéis ao catalog.json", () => {
-    expect(itemsDb.items).toHaveLength(21);
+  it("contém 40 itens com gsi_name, cost e has_active_cooldown fiéis ao catalog.json", () => {
+    expect(itemsDb.items).toHaveLength(40);
 
     for (const item of itemsDb.items) {
       const expected = EXPECTED_ITEMS[item.id];

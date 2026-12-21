@@ -55,19 +55,30 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     expect(getHeroById("legion_commander")?.allowed_antiques_count_observed).toBe(17);
     expect(getHeroById("sniper")?.allowed_antiques_count_observed).toBe(18);
 
-    // Os 3 heróis do slice agora possuem pools allowed_antiques nominalmente verificados
-    for (const id of ["kunkka", "legion_commander", "sniper"]) {
+    // Os 10 heróis verificados (slice + Lote 1) possuem pools allowed_antiques nominalmente verificados
+    for (const id of [
+      "arc_warden",
+      "axe",
+      "crystal_maiden",
+      "dark_seer",
+      "dawnbreaker",
+      "dazzle",
+      "gyrocopter",
+      "kunkka",
+      "legion_commander",
+      "sniper",
+    ]) {
       const hero = getHeroById(id)!;
       expect(hero.allowed_antiques_status).toBe("verified");
       expect(hero.allowed_antiques).toHaveLength(hero.allowed_antiques_count_observed!);
       expect(isHeroAntiquePoolVerified(hero)).toBe(true);
     }
 
-    // Os 28 heróis fora do slice permanecem unverified sem souvenirs/pools inventados
+    // Os 21 heróis ainda fora do slice/Lote 1 permanecem unverified sem souvenirs/pools inventados
     const unverified = heroes.filter(
       (h) => h.provenance.verification_status === "unverified"
     );
-    expect(unverified).toHaveLength(28);
+    expect(unverified).toHaveLength(21);
     for (const h of unverified) {
       expect(h.allowed_antiques).toBeNull();
       expect(h.allowed_antiques_status).toBe("unverified");
@@ -85,7 +96,7 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     expect(souvenirs.every((s) => s.scope === "unknown")).toBe(true);
 
     const items = getAllCatalogItems();
-    expect(items.length).toBe(21);
+    expect(items.length).toBe(40);
     expect(items.every((i) => i.cost !== null)).toBe(true);
 
     const routes = getAllRoutes();
@@ -278,12 +289,12 @@ describe("Assistente de Loja: Pools Verificados, Pool Não Verificado, Penalidad
     expect(forbiddenForSniper.verdict).toBe("avoid");
   });
 
-  it("não bloqueia antiguidades silenciosamente nos 28 heróis unverified", () => {
-    expect(getAllowedAntiquesRanked("axe", null)).toEqual([]);
+  it("não bloqueia antiguidades silenciosamente nos 21 heróis unverified", () => {
+    expect(getAllowedAntiquesRanked("hoodwink", null)).toEqual([]);
 
     const offerEval = evaluateShopOffer({
       offer: { itemId: "spell_prism", name: "Spell Prism", basePrice: 5400 },
-      heroId: "axe",
+      heroId: "hoodwink",
       route: null,
     });
     expect(offerEval.allowedForHero).toBeNull();

@@ -18,7 +18,7 @@
       "imagens/24-sniper-slide3.jpg",
       "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
     ],
-    "notes": "Roster de 31 heróis reconciliado com o pacote; 12 heróis fantasmas removidos. Vertical slice (Kunkka, Legion Commander e Sniper) possui souvenirs verificados e allowed_antiques nominalmente verificado (15, 17 e 18 após recontagem ampliada de 8 colunas/linha no Slide 2). Os outros 28 heróis permanecem mínimos e unverified."
+    "notes": "Roster de 31 heróis reconciliado com o pacote; 12 heróis fantasmas removidos. 10 heróis com allowed_antiques nominalmente verificado (slice: Kunkka 15, Legion Commander 17, Sniper 18; Lote 1: Arc Warden 16, Axe 16, Crystal Maiden 15, Dark Seer 16, Dawnbreaker 18, Dazzle 16, Gyrocopter 16). Os outros 21 heróis permanecem mínimos e unverified."
   },
   "heroes": [
     {
@@ -30,21 +30,57 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "ballista",
+        "book_of_the_dead",
+        "enchanted_quiver",
+        "fairys_trinket",
+        "force_boots",
+        "khanda",
+        "paladin_sword",
+        "princes_knife",
+        "quickening_charm",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "trident",
+        "vambrace",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "gatling_core",
+        "flux_capacitor",
+        "double_bubble",
+        "blastfire_wraith",
+        "attunement_core",
+        "flightless_tachi",
+        "slyraks_heart",
+        "shodo_tanto",
+        "lightning_generals_hat",
+        "ball_of_light",
+        "ultimyr_hellchains",
+        "kings_pincer",
+        "side_gunner",
+        "frostburn_skull",
+        "old_pebble",
+        "keen_beacon"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/01-arc-warden-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 12 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/01-arc-warden-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
@@ -56,21 +92,57 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "elven_tunic",
+        "fairys_trinket",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "penta_edged_sword",
+        "quickening_charm",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "oyo_malt_draught",
+        "fundamental_threads",
+        "trample_claws",
+        "slom_whistle",
+        "veil_of_avernus",
+        "old_pebble",
+        "raging_rotor",
+        "bloody_banner",
+        "executioners_whetstone",
+        "bloody_stew",
+        "aziyog_scythe",
+        "rigwarls_backplate",
+        "fishing_pole",
+        "shadow_priests_chasuble",
+        "calming_mask",
+        "nothl_spear"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/02-axe-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 12 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/02-axe-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
@@ -110,21 +182,56 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "book_of_the_dead",
+        "devils_will",
+        "fairys_trinket",
+        "force_boots",
+        "keen_optic",
+        "paladin_sword",
+        "quickening_charm",
+        "spell_prism",
+        "telescope",
+        "timeless_relic",
+        "trickster_cloak",
+        "vambrace",
+        "wand_of_the_brine"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 15,
+      "known_souvenir_ids": [
+        "claszureme_cloak",
+        "gorgons_gem",
+        "stormcrafters_armor",
+        "chaotic_sacrifice",
+        "frostburn_skull",
+        "frosty_locket",
+        "miniature_igloo",
+        "chilling_cane",
+        "arctic_coat",
+        "voodoo_staff",
+        "ball_of_light",
+        "staff_of_the_scion",
+        "bright_feather",
+        "calming_mask",
+        "grand_magus_staff",
+        "frogling_bell"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/04-crystal-maiden-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (15 = 11 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/04-crystal-maiden-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
@@ -136,21 +243,57 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "book_of_the_dead",
+        "fairys_trinket",
+        "force_boots",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "quickening_charm",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "trickster_cloak",
+        "vambrace",
+        "wand_of_the_brine"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "oyo_malt_draught",
+        "stormcrafters_armor",
+        "trample_claws",
+        "chaotic_sacrifice",
+        "aiushthas_pendant",
+        "damathryx_belt",
+        "quantum_knuckles",
+        "ishkafels_kaleidoscope",
+        "pocket_mirror",
+        "frostburn_skull",
+        "ball_of_light",
+        "staff_of_the_scion",
+        "olympian_gauntlets",
+        "veil_of_avernus",
+        "axe_souvenir",
+        "explosive_boots"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/05-dark-seer-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 13 finais do catálogo + 3 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/05-dark-seer-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
@@ -162,21 +305,59 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "elven_tunic",
+        "fairys_trinket",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "penta_edged_sword",
+        "quickening_charm",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe",
+        "vindicators_axe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 18,
+      "known_souvenir_ids": [
+        "gleaming_hammer",
+        "pulsar_explosion",
+        "solar_battery",
+        "oyo_malt_draught",
+        "fundamental_threads",
+        "trample_claws",
+        "slom_whistle",
+        "veil_of_avernus",
+        "old_pebble",
+        "aziyog_scythe",
+        "rigwarls_backplate",
+        "shadow_priests_chasuble",
+        "axe_souvenir",
+        "nishai_totem",
+        "sunward_armor",
+        "xins_flame"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/06-dawnbreaker-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (18 = 14 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/06-dawnbreaker-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
@@ -188,21 +369,57 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "book_of_the_dead",
+        "fairys_trinket",
+        "force_boots",
+        "keen_optic",
+        "quickening_charm",
+        "spell_prism",
+        "telescope",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "trickster_cloak",
+        "trident",
+        "vambrace",
+        "wand_of_the_brine",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "claszureme_cloak",
+        "gorgons_gem",
+        "stormcrafters_armor",
+        "chaotic_sacrifice",
+        "aiushthas_pendant",
+        "zaru_kina_cape",
+        "dezun_charm",
+        "gravediggers_cloak",
+        "hexbloom_orchid",
+        "nothl_sigil",
+        "voodoo_staff",
+        "fundamental_threads",
+        "circlet_of_the_omniscience",
+        "frogling_bell",
+        "paragons_hammer",
+        "lightning_generals_hat"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/07-dazzle-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 12 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/07-dazzle-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
@@ -214,21 +431,57 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": null,
-      "known_souvenir_ids": [],
+      "allowed_antiques": [
+        "apex",
+        "ballista",
+        "elven_tunic",
+        "enchanted_quiver",
+        "fairys_trinket",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "princes_knife",
+        "quickening_charm",
+        "slippers_of_the_abyss",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vindicators_axe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "slyraks_heart",
+        "nightsilver_glaive",
+        "strygwyrs_tooth",
+        "rocket_rig",
+        "aviators_radio",
+        "napalm_array",
+        "wingmans_badge",
+        "old_pebble",
+        "jaw_of_the_vile",
+        "keen_beacon",
+        "olympian_gauntlets",
+        "lightning_generals_hat",
+        "zaru_kina_cape",
+        "staff_of_the_scion",
+        "chaotic_sacrifice",
+        "explosive_boots"
+      ],
       "provenance": {
-        "source": "02-indice-herois.csv",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "medium",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "02-indice-herois.csv"
+          "02-indice-herois.csv",
+          "imagens/08-gyrocopter-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 11 finais do catálogo + 5 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/08-gyrocopter-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
       }
     },
     {
