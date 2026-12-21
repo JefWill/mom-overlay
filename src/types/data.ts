@@ -1,41 +1,98 @@
 export type HeroAttribute = "strength" | "agility" | "intelligence" | "universal";
 export type AntiqueRole = "cdr" | "spell_amp" | "save" | "lifesteal" | "boss_dps" | "tank";
-export type DamageProfile = "magic" | "physical" | "pure" | "support";
+export type DamageProfile = "magic" | "physical" | "pure" | "support" | "unknown";
 export type AugmentRarity = "common" | "uncommon" | "rare" | "legendary" | "eldritch";
 export type EldritchSeverity = "acceptable" | "neutral" | "dangerous";
-export type VerificationStatus = "verified" | "unverified" | "unknown" | "needs_ocr";
+export type VerificationStatus =
+  | "verified_primary_game"
+  | "verified_from_image"
+  | "ocr_only"
+  | "unverified"
+  | "unknown";
 export type ProvenanceConfidence = "high" | "medium" | "low" | "unknown";
+export type PoolVerificationStatus = "verified" | "unverified";
+export type SouvenirScope = "hero_exclusive" | "shared" | "unknown";
 
 /**
  * Metadados mínimos de proveniência para rastreio de origem sem inventar valores.
- * Campos ausentes significam origem ainda não documentada/verificada.
+ * Campos `null` ou ausentes significam informação ainda não verificada em fonte primária.
  */
 export interface DataProvenance {
   source?: string | null;
   source_date?: string | null;
   patch?: string | null;
+  event?: string | null;
   confidence?: ProvenanceConfidence | number | null;
   verification_status?: VerificationStatus;
+  evidence?: string[];
+  notes?: string | null;
 }
 
+/**
+ * Catálogo determinístico de heróis (Schema v2).
+ * Não contém win rate, delta, sample runs ou recomendações empíricas.
+ */
 export interface HeroRecord {
   id: string;
-  gsi_name: string;
   name: string;
-  attribute: HeroAttribute;
-  starter: boolean;
-  unlock_cogs: number;
-  allowed_antiques: string[];
-  exclusive_souvenirs: string[];
-  main_pool: string[];
-  flex_pool: string[];
-  provenance?: DataProvenance;
+  aliases: string[];
+  gsi_name: string | null;
+  gsi_name_confidence: ProvenanceConfidence;
+  attribute: HeroAttribute | null;
+  starter: boolean | null;
+  unlock_cogs: number | null;
+  allowed_antiques: string[] | null;
+  allowed_antiques_status: PoolVerificationStatus;
+  allowed_antiques_count_observed: number | null;
+  known_souvenir_ids: string[];
+  provenance: DataProvenance;
 }
 
 export interface HeroesDatabase {
+  schema_version: 2;
   patch: string;
-  provenance?: DataProvenance;
+  provenance: DataProvenance;
   heroes: HeroRecord[];
+}
+
+/**
+ * Catálogo determinístico mínimo de souvenirs (Schema v2).
+ * Não contém estatísticas empíricas.
+ */
+export interface SouvenirRecord {
+  id: string;
+  name: string;
+  scope: SouvenirScope;
+  observed_hero_ids: string[];
+  provenance: DataProvenance;
+}
+
+export interface SouvenirsDatabase {
+  schema_version: 2;
+  patch: string;
+  provenance: DataProvenance;
+  souvenirs: SouvenirRecord[];
+}
+
+/**
+ * Catálogo determinístico mínimo de itens normais (Schema v2).
+ * `cost: null` quando não há fonte primária no pacote.
+ */
+export interface CatalogItemRecord {
+  id: string;
+  name: string;
+  gsi_name: string | null;
+  cost: number | null;
+  has_active_cooldown: boolean | null;
+  kind: "normal_item";
+  provenance: DataProvenance;
+}
+
+export interface ItemsDatabase {
+  schema_version: 2;
+  patch: string;
+  provenance: DataProvenance;
+  items: CatalogItemRecord[];
 }
 
 export interface BaseItemRecord {
@@ -65,28 +122,89 @@ export interface AntiquesDatabase {
   antiques: AntiqueRecord[];
 }
 
+export interface RouteAugmentNote {
+  label: string;
+  source_ability_or_souvenir: string | null;
+  overall_win_rate_pct: number | null;
+  harlequin_plus_win_rate_pct: number | null;
+  picked_pct: number | null;
+}
+
+export interface RouteUnverifiedCoreSlot {
+  slot: number;
+  status: "unverified_icon";
+  evidence: string;
+  notes: string;
+}
+
+export interface RouteSouvenirPairNote {
+  souvenir_ids: [string, string];
+  overall_win_rate_pct: number | null;
+  harlequin_plus_win_rate_pct: number | null;
+  peak_damage_text: string | null;
+  median_damage_text: string | null;
+}
+
+export interface RouteNpcHighlight {
+  npc: string;
+  option: string;
+  action: "take" | "skip" | "even";
+  delta_pp: number | null;
+}
+
+export interface RouteAllySynergy {
+  hero_id: string;
+  delta_pp: number;
+}
+
+export interface RouteEmpiricalMetrics {
+  hero_total_runs_exact: number | null;
+  hero_overall_win_rate_pct: number | null;
+  hero_delta_since_dec10_pp: number | null;
+  souvenir_runs_text: string | null;
+  souvenir_runs_exact: number | null;
+  souvenir_overall_win_rate_pct: number | null;
+  souvenir_overall_delta_pp: number | null;
+  souvenir_harlequin_plus_win_rate_pct: number | null;
+  souvenir_harlequin_plus_delta_pp: number | null;
+}
+
+/**
+ * Camada empírica e de recomendação (Schema v2).
+ * Separada dos catálogos determinísticos.
+ */
 export interface RouteRecord {
   id: string;
   hero_id: string;
   name: string;
-  starting_souvenir: string;
-  alternate_souvenirs: string[];
+  kind: "empirical_build";
+  starting_souvenir_id: string;
+  alternate_souvenir_ids: string[];
   damage_profile: DamageProfile;
-  chapter_buy_order: {
+  core_item_ids_verified: string[];
+  unverified_core_item_slots: RouteUnverifiedCoreSlot[];
+  augment_to_chase: string | null;
+  chapter_buy_order?: {
     chapter_1: string[];
     chapter_2: string[];
     chapter_3: string[];
-  };
-  priority_augments: string[];
+  } | null;
+  priority_augments: RouteAugmentNote[];
+  top_souvenir_pairs: RouteSouvenirPairNote[];
+  npc_highlights: RouteNpcHighlight[];
+  best_allies: RouteAllySynergy[];
+  worst_allies: RouteAllySynergy[];
   boss_survival_items: string[];
-  synergy_notes: string;
+  synergy_notes: string | null;
   souvenir_pivots: Record<string, string>;
-  provenance?: DataProvenance;
+  empirical: RouteEmpiricalMetrics;
+  provenance: DataProvenance;
 }
 
 export interface RoutesDatabase {
+  schema_version: 2;
   patch: string;
-  provenance?: DataProvenance;
+  provenance: DataProvenance;
   routes: RouteRecord[];
 }
 
@@ -114,7 +232,7 @@ export interface EldritchModifierRecord {
   category: "eldritch";
   penalty_type: string;
   description: string;
-  profile_severity: Record<DamageProfile, EldritchSeverity>;
+  profile_severity: Record<Exclude<DamageProfile, "unknown">, EldritchSeverity>;
   provenance?: DataProvenance;
 }
 

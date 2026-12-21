@@ -80,8 +80,8 @@ export interface ShopOfferInput {
 export interface ShopRecommendation {
   itemId: string;
   name: string;
-  allowedForHero: boolean;
-  verdict: "must_buy" | "good_buy" | "component_bait" | "skip_warn_50" | "avoid";
+  allowedForHero: boolean | null;
+  verdict: "must_buy" | "good_buy" | "component_bait" | "skip_warn_50" | "unknown_pool" | "avoid";
   score: number;
   inflatedByGold: number;
   effectivePrice: number;

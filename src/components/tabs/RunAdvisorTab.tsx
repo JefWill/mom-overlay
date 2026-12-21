@@ -1,13 +1,24 @@
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Circle, Sparkles, Coins, ArrowRightLeft } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRightLeft,
+  CheckCircle2,
+  Circle,
+  Coins,
+  Info,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import {
   checkExtraLifeReserve,
   expandAntiqueRecipe,
   getAllHeroes,
+  getCatalogItemById,
   getDifficultyProfile,
   getHeroById,
   getRerollAdvice,
   getRoutesForHero,
+  getSouvenirById,
   getSouvenirPivotNote,
   validateItemSupportAugment,
 } from "@/engine";
@@ -46,6 +57,10 @@ export function RunAdvisorTab() {
 
   const heroes = getAllHeroes();
   const hero = getHeroById(effective.effectiveHeroId) ?? heroes[0];
+  const isHeroVerified =
+    hero.provenance.verification_status === "verified_from_image" ||
+    hero.provenance.verification_status === "verified_primary_game";
+
   const routes = getRoutesForHero(hero.id);
   const activeRoute = routes[0] ?? null;
 
@@ -61,16 +76,16 @@ export function RunAdvisorTab() {
 
   const chapterKey =
     chapter === 1 ? "chapter_1" : chapter === 2 ? "chapter_2" : "chapter_3";
-  const chapterItems = activeRoute ? activeRoute.chapter_buy_order[chapterKey] : hero.main_pool;
+  const chapterItems = activeRoute?.chapter_buy_order
+    ? activeRoute.chapter_buy_order[chapterKey]
+    : activeRoute?.core_item_ids_verified ?? [];
 
-  // Escolhe a primeira Antiguidade da etapa para exibir árvore de receita por padrão
   const defaultAntiqueInChapter =
     chapterItems.find((id) => expandAntiqueRecipe(id, effectiveInventory) !== null) ??
-    hero.main_pool[0] ??
-    "spell_prism";
+    null;
 
   const recipeTarget = selectedRecipeTarget ?? defaultAntiqueInChapter;
-  const expanded = expandAntiqueRecipe(recipeTarget, effectiveInventory);
+  const expanded = recipeTarget ? expandAntiqueRecipe(recipeTarget, effectiveInventory) : null;
 
   const extraChargeValidation = validateItemSupportAugment(
     "item_extra_charge",
@@ -111,11 +126,16 @@ export function RunAdvisorTab() {
               }}
               className="mt-0.5 w-full rounded border border-carnival-border bg-carnival-bg px-1.5 py-1 text-[11px] text-carnival-text focus:border-carnival-gold focus:outline-none"
             >
-              {heroes.map((h) => (
-                <option key={h.id} value={h.id}>
-                  {h.name} {h.starter ? "★" : ""}
-                </option>
-              ))}
+              {heroes.map((h) => {
+                const verified =
+                  h.provenance.verification_status === "verified_from_image" ||
+                  h.provenance.verification_status === "verified_primary_game";
+                return (
+                  <option key={h.id} value={h.id}>
+                    {h.name} {verified ? "✓" : "(não verificado)"}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -147,14 +167,22 @@ export function RunAdvisorTab() {
             <label className="text-[10px] text-carnival-muted">Souvenir Ativo</label>
             <select
               value={activeSouvenir}
+              disabled={hero.known_souvenir_ids.length === 0}
               onChange={(e) => setActiveSouvenir(e.target.value)}
-              className="mt-0.5 w-full rounded border border-carnival-border bg-carnival-bg px-1.5 py-1 text-[11px] text-carnival-text focus:border-carnival-gold focus:outline-none"
+              className="mt-0.5 w-full rounded border border-carnival-border bg-carnival-bg px-1.5 py-1 text-[11px] text-carnival-text focus:border-carnival-gold focus:outline-none disabled:opacity-60"
             >
-              {hero.exclusive_souvenirs.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
+              {hero.known_souvenir_ids.length === 0 ? (
+                <option value="">Sem souvenirs verificados</option>
+              ) : (
+                hero.known_souvenir_ids.map((sid) => {
+                  const rec = getSouvenirById(sid);
+                  return (
+                    <option key={sid} value={sid}>
+                      {rec?.name ?? sid.replace(/_/g, " ")}
+                    </option>
+                  );
+                })
+              )}
             </select>
           </div>
 
@@ -185,6 +213,19 @@ export function RunAdvisorTab() {
             </div>
           </div>
         </div>
+
+        {!isHeroVerified && (
+          <div className="flex items-start gap-1.5 rounded border border-amber-500/45 bg-amber-950/35 p-2 text-[10.5px] text-amber-200">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+            <span>
+              <strong>{hero.name}</strong> ainda não foi verificado no vertical slice.
+              Souvenirs, builds e pool de antiguidades permanecem vazios/não verificados
+              (nenhum dado foi inventado). Heróis com slice verificado:{" "}
+              <strong>Kunkka</strong>, <strong>Legion Commander</strong> e{" "}
+              <strong>Sniper</strong>.
+            </span>
+          </div>
+        )}
 
         {pivotNote && (
           <div className="flex items-start gap-1.5 rounded border border-amber-500/40 bg-amber-950/35 p-1.5 text-[10.5px] text-amber-200">
@@ -219,53 +260,113 @@ export function RunAdvisorTab() {
         </div>
       </section>
 
-      {/* Rota & Próximas Compras do Capítulo */}
+      {/* Build Empírica & Itens Core Verificados */}
       <section className="rounded-lg border border-carnival-border bg-carnival-panel/90 p-2 space-y-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-1">
           <span className="font-bold text-carnival-gold">
-            {activeRoute ? activeRoute.name : `Pool Recomendado — ${hero.name}`}
+            {activeRoute ? activeRoute.name : `Sem build verificada — ${hero.name}`}
           </span>
           {activeRoute && (
             <span className="rounded bg-carnival-eldritch/25 px-1.5 py-0.5 text-[9.5px] font-bold uppercase text-purple-200">
-              {activeRoute.damage_profile}
+              {activeRoute.damage_profile === "unknown"
+                ? "empírica • perfil n/v"
+                : activeRoute.damage_profile}
             </span>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1">
-          {chapterItems.map((itemId) => {
-            const isAntique = expandAntiqueRecipe(itemId, effectiveInventory) !== null;
-            const isOwned = effectiveInventory.some(
-              (inv) => inv.replace(/^item_/, "") === itemId
-            );
-            return (
-              <button
-                key={itemId}
-                type="button"
-                onClick={() => {
-                  if (isAntique) setSelectedRecipeTarget(itemId);
-                  else if (!effective.gsiFresh) toggleManualInventoryItem(itemId);
-                }}
-                className={`rounded border px-2 py-1 text-[10.5px] font-medium transition ${
-                  isOwned
-                    ? "border-emerald-500/60 bg-emerald-950/40 text-emerald-200"
-                    : recipeTarget === itemId
-                    ? "border-carnival-gold bg-carnival-gold/15 text-carnival-gold"
-                    : "border-carnival-border bg-carnival-bg text-carnival-text hover:border-carnival-eldritch"
-                }`}
-              >
-                {itemId.replace(/_/g, " ")}
-              </button>
-            );
-          })}
-        </div>
+        {activeRoute && (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-carnival-muted">
+            <span>
+              Herói:{" "}
+              <strong className="text-carnival-text">
+                {activeRoute.empirical.hero_overall_win_rate_pct ?? "?"}% WR
+              </strong>{" "}
+              ({activeRoute.empirical.hero_total_runs_exact?.toLocaleString("pt-BR") ?? "n/v"} runs)
+            </span>
+            <span>•</span>
+            <span>
+              {getSouvenirById(activeRoute.starting_souvenir_id)?.name ??
+                activeRoute.starting_souvenir_id}
+              :{" "}
+              <strong className="text-carnival-gold">
+                {activeRoute.empirical.souvenir_overall_win_rate_pct ?? "?"}%
+              </strong>{" "}
+              / H+ {activeRoute.empirical.souvenir_harlequin_plus_win_rate_pct ?? "?"}% (
+              {activeRoute.empirical.souvenir_runs_text ?? "amostra n/v"})
+            </span>
+          </div>
+        )}
 
-        {/* Árvore Recursiva de Componentes */}
+        {chapterItems.length > 0 ? (
+          <div className="flex flex-wrap gap-1">
+            {chapterItems.map((itemId) => {
+              const catalogItem = getCatalogItemById(itemId);
+              const isAntique = expandAntiqueRecipe(itemId, effectiveInventory) !== null;
+              const isOwned = effectiveInventory.some(
+                (inv) => inv.replace(/^item_/, "") === itemId
+              );
+              const label = catalogItem?.name ?? itemId.replace(/_/g, " ");
+              const costLabel =
+                catalogItem && catalogItem.cost === null ? " • custo n/v" : "";
+              return (
+                <button
+                  key={itemId}
+                  type="button"
+                  onClick={() => {
+                    if (isAntique) setSelectedRecipeTarget(itemId);
+                    else if (!effective.gsiFresh) toggleManualInventoryItem(itemId);
+                  }}
+                  className={`rounded border px-2 py-1 text-[10.5px] font-medium transition ${
+                    isOwned
+                      ? "border-emerald-500/60 bg-emerald-950/40 text-emerald-200"
+                      : recipeTarget === itemId
+                      ? "border-carnival-gold bg-carnival-gold/15 text-carnival-gold"
+                      : "border-carnival-border bg-carnival-bg text-carnival-text hover:border-carnival-eldritch"
+                  }`}
+                >
+                  {label}
+                  <span className="text-[9px] text-carnival-muted">{costLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-[10px] text-carnival-muted">
+            Nenhum core item verificado para este herói nesta rodada.
+          </p>
+        )}
+
+        {activeRoute && activeRoute.unverified_core_item_slots.length > 0 && (
+          <div className="space-y-1">
+            {activeRoute.unverified_core_item_slots.map((slot) => (
+              <div
+                key={`${slot.slot}-${slot.evidence}`}
+                className="flex items-start gap-1.5 rounded border border-amber-500/40 bg-amber-950/30 p-1.5 text-[10px] text-amber-200"
+              >
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
+                <span>
+                  <strong>Core item #{slot.slot} (unverified_icon):</strong>{" "}
+                  <code>{slot.evidence}</code> — {slot.notes}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeRoute?.augment_to_chase && (
+          <div className="text-[10px] text-carnival-muted">
+            Augment alvo no slide:{" "}
+            <strong className="text-purple-200">{activeRoute.augment_to_chase}</strong>
+          </div>
+        )}
+
+        {/* Árvore Recursiva de Componentes (quando houver receita legada compatível) */}
         {expanded && (
           <div className="rounded border border-carnival-border/80 bg-carnival-bg/80 p-2 space-y-1.5">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-semibold text-carnival-text">
-                Receita: {expanded.targetName}
+                Receita (legado): {expanded.targetName}
               </span>
               <span className="font-mono text-carnival-gold">
                 Falta {expanded.remainingCost}g / {expanded.totalCost}g
@@ -300,23 +401,113 @@ export function RunAdvisorTab() {
         )}
       </section>
 
-      {/* Top Augments + Validador Item Extra Charge */}
+      {/* Top Augments + Pares / NPCs / Aliados (camada empírica) */}
       <section className="rounded-lg border border-carnival-border bg-carnival-panel/90 p-2 space-y-1.5">
         <div className="flex items-center gap-1.5 font-semibold text-purple-200">
           <Sparkles className="h-3.5 w-3.5 text-carnival-eldritch" />
-          <span>Prioridade de Augments & Sockets</span>
+          <span>Augments Observados & Validador</span>
         </div>
-        <ul className="space-y-1 text-[10.5px] text-carnival-muted">
-          {(activeRoute?.priority_augments ?? [
-            "Adjacent Amplifier diretamente acima/abaixo do Augment principal",
-            "Item Extra Charge apenas em itens com recarga ativa (Eul's, Blink, Greaves)",
-          ]).map((aug) => (
-            <li key={aug} className="flex items-start gap-1.5">
-              <span className="text-carnival-gold">•</span>
-              <span>{aug}</span>
-            </li>
-          ))}
-        </ul>
+        {activeRoute && activeRoute.priority_augments.length > 0 ? (
+          <ul className="space-y-1 text-[10.5px] text-carnival-muted">
+            {activeRoute.priority_augments.map((aug) => (
+              <li
+                key={`${aug.source_ability_or_souvenir ?? "src"}-${aug.label}`}
+                className="flex items-start justify-between gap-1.5"
+              >
+                <span>
+                  <span className="text-carnival-gold">•</span>{" "}
+                  <strong className="text-carnival-text">{aug.label}</strong>
+                  {aug.source_ability_or_souvenir
+                    ? ` (${aug.source_ability_or_souvenir})`
+                    : ""}
+                </span>
+                <span className="shrink-0 font-mono text-[9.5px]">
+                  {aug.overall_win_rate_pct ?? "?"}% / H+{" "}
+                  {aug.harlequin_plus_win_rate_pct ?? "?"}%
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-[10px] text-carnival-muted">
+            Adjacent Amplifier acima/abaixo do augment principal • Item Extra Charge apenas
+            em itens com recarga ativa.
+          </p>
+        )}
+
+        {activeRoute && activeRoute.top_souvenir_pairs.length > 0 && (
+          <div className="border-t border-carnival-border/70 pt-1.5 space-y-1">
+            <div className="text-[10px] font-semibold text-carnival-gold">
+              Melhores pares de souvenirs (empírico)
+            </div>
+            {activeRoute.top_souvenir_pairs.map((pair) => (
+              <div
+                key={pair.souvenir_ids.join("+")}
+                className="flex items-center justify-between gap-1 text-[9.5px] text-carnival-muted"
+              >
+                <span className="truncate">
+                  {pair.souvenir_ids
+                    .map((sid) => getSouvenirById(sid)?.name ?? sid)
+                    .join(" + ")}
+                </span>
+                <span className="shrink-0 font-mono">
+                  {pair.overall_win_rate_pct ?? "?"}% / H+{" "}
+                  {pair.harlequin_plus_win_rate_pct ?? "?"}% • med{" "}
+                  {pair.median_damage_text ?? "n/v"}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeRoute && activeRoute.npc_highlights.length > 0 && (
+          <div className="border-t border-carnival-border/70 pt-1.5 space-y-1">
+            <div className="text-[10px] font-semibold text-carnival-gold">
+              Destaques de NPCs (empírico)
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {activeRoute.npc_highlights.map((npc) => (
+                <span
+                  key={`${npc.npc}-${npc.option}`}
+                  className="rounded border border-carnival-border bg-carnival-bg px-1.5 py-0.5 text-[9.5px] text-carnival-text"
+                >
+                  {npc.npc}: {npc.option}{" "}
+                  <span className="font-mono text-emerald-300">
+                    {npc.delta_pp != null && npc.delta_pp > 0 ? `+${npc.delta_pp}` : npc.delta_pp}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeRoute &&
+          (activeRoute.best_allies.length > 0 || activeRoute.worst_allies.length > 0) && (
+            <div className="border-t border-carnival-border/70 pt-1.5 text-[9.5px] text-carnival-muted space-y-0.5">
+              <div className="flex items-center gap-1 font-semibold text-carnival-gold">
+                <Users className="h-3 w-3" />
+                <span>Sinergia de aliados (delta p.p.)</span>
+              </div>
+              <div>
+                <span className="text-emerald-300">Melhores: </span>
+                {activeRoute.best_allies
+                  .map(
+                    (a) =>
+                      `${getHeroById(a.hero_id)?.name ?? a.hero_id} (+${a.delta_pp})`
+                  )
+                  .join(", ")}
+              </div>
+              <div>
+                <span className="text-rose-300">Piores: </span>
+                {activeRoute.worst_allies
+                  .map(
+                    (a) =>
+                      `${getHeroById(a.hero_id)?.name ?? a.hero_id} (${a.delta_pp})`
+                  )
+                  .join(", ")}
+              </div>
+            </div>
+          )}
 
         <div className="mt-1.5 border-t border-carnival-border/70 pt-1.5">
           <div className="flex items-center justify-between gap-2 text-[10px]">

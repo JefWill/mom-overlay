@@ -30,30 +30,46 @@ export function getHeroById(heroId: string): HeroRecord | undefined {
 export function getHeroByGsiName(gsiName: string | null): HeroRecord | undefined {
   if (!gsiName) return undefined;
   const target = gsiName.trim().toLowerCase();
-  return heroesDb.heroes.find((h) => h.gsi_name.toLowerCase() === target);
+  return heroesDb.heroes.find(
+    (h) => h.gsi_name !== null && h.gsi_name.toLowerCase() === target
+  );
+}
+
+export function isHeroAntiquePoolVerified(hero?: HeroRecord | null): boolean {
+  return (
+    Boolean(hero) &&
+    hero!.allowed_antiques_status === "verified" &&
+    Array.isArray(hero!.allowed_antiques)
+  );
+}
+
+function collectRouteTargetIds(route?: RouteRecord | null): string[] {
+  if (!route) return [];
+  const ids = [...route.core_item_ids_verified];
+  if (route.chapter_buy_order) {
+    ids.push(
+      ...route.chapter_buy_order.chapter_1,
+      ...route.chapter_buy_order.chapter_2,
+      ...route.chapter_buy_order.chapter_3
+    );
+  }
+  return ids.map(normalizeItemId);
 }
 
 /**
- * Filtro obrigatório de pool: retorna APENAS Antiguidades permitidas para o herói,
- * ordenadas por densidade de sockets por 1.000g (com bônus se pertencerem à rota ativa).
+ * Filtro obrigatório de pool: retorna APENAS Antiguidades permitidas para o herói
+ * quando o pool já está verificado. Se `allowed_antiques_status !== "verified"`,
+ * retorna lista vazia sem confundir com "nenhuma antiguidade permitida".
  */
 export function getAllowedAntiquesRanked(
   heroId: string,
   route?: RouteRecord | null
 ): ScoredAntique[] {
   const hero = getHeroById(heroId);
-  if (!hero) return [];
+  if (!hero || !isHeroAntiquePoolVerified(hero)) return [];
 
-  const allowedSet = new Set(hero.allowed_antiques);
-  const routeItems = new Set<string>(
-    route
-      ? [
-          ...route.chapter_buy_order.chapter_1,
-          ...route.chapter_buy_order.chapter_2,
-          ...route.chapter_buy_order.chapter_3,
-        ].map(normalizeItemId)
-      : []
-  );
+  const allowedSet = new Set(hero.allowed_antiques!);
+  const routeItems = new Set<string>(collectRouteTargetIds(route));
 
   return getAllAntiques()
     .filter((a) => !a.is_intermediate && allowedSet.has(a.id))
@@ -142,36 +158,36 @@ export function evaluateShopOffer(params: {
   const inflatedByGold = calculateAugmentPriceInflation(offer.preSocketedRarities);
   const effectivePrice = offer.listedPrice ?? offer.basePrice + inflatedByGold;
 
-  // 1. Filtro estrito de pool para Antiguidades finais
-  if (antique && !antique.is_intermediate && hero && !hero.allowed_antiques.includes(antique.id)) {
-    return {
-      itemId,
-      name: offer.name,
-      allowedForHero: false,
-      verdict: "avoid",
-      score: -100,
-      inflatedByGold: 0,
-      effectivePrice,
-      affordable: params.currentGold != null ? params.currentGold >= effectivePrice : null,
-      breaksExtraLifeReserve: null,
-      buyNowAllowed: false,
-      holdReason: "Fora do pool permitido do herói.",
-      reasons: [
-        `Fora do pool permitido de ${hero.name} (allowed_antiques). Nunca recomendar.`,
-      ],
-      skipPenaltyWarning: null,
-    };
+  // 1. Filtro estrito de pool para Antiguidades finais (somente quando pool está verificado)
+  let allowedForHero: boolean | null = true;
+  if (antique && !antique.is_intermediate && hero) {
+    if (!isHeroAntiquePoolVerified(hero)) {
+      allowedForHero = null;
+      reasons.push(
+        `Pool de Antiguidades de ${hero.name} não verificado — não é possível confirmar permissão nesta versão.`
+      );
+    } else if (!hero.allowed_antiques!.includes(antique.id)) {
+      return {
+        itemId,
+        name: offer.name,
+        allowedForHero: false,
+        verdict: "avoid",
+        score: -100,
+        inflatedByGold: 0,
+        effectivePrice,
+        affordable: params.currentGold != null ? params.currentGold >= effectivePrice : null,
+        breaksExtraLifeReserve: null,
+        buyNowAllowed: false,
+        holdReason: "Fora do pool permitido do herói.",
+        reasons: [
+          `Fora do pool permitido de ${hero.name} (allowed_antiques). Nunca recomendar.`,
+        ],
+        skipPenaltyWarning: null,
+      };
+    }
   }
 
-  const routeTargetIds = new Set<string>(
-    route
-      ? [
-          ...route.chapter_buy_order.chapter_1,
-          ...route.chapter_buy_order.chapter_2,
-          ...route.chapter_buy_order.chapter_3,
-        ].map(normalizeItemId)
-      : []
-  );
+  const routeTargetIds = new Set<string>(collectRouteTargetIds(route));
 
   const isRouteTarget = routeTargetIds.has(itemId);
   if (isRouteTarget) {
@@ -179,7 +195,7 @@ export function evaluateShopOffer(params: {
     reasons.push("Item prioritário da rota ativa.");
   }
 
-  if (route && params.chapter != null && isRouteTarget) {
+  if (route && route.chapter_buy_order && params.chapter != null && isRouteTarget) {
     const inCurrentOrEarlier =
       (params.chapter >= 1 && route.chapter_buy_order.chapter_1.map(normalizeItemId).includes(itemId)) ||
       (params.chapter >= 2 && route.chapter_buy_order.chapter_2.map(normalizeItemId).includes(itemId)) ||
@@ -254,7 +270,8 @@ export function evaluateShopOffer(params: {
       ? params.currentGold - effectivePrice < params.extraLifeReserveGold
       : null;
 
-  let verdict: ShopRecommendation["verdict"] = "avoid";
+  let verdict: ShopRecommendation["verdict"] =
+    allowedForHero === null ? "unknown_pool" : "avoid";
   if (isRouteTarget && score >= 45) {
     verdict = "must_buy";
   } else if (feedsTargetAntiques.length > 0) {
@@ -294,7 +311,7 @@ export function evaluateShopOffer(params: {
   return {
     itemId,
     name: offer.name,
-    allowedForHero: true,
+    allowedForHero,
     verdict,
     score,
     inflatedByGold,

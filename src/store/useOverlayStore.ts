@@ -99,12 +99,12 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
   config: DEFAULT_APP_CONFIG,
   gsi: EMPTY_GSI_SNAPSHOT,
 
-  manualHeroId: "largo",
+  manualHeroId: "kunkka",
   manualHeroOverride: null,
   difficultyTier: 4,
   insanityWins: 0,
   chapter: 1,
-  activeSouvenir: "Feast & Grow",
+  activeSouvenir: "captains_wheel",
   manualGold: 850,
   manualInventory: [],
   skippedItemIds: [],
@@ -139,7 +139,7 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
           gsi,
           manualHeroId: detectedHero.id,
           activeSouvenir:
-            route?.starting_souvenir ?? detectedHero.exclusive_souvenirs[0] ?? "",
+            route?.starting_souvenir_id ?? detectedHero.known_souvenir_ids[0] ?? "",
         };
       }
       return { gsi };
@@ -151,7 +151,7 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
       return {
         manualHeroId,
         manualHeroOverride: manualHeroId,
-        activeSouvenir: route?.starting_souvenir ?? "",
+        activeSouvenir: route?.starting_souvenir_id ?? "",
       };
     }),
   clearManualHeroOverride: () =>
@@ -164,7 +164,7 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
           manualHeroOverride: null,
           manualHeroId: detectedHero.id,
           activeSouvenir:
-            route?.starting_souvenir ?? detectedHero.exclusive_souvenirs[0] ?? "",
+            route?.starting_souvenir_id ?? detectedHero.known_souvenir_ids[0] ?? "",
         };
       }
       return { manualHeroOverride: null };

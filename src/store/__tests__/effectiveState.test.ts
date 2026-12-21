@@ -20,12 +20,20 @@ describe("Estado Efetivo Manual × GSI", () => {
   beforeEach(() => {
     useOverlayStore.setState({
       gsi: EMPTY_GSI_SNAPSHOT,
-      manualHeroId: "largo",
+      manualHeroId: "kunkka",
       manualHeroOverride: null,
       manualGold: 600,
       manualInventory: ["item_cloak"],
       lastVisionScan: null,
     });
+  });
+
+  it("ignora gsi_name desconhecido/nulo sem quebrar o fallback manual", () => {
+    useOverlayStore.getState().setGsi(makeFreshGsi({ hero_gsi_name: "npc_dota_hero_unknown_event" }));
+    const eff = selectEffectiveState(useOverlayStore.getState());
+    expect(eff.detectedHeroId).toBeNull();
+    expect(eff.effectiveHeroId).toBe("kunkka");
+    expect(eff.heroSource).toBe("manual_fallback");
   });
 
   it("usa GSI fresca quando não há override manual de herói", () => {

@@ -15,6 +15,8 @@ function loadJson(filename) {
 
 const report = validateGameDataCore({
   heroes: loadJson("heroes.json"),
+  souvenirs: loadJson("souvenirs.json"),
+  items: loadJson("items.json"),
   antiques: loadJson("antiques.json"),
   routes: loadJson("routes.json"),
   augments: loadJson("augments.json"),

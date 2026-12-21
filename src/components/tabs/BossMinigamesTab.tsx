@@ -2,6 +2,7 @@ import { AlertTriangle, RotateCcw, Skull, Sparkles } from "lucide-react";
 import {
   getAutomatonCursePenaltyPct,
   getBossTacticalBrief,
+  getHeroById,
   getRoutesForHero,
 } from "@/engine";
 import { selectEffectiveState } from "@/store/effectiveState";
@@ -38,6 +39,10 @@ export function BossMinigamesTab() {
   });
 
   const brief = getBossTacticalBrief(difficultyTier, insanityWins);
+  const hero = getHeroById(effective.effectiveHeroId);
+  const isHeroVerified =
+    hero?.provenance.verification_status === "verified_from_image" ||
+    hero?.provenance.verification_status === "verified_primary_game";
   const activeRoute = getRoutesForHero(effective.effectiveHeroId)[0] ?? null;
   const cursePenalty = getAutomatonCursePenaltyPct(zeroLifeDeaths);
 
@@ -82,7 +87,14 @@ export function BossMinigamesTab() {
           </div>
         )}
 
-        {activeRoute && (
+        {!isHeroVerified && hero && (
+          <div className="rounded border border-amber-500/40 bg-amber-950/30 p-1.5 text-[10px] text-amber-200">
+            Dados específicos de <strong>{hero.name}</strong> ainda não verificados nesta
+            rodada; exibindo apenas briefing geral do chefe.
+          </div>
+        )}
+
+        {activeRoute && activeRoute.boss_survival_items.length > 0 && (
           <div className="border-t border-carnival-border/70 pt-1.5 text-[10px]">
             <span className="text-carnival-muted">Sobrevivência recomendada: </span>
             <span className="font-semibold text-carnival-gold">

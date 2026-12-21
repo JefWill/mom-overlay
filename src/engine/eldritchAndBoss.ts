@@ -37,22 +37,24 @@ export function getSouvenirPivotNote(
   route: RouteRecord,
   activeSouvenir: string
 ): string | null {
-  if (!activeSouvenir || activeSouvenir === route.starting_souvenir) {
+  if (!activeSouvenir || activeSouvenir === route.starting_souvenir_id) {
     return null;
   }
   return (
     route.souvenir_pivots[activeSouvenir] ??
-    `Souvenir alterado para "${activeSouvenir}". Mantenha as Antiguidades com mais sockets da rota e priorize Augments alinhados ao novo Souvenir.`
+    `Souvenir alterado para "${activeSouvenir}". Mantenha os itens-chave compatíveis e priorize Augments alinhados ao novo Souvenir.`
   );
 }
 
 /**
  * Avalia um Augment Eldritch negativo conforme o damage_profile da rota ativa.
+ * Retorna `null` se o modificador não existir ou se `damageProfile === "unknown"`.
  */
 export function evaluateEldritchModifier(
   modifierId: string,
   damageProfile: DamageProfile
 ): EldritchEvaluation | null {
+  if (damageProfile === "unknown") return null;
   const mod = augmentsDb.eldritch_modifiers.find((m) => m.id === modifierId);
   if (!mod) return null;
 

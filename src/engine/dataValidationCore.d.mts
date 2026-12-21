@@ -2,12 +2,16 @@ import type {
   AntiquesDatabase,
   AugmentsDatabase,
   HeroesDatabase,
+  ItemsDatabase,
   RoutesDatabase,
+  SouvenirsDatabase,
   StrangeExchangeDatabase,
 } from "@/types/data";
 
 export interface GameDataBundle {
   heroes: HeroesDatabase;
+  souvenirs: SouvenirsDatabase;
+  items: ItemsDatabase;
   antiques: AntiquesDatabase;
   routes: RoutesDatabase;
   augments: AugmentsDatabase;
@@ -18,9 +22,18 @@ export interface DataValidationIssue {
   code:
     | "duplicate_id"
     | "patch_mismatch"
+    | "legacy_patch_unreconciled"
+    | "roster_count_mismatch"
+    | "non_canonical_hero"
     | "broken_reference"
     | "forbidden_route_antique"
-    | "route_item_missing_from_catalog"
+    | "empty_unverified_pool_trap"
+    | "invalid_provenance"
+    | "empirical_field_in_catalog"
+    | "unverified_antique_pool"
+    | "unknown_gsi_name"
+    | "missing_item_cost"
+    | "unverified_core_item_icon"
     | "passive_item_missing_from_catalog"
     | "hero_without_route"
     | "missing_provenance";
@@ -36,6 +49,13 @@ export interface DataValidationReport {
   summary: {
     hardErrorCount: number;
     knownGapCount: number;
+    canonicalHeroCount: number;
+    verifiedSliceHeroes: string[];
+    unverifiedHeroes: string[];
+    heroesWithUnverifiedAntiquePool: string[];
+    heroesWithUnknownGsiName: string[];
+    itemsWithNullCost: string[];
+    unverifiedCoreItemIconCount: number;
     routeItemsMissingFromCatalog: string[];
     passiveItemsMissingFromCatalog: string[];
     heroesWithoutRoutes: string[];

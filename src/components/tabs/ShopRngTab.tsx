@@ -16,8 +16,9 @@ import {
   getDifficultyProfile,
   getHeroById,
   getRoutesForHero,
+  isHeroAntiquePoolVerified,
 } from "@/engine";
-import type { AugmentRarity } from "@/types/data";
+import type { AugmentRarity, DamageProfile } from "@/types/data";
 import { selectEffectiveState } from "@/store/effectiveState";
 import { useOverlayStore } from "@/store/useOverlayStore";
 
@@ -43,6 +44,9 @@ export function ShopRngTab() {
   const [selectedEldritchId, setSelectedEldritchId] = useState(
     "eldritch_minus_attack_damage"
   );
+  const [manualDamageProfile, setManualDamageProfile] = useState<
+    Exclude<DamageProfile, "unknown">
+  >("magic");
 
   const effective = selectEffectiveState({
     gsi,
@@ -53,6 +57,7 @@ export function ShopRngTab() {
   });
 
   const hero = getHeroById(effective.effectiveHeroId);
+  const poolVerified = isHeroAntiquePoolVerified(hero);
   const activeRoute = getRoutesForHero(effective.effectiveHeroId)[0] ?? null;
   const effectiveInventory = effective.effectiveInventory;
   const diff = getDifficultyProfile(difficultyTier);
@@ -63,10 +68,17 @@ export function ShopRngTab() {
       entry.antique.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  const routeProfileKnown =
+    activeRoute !== null && activeRoute.damage_profile !== "unknown";
+  const effectiveDamageProfile: Exclude<DamageProfile, "unknown"> =
+    routeProfileKnown && activeRoute.damage_profile !== "unknown"
+      ? activeRoute.damage_profile
+      : manualDamageProfile;
+
   const eldritchList = getAllEldritchModifiers();
   const eldritchEval = evaluateEldritchModifier(
     selectedEldritchId,
-    activeRoute?.damage_profile ?? "magic"
+    effectiveDamageProfile
   );
 
   return (
@@ -239,7 +251,20 @@ export function ShopRngTab() {
           </span>
         </div>
 
-        <div className="max-h-[250px] space-y-1.5 overflow-y-auto pr-0.5">
+        {!poolVerified ? (
+          <div className="rounded-lg border border-amber-500/45 bg-amber-950/35 p-2 text-[10.5px] text-amber-200">
+            <div className="font-semibold">
+              Pool de Antiguidades não verificado para {hero?.name ?? "este herói"}
+            </div>
+            <p className="mt-0.5 text-[10px] opacity-90">
+              {hero?.allowed_antiques_count_observed != null
+                ? `${hero.allowed_antiques_count_observed} antiguidades observadas visualmente no Slide 2, mas a lista nominal ainda não foi verificada.`
+                : "A lista nominal de antiguidades permitidas ainda não foi verificada."}{" "}
+              Nenhum item é bloqueado silenciosamente como proibido.
+            </p>
+          </div>
+        ) : (
+          <div className="max-h-[250px] space-y-1.5 overflow-y-auto pr-0.5">
           {allowedRanked.map(({ antique, slotsPer1000Gold, matchesRoute }) => {
             const evalRes = evaluateShopOffer({
               offer: {
@@ -353,14 +378,15 @@ export function ShopRngTab() {
             );
           })}
         </div>
+        )}
       </section>
 
       {/* Avaliador Rápido de Eldritch */}
       <section className="rounded-lg border border-carnival-eldritch/40 bg-carnival-panel/90 p-2 space-y-1.5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-1">
           <span className="flex items-center gap-1 font-semibold text-purple-200">
             <Flame className="h-3.5 w-3.5 text-carnival-eldritch" />
-            Avaliador Eldritch ({(activeRoute?.damage_profile ?? "magic").toUpperCase()})
+            Avaliador Eldritch ({effectiveDamageProfile.toUpperCase()})
           </span>
           <select
             value={selectedEldritchId}
@@ -374,6 +400,24 @@ export function ShopRngTab() {
             ))}
           </select>
         </div>
+
+        {!routeProfileKnown && (
+          <div className="flex items-center justify-between gap-2 rounded border border-amber-500/35 bg-amber-950/30 px-1.5 py-1 text-[9.5px] text-amber-200">
+            <span>Perfil da rota desconhecido — selecione manualmente:</span>
+            <select
+              value={manualDamageProfile}
+              onChange={(e) =>
+                setManualDamageProfile(e.target.value as Exclude<DamageProfile, "unknown">)
+              }
+              className="rounded border border-amber-500/40 bg-carnival-bg px-1 py-0.5 text-[9.5px] text-amber-100"
+            >
+              <option value="magic">Magic</option>
+              <option value="physical">Physical</option>
+              <option value="pure">Pure</option>
+              <option value="support">Support</option>
+            </select>
+          </div>
+        )}
 
         {eldritchEval && (
           <div
