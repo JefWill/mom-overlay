@@ -6,7 +6,7 @@ import {
   type GsiSnapshot,
   type OverlayWindowState,
 } from "@/types/gsi";
-import type { VisionScanResult } from "@/types/vision";
+import type { TemplatesDiagnostics, VisionScanResult } from "@/types/vision";
 import { getHeroByGsiName, getRoutesForHero } from "@/engine";
 
 export type ActiveTab = "advisor" | "shop" | "exchange" | "boss" | "settings";
@@ -32,8 +32,9 @@ export interface OverlayStoreState {
   config: AppConfig;
   gsi: GsiSnapshot;
 
-  // Fallback Manual (100% funcional no Dia 1)
+  // Fallback Manual & Overrides explícitos
   manualHeroId: string;
+  manualHeroOverride: string | null;
   difficultyTier: number;
   insanityWins: number;
   chapter: 1 | 2 | 3;
@@ -56,6 +57,7 @@ export interface OverlayStoreState {
   // Visão Computacional F8 + ROIs normalizadas
   rois: RoiBox[];
   lastVisionScan: VisionScanResult | null;
+  templatesDiagnostics: TemplatesDiagnostics | null;
 
   // Actions
   setActiveTab: (tab: ActiveTab) => void;
@@ -63,6 +65,7 @@ export interface OverlayStoreState {
   setConfig: (config: AppConfig) => void;
   setGsi: (snapshot: GsiSnapshot) => void;
   setManualHeroId: (heroId: string) => void;
+  clearManualHeroOverride: () => void;
   setDifficultyTier: (tier: number) => void;
   setInsanityWins: (wins: number) => void;
   setChapter: (chapter: 1 | 2 | 3) => void;
@@ -83,6 +86,7 @@ export interface OverlayStoreState {
   updateRoi: (id: string, patch: Partial<Omit<RoiBox, "id" | "label">>) => void;
   resetRois: () => void;
   setLastVisionScan: (scan: VisionScanResult | null) => void;
+  setTemplatesDiagnostics: (diag: TemplatesDiagnostics | null) => void;
   overrideVisionMatch: (matchIndex: number, correctedId: string) => void;
 }
 
@@ -96,6 +100,7 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
   gsi: EMPTY_GSI_SNAPSHOT,
 
   manualHeroId: "largo",
+  manualHeroOverride: null,
   difficultyTier: 4,
   insanityWins: 0,
   chapter: 1,
@@ -115,13 +120,19 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
 
   rois: DEFAULT_ROIS,
   lastVisionScan: null,
+  templatesDiagnostics: null,
 
   setActiveTab: (activeTab) => set({ activeTab }),
   setWindowState: (windowState) => set({ windowState }),
   setConfig: (config) => set({ config }),
   setGsi: (gsi) =>
     set((state) => {
-      const detectedHero = getHeroByGsiName(gsi.hero_gsi_name);
+      // Nunca desfaz override manual de herói enquanto ele estiver ativo
+      if (state.manualHeroOverride) {
+        return { gsi };
+      }
+      const gsiFresh = gsi.connected && !gsi.stale;
+      const detectedHero = gsiFresh ? getHeroByGsiName(gsi.hero_gsi_name) : undefined;
       if (detectedHero && detectedHero.id !== state.manualHeroId) {
         const route = getRoutesForHero(detectedHero.id)[0];
         return {
@@ -139,8 +150,24 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
       const route = getRoutesForHero(manualHeroId)[0];
       return {
         manualHeroId,
+        manualHeroOverride: manualHeroId,
         activeSouvenir: route?.starting_souvenir ?? "",
       };
+    }),
+  clearManualHeroOverride: () =>
+    set((state) => {
+      const gsiFresh = state.gsi.connected && !state.gsi.stale;
+      const detectedHero = gsiFresh ? getHeroByGsiName(state.gsi.hero_gsi_name) : undefined;
+      if (detectedHero) {
+        const route = getRoutesForHero(detectedHero.id)[0];
+        return {
+          manualHeroOverride: null,
+          manualHeroId: detectedHero.id,
+          activeSouvenir:
+            route?.starting_souvenir ?? detectedHero.exclusive_souvenirs[0] ?? "",
+        };
+      }
+      return { manualHeroOverride: null };
     }),
   setDifficultyTier: (difficultyTier) =>
     set({ difficultyTier: Math.max(1, Math.min(12, difficultyTier)) }),
@@ -209,7 +236,19 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
     })),
   resetRois: () => set({ rois: DEFAULT_ROIS }),
 
-  setLastVisionScan: (lastVisionScan) => set({ lastVisionScan }),
+  setLastVisionScan: (lastVisionScan) =>
+    set((state) => {
+      if (
+        lastVisionScan &&
+        lastVisionScan.scan_seq > 0 &&
+        state.lastVisionScan &&
+        lastVisionScan.scan_seq < state.lastVisionScan.scan_seq
+      ) {
+        return state;
+      }
+      return { lastVisionScan };
+    }),
+  setTemplatesDiagnostics: (templatesDiagnostics) => set({ templatesDiagnostics }),
   overrideVisionMatch: (matchIndex, correctedId) =>
     set((state) => {
       if (!state.lastVisionScan) return state;
@@ -218,8 +257,22 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
           ? { ...m, id: correctedId, confidence: 1.0, needs_confirmation: false }
           : m
       );
+      const nextOffers = state.lastVisionScan.offers.map((o, i) =>
+        i === matchIndex
+          ? {
+              ...o,
+              best_match_id: correctedId,
+              confidence: 1.0,
+              needs_confirmation: false,
+            }
+          : o
+      );
       return {
-        lastVisionScan: { ...state.lastVisionScan, matches: nextMatches },
+        lastVisionScan: {
+          ...state.lastVisionScan,
+          matches: nextMatches,
+          offers: nextOffers,
+        },
       };
     }),
 }));

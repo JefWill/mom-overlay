@@ -11,13 +11,16 @@ import {
   getSouvenirPivotNote,
   validateItemSupportAugment,
 } from "@/engine";
+import { selectEffectiveState } from "@/store/effectiveState";
 import { useOverlayStore } from "@/store/useOverlayStore";
 
 export function RunAdvisorTab() {
   const {
     gsi,
     manualHeroId,
+    manualHeroOverride,
     setManualHeroId,
+    clearManualHeroOverride,
     difficultyTier,
     setDifficultyTier,
     chapter,
@@ -33,13 +36,21 @@ export function RunAdvisorTab() {
   const [selectedRecipeTarget, setSelectedRecipeTarget] = useState<string | null>(null);
   const [checkAugmentItem, setCheckAugmentItem] = useState("euls_scepter");
 
+  const effective = selectEffectiveState({
+    gsi,
+    manualHeroId,
+    manualHeroOverride,
+    manualGold,
+    manualInventory,
+  });
+
   const heroes = getAllHeroes();
-  const hero = getHeroById(manualHeroId) ?? heroes[0];
+  const hero = getHeroById(effective.effectiveHeroId) ?? heroes[0];
   const routes = getRoutesForHero(hero.id);
   const activeRoute = routes[0] ?? null;
 
-  const effectiveGold = gsi.connected ? gsi.gold : manualGold;
-  const effectiveInventory = gsi.connected ? gsi.inventory_items : manualInventory;
+  const effectiveGold = effective.effectiveGold;
+  const effectiveInventory = effective.effectiveInventory;
 
   const diff = getDifficultyProfile(difficultyTier);
   const lifeCheck = checkExtraLifeReserve(effectiveGold, difficultyTier);
@@ -72,9 +83,26 @@ export function RunAdvisorTab() {
       <section className="rounded-lg border border-carnival-border bg-carnival-panel/90 p-2 space-y-2">
         <div className="grid grid-cols-2 gap-1.5">
           <div>
-            <label className="text-[10px] text-carnival-muted">
-              Herói {gsi.connected && gsi.hero_gsi_name ? "(GSI)" : "(Manual)"}
-            </label>
+            <div className="flex items-center justify-between gap-1">
+              <label className="text-[10px] text-carnival-muted">
+                Herói (
+                {effective.heroSource === "manual_override"
+                  ? "Override"
+                  : effective.heroSource === "gsi"
+                  ? "GSI"
+                  : "Manual"}
+                )
+              </label>
+              {effective.heroSource === "manual_override" && effective.detectedHeroId && (
+                <button
+                  type="button"
+                  onClick={clearManualHeroOverride}
+                  className="text-[9px] font-semibold text-carnival-gold hover:underline"
+                >
+                  Voltar p/ GSI
+                </button>
+              )}
+            </div>
             <select
               value={hero.id}
               onChange={(e) => {
@@ -150,7 +178,7 @@ export function RunAdvisorTab() {
               <input
                 type="number"
                 value={effectiveGold}
-                disabled={gsi.connected}
+                disabled={effective.gsiFresh}
                 onChange={(e) => setManualGold(Number(e.target.value))}
                 className="w-full rounded border border-carnival-border bg-carnival-bg px-1.5 py-1 text-right font-mono text-[11px] text-carnival-gold"
               />
@@ -216,7 +244,7 @@ export function RunAdvisorTab() {
                 type="button"
                 onClick={() => {
                   if (isAntique) setSelectedRecipeTarget(itemId);
-                  else if (!gsi.connected) toggleManualInventoryItem(itemId);
+                  else if (!effective.gsiFresh) toggleManualInventoryItem(itemId);
                 }}
                 className={`rounded border px-2 py-1 text-[10.5px] font-medium transition ${
                   isOwned
@@ -248,7 +276,7 @@ export function RunAdvisorTab() {
                 <button
                   key={`${comp.id}-${idx}`}
                   type="button"
-                  disabled={gsi.connected}
+                  disabled={effective.gsiFresh}
                   onClick={() => toggleManualInventoryItem(comp.id)}
                   className={`flex items-center justify-between rounded px-1.5 py-1 text-[10px] ${
                     comp.owned

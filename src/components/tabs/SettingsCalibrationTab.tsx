@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { FolderCog, Radio, Sliders, Crosshair, RotateCcw } from "lucide-react";
 import {
   autoDetectDotaPath,
+  fetchGsiDebugPayload,
+  fetchTemplatesDiagnostics,
   installGsiCfg,
   persistAppConfig,
   syncVisionRois,
@@ -10,10 +12,20 @@ import type { GsiInstallResult } from "@/types/gsi";
 import { DEFAULT_ROIS, useOverlayStore, type RoiBox } from "@/store/useOverlayStore";
 
 export function SettingsCalibrationTab() {
-  const { config, setConfig, gsi, rois, updateRoi, resetRois } = useOverlayStore();
+  const {
+    config,
+    setConfig,
+    gsi,
+    rois,
+    updateRoi,
+    resetRois,
+    templatesDiagnostics,
+    setTemplatesDiagnostics,
+  } = useOverlayStore();
   const [dotaPath, setDotaPath] = useState(config.dota_path ?? "");
   const [installResult, setInstallResult] = useState<GsiInstallResult | null>(null);
-  const [showRawJson, setShowRawJson] = useState(false);
+  const [showDebugJson, setShowDebugJson] = useState(false);
+  const [debugJson, setDebugJson] = useState<string | null>(null);
 
   useEffect(() => {
     if (!dotaPath) {
@@ -22,6 +34,21 @@ export function SettingsCalibrationTab() {
       });
     }
   }, [dotaPath]);
+
+  useEffect(() => {
+    if (!templatesDiagnostics) {
+      fetchTemplatesDiagnostics().then((diag) => setTemplatesDiagnostics(diag));
+    }
+  }, [setTemplatesDiagnostics, templatesDiagnostics]);
+
+  const handleToggleDebugJson = async () => {
+    const next = !showDebugJson;
+    setShowDebugJson(next);
+    if (next) {
+      const redacted = await fetchGsiDebugPayload();
+      setDebugJson(redacted);
+    }
+  };
 
   const handleSaveConfig = async (patch: Partial<typeof config>) => {
     const next = { ...config, ...patch };
@@ -60,31 +87,76 @@ export function SettingsCalibrationTab() {
           </div>
           <span
             className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold ${
-              gsi.connected
+              gsi.connected && !gsi.stale
                 ? "bg-emerald-500/20 text-emerald-300"
+                : gsi.stale
+                ? "bg-amber-500/20 text-amber-300"
                 : "bg-rose-500/20 text-rose-300"
             }`}
           >
-            {gsi.connected ? "CONECTADO" : "OFFLINE"}
+            {gsi.connected && !gsi.stale
+              ? "CONECTADO"
+              : gsi.stale
+              ? "EXPIRADO"
+              : "OFFLINE"}
           </span>
         </div>
 
         <div className="text-[10px] text-carnival-muted">
           Último pacote: {gsi.last_received_iso ?? "Nenhum recebido ainda"}
         </div>
+        {gsi.disconnected_reason && (
+          <div className="text-[9.5px] text-amber-300">{gsi.disconnected_reason}</div>
+        )}
 
         <button
           type="button"
-          onClick={() => setShowRawJson((v) => !v)}
+          onClick={handleToggleDebugJson}
           className="text-[10px] font-semibold text-carnival-gold hover:underline"
         >
-          {showRawJson ? "Ocultar último JSON GSI" : "Inspecionar último JSON GSI"}
+          {showDebugJson
+            ? "Ocultar debug GSI (redigido)"
+            : "Inspecionar último JSON GSI (redigido)"}
         </button>
 
-        {showRawJson && (
+        {showDebugJson && (
           <pre className="max-h-36 overflow-auto rounded bg-carnival-bg p-2 font-mono text-[9.5px] text-emerald-200">
-            {gsi.raw_json ?? "// Nenhum payload recebido do Dota 2 ainda."}
+            {debugJson ?? "// Nenhum payload válido recebido do Dota 2 ainda."}
           </pre>
+        )}
+        <p className="text-[9.5px] text-carnival-muted">
+          Nota: alteração de porta GSI requer reiniciar o overlay e reinstalar o arquivo{" "}
+          <code>.cfg</code>. Timeout atual: <strong>{config.gsi_timeout_secs}s</strong>.
+        </p>
+      </section>
+
+      {/* Diagnóstico de Templates (Bundle Tauri + Override AppData) */}
+      <section className="rounded-lg border border-carnival-border bg-carnival-panel/90 p-2 space-y-1">
+        <div className="flex items-center justify-between text-[10.5px]">
+          <span className="font-semibold text-purple-200">Templates Visuais (F8)</span>
+          <span
+            className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
+              templatesDiagnostics?.ready
+                ? "bg-emerald-500/20 text-emerald-300"
+                : "bg-amber-500/20 text-amber-300"
+            }`}
+          >
+            {templatesDiagnostics?.ready
+              ? `${templatesDiagnostics.total} CARREGADOS`
+              : "0 TEMPLATES"}
+          </span>
+        </div>
+        {templatesDiagnostics && (
+          <div className="space-y-0.5 text-[9.5px] text-carnival-muted">
+            <div>
+              Origem: <code className="text-carnival-text">{templatesDiagnostics.source}</code>
+            </div>
+            <div>
+              Souvenirs: {templatesDiagnostics.by_category.souvenirs} • Antiguidades:{" "}
+              {templatesDiagnostics.by_category.antiques} • Itens:{" "}
+              {templatesDiagnostics.by_category.items}
+            </div>
+          </div>
         )}
       </section>
 

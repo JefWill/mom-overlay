@@ -4,13 +4,18 @@ import {
   getBossTacticalBrief,
   getRoutesForHero,
 } from "@/engine";
+import { selectEffectiveState } from "@/store/effectiveState";
 import { useOverlayStore } from "@/store/useOverlayStore";
 
 const SHUFFLE_SYMBOLS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
 
 export function BossMinigamesTab() {
   const {
+    gsi,
     manualHeroId,
+    manualHeroOverride,
+    manualGold,
+    manualInventory,
     difficultyTier,
     insanityWins,
     setInsanityWins,
@@ -24,8 +29,16 @@ export function BossMinigamesTab() {
     resetShuffleBoard,
   } = useOverlayStore();
 
+  const effective = selectEffectiveState({
+    gsi,
+    manualHeroId,
+    manualHeroOverride,
+    manualGold,
+    manualInventory,
+  });
+
   const brief = getBossTacticalBrief(difficultyTier, insanityWins);
-  const activeRoute = getRoutesForHero(manualHeroId)[0] ?? null;
+  const activeRoute = getRoutesForHero(effective.effectiveHeroId)[0] ?? null;
   const cursePenalty = getAutomatonCursePenaltyPct(zeroLifeDeaths);
 
   return (

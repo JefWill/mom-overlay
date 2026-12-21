@@ -55,10 +55,18 @@ export function HudShell({ children, onTriggerVision }: HudShellProps) {
               MoM 7.42
             </span>
             <span
-              title={gsi.connected ? "GSI conectado" : "Modo Manual (GSI offline)"}
+              title={
+                gsi.connected && !gsi.stale
+                  ? "GSI conectado (fresco)"
+                  : gsi.stale
+                  ? "GSI expirado — usando fallback manual"
+                  : "Modo Manual (GSI offline)"
+              }
               className={`h-2 w-2 shrink-0 rounded-full ${
-                gsi.connected
+                gsi.connected && !gsi.stale
                   ? "bg-carnival-emerald shadow-[0_0_6px_#22c55e]"
+                  : gsi.stale
+                  ? "bg-amber-400 shadow-[0_0_6px_#fbbf24]"
                   : "bg-carnival-crimson/80"
               }`}
             />
