@@ -41,13 +41,15 @@ Execute `npm run validate:data` para listar automaticamente as inconsistências 
 - **Arquivos legados não reconciliados:** `augments.json` e `strange_exchange.json` continuam marcados como patch `"7.42a"` enquanto os arquivos v2 (`heroes`, `souvenirs`, `items`, `routes`, `antiques`) usam `"2026-12-09"`.
 - **Templates visuais (`F8`):** `templates/souvenirs`, `templates/antiques` e `templates/items` estão empacotados como recursos Tauri, porém ainda vazios.
 
-## Divergências de Mecânica Documentadas (Próxima Rodada)
+## Divergências de Mecânica (Reconciliadas em 3 Camadas)
 
-As lógicas abaixo **não** foram alteradas nesta rodada do vertical slice; ficam registradas para reconciliação dedicada com fonte primária:
+As três divergências registradas no pacote `01-resumo-tecnico-mecanicas.md` (vídeo *thewondercow*, 18/12/2026, patch 09/12/2026) foram reconciliadas separando explicitamente: **(L1) regra determinística do jogo**, **(L2) estatística empírica** e **(L3) recomendação estratégica**:
 
-1. **Strange Exchange (`src/engine/strangeExchange.ts`):** `01-resumo-tecnico-mecanicas.md` aponta ordem ótima até 24 pts como `Power → Shop 4 → Power 7 → Resources 2 → Fortune 4 + Spells 4` (evitando `Survival 1–4`, `Fortune 5–8` e `Shop 5+`), divergindo da heurística atual (`Power 1–3 → Shop 1–4 → stylePrimary`).
-2. **Rerolls (`src/engine/shopAdvisor.ts`):** o resumo técnico relata custo base `50` no Ato 1, `+75` por ato e penalidade indireta do *pin* na progressão de lendárias (`+0.2 p.p.` por augment não-lendário visto).
-3. **Eldritch / Encore (`src/engine/eldritchAndBoss.ts` / `difficulty.ts`):** o resumo técnico relata ausência de penalidade detectável de win rate em Eldritch misto (positivo + Eldritch) e `90%+` de derrota ao entrar na Fase Encore com `< 5` vidas do time.
+| Mecânica | Módulo | L1 — Regra determinística | L2 — Estatística empírica (vídeo 18/12/2026) | L3 — Recomendação |
+|---|---|---|---|---|
+| **Strange Exchange** | `src/engine/strangeExchange.ts` + `StrangeExchangeTab.tsx` | Custos por nó em `data/strange_exchange.json` (inalterados), fórmula de Cogs `20 + 2p` (ex.: `27 → 28 = 74`), Capstones R8 travados `< 30` pts. | Ordem dos primeiros 24 pts (regressão do autor): `Power 1–3 → Shop 1–4 → Power 4–7 → Resources 1–2 → Fortune 1–4 + Spells 1–4`; `Fortune 5–8` vence ~3% menos; `Survival 1–4` e `Shop 5+` piores espaços. | Aplicar ordem empírica; além dela, sobra sem gastar por padrão ou fallback opcional (`Attack` / `Resources` até R8). |
+| **Rerolls & Pin** | `src/engine/reroll.ts` + `src/engine/shopAdvisor.ts` | Preço-base `50g` no Ato 1, `+75g` por ato seguinte (`125g` no 2, `200g` no 3); escala com uso (incremento exato desconhecido → `null`). | Pinar remove ~`1/3` dos slots do contador progressivo de lendários (`+0,2 p.p.` por augment não-lendário visto); reserva de vida ≥`500g` em tiers altos. | Evitar reroll nos Capítulos 1–2; janela de pesca = Capítulo 3 antes do boss com reserva segura; evitar *pin* salvo desconto pesado ou raridade alta necessária e ainda inacessível. |
+| **Eldritch / Encore** | `src/engine/eldritchAndBoss.ts` + `BossMinigamesTab.tsx` | Fase Encore (sem Shrine) ativa a partir de Harlequin (tier 4); `evaluateEldritchModifier` retorna `null` quando `damageProfile === "unknown"`. | Eldritch misto: sem penalidade detectável na WR. Eldritch puro: `< 1%` WR por item. Encore `< 5` vidas: `90%+` derrota. Bosses estágio 1–2 com `≥ 3` vidas: ~`85%` sobrevivência. Trade-off de mortes difere entre Harlequin/Puppet King e Insanity. | Misto: comprável se o bônus positivo compensar. Puro: evitar ou contornar via componentes limpos / Cleanser. Controlar vidas do time para entrar no Encore com `≥ 5`. |
 
 ## Como rodar no Windows
 
