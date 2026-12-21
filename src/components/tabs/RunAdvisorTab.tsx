@@ -3,10 +3,10 @@ import { AlertTriangle, ArrowRightLeft, Coins, Sparkles, Users } from "lucide-re
 import {
   checkExtraLifeReserve,
   getAllHeroes,
+  getBuildForSouvenir,
   getDifficultyProfile,
   getHeroById,
   getRerollAdvice,
-  getRoutesForHero,
   getSouvenirById,
   getSouvenirPivotNote,
   validateItemSupportAugment,
@@ -43,7 +43,8 @@ export function RunAdvisorTab() {
 
   const heroes = getAllHeroes();
   const hero = getHeroById(effective.effectiveHeroId) ?? heroes[0];
-  const activeRoute = getRoutesForHero(hero.id)[0] ?? null;
+  const resolvedBuild = getBuildForSouvenir(hero.id, activeSouvenir);
+  const activeRoute = resolvedBuild.route;
 
   const effectiveGold = effective.effectiveGold;
   const diff = getDifficultyProfile(difficultyTier);
@@ -172,18 +173,22 @@ export function RunAdvisorTab() {
       {activeRoute && (
         <section className="rounded-lg border border-carnival-border bg-carnival-panel/90 p-2 space-y-1.5">
           <div className="flex items-center justify-between gap-1 text-[10.5px]">
-            <span className="truncate font-bold text-carnival-gold">{activeRoute.name}</span>
+            <span className="truncate font-bold text-carnival-gold">
+              {resolvedBuild.isSouvenirSpecific && activeSouvenir
+                ? `${hero.name} — ${getSouvenirById(activeSouvenir)?.name ?? activeSouvenir}`
+                : activeRoute.name}
+            </span>
             <span className="shrink-0 font-mono text-[9.5px] text-carnival-muted">
-              {activeRoute.empirical.souvenir_overall_win_rate_pct ?? "?"}% / H+{" "}
-              {activeRoute.empirical.souvenir_harlequin_plus_win_rate_pct ?? "?"}%
+              {resolvedBuild.overallWinRatePct ?? "?"}% / H+{" "}
+              {resolvedBuild.harlequinPlusWinRatePct ?? "?"}%
             </span>
           </div>
-          {activeRoute.augment_to_chase && (
+          {resolvedBuild.augmentToChase && (
             <div className="text-[10px] text-carnival-muted">
               Augment alvo:{" "}
-              <strong className="text-purple-200">{activeRoute.augment_to_chase}</strong>
+              <strong className="text-purple-200">{resolvedBuild.augmentToChase}</strong>
               {" • "}
-              <span>{activeRoute.empirical.souvenir_runs_text ?? "amostra n/v"}</span>
+              <span>{resolvedBuild.souvenirRunsText ?? "amostra n/v"}</span>
             </div>
           )}
 

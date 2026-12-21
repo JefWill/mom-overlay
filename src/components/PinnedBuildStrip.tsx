@@ -4,10 +4,10 @@ import {
   expandAntiqueRecipe,
   getAllHeroes,
   getAntiqueById,
+  getBuildForSouvenir,
   getCatalogItemById,
   getDifficultyProfile,
   getHeroById,
-  getRoutesForHero,
   getSouvenirById,
   normalizeItemId,
 } from "@/engine";
@@ -45,12 +45,13 @@ export function PinnedBuildStrip() {
     hero.provenance.verification_status === "verified_from_image" ||
     hero.provenance.verification_status === "verified_primary_game";
 
-  const activeRoute = getRoutesForHero(hero.id)[0] ?? null;
+  const resolvedBuild = getBuildForSouvenir(hero.id, activeSouvenir);
+  const activeRoute = resolvedBuild.route;
   const diff = getDifficultyProfile(difficultyTier);
   const lifeCheck = checkExtraLifeReserve(effective.effectiveGold, difficultyTier);
   const ownedSet = new Set(effective.effectiveInventory.map(normalizeItemId));
 
-  const coreIds = activeRoute?.core_item_ids_verified ?? [];
+  const coreIds = resolvedBuild.coreItemIds;
   const ownedCoreCount = coreIds.filter((id) => ownedSet.has(normalizeItemId(id))).length;
   const souvenirId = activeSouvenir || activeRoute?.starting_souvenir_id || "";
   const souvenirName = souvenirId

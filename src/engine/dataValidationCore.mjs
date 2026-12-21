@@ -631,6 +631,51 @@ export function validateGameDataCore(bundle) {
         message: `Ícone não verificado (${slot.evidence}): ${slot.notes}`,
       });
     }
+
+    if (Array.isArray(route.souvenir_builds)) {
+      for (const dup of findDuplicates(route.souvenir_builds.map((sb) => sb.souvenir_id))) {
+        hardErrors.push({
+          code: "duplicate_id",
+          file: "routes.json",
+          subject: `${route.id}.souvenir_builds`,
+          message: `souvenir_id duplicado "${dup}" em ${route.id}.souvenir_builds.`,
+        });
+      }
+
+      for (const sb of route.souvenir_builds) {
+        const subject = `${route.id}.souvenir_builds.${sb.souvenir_id}`;
+        validateVerifiedProvenance(hardErrors, "routes.json", subject, sb.provenance);
+
+        if (!souvenirById.has(sb.souvenir_id) || !heroSouvenirs.has(sb.souvenir_id)) {
+          hardErrors.push({
+            code: "broken_reference",
+            file: "routes.json",
+            subject,
+            message: `souvenir_build em "${route.id}" cita souvenir_id "${sb.souvenir_id}" inexistente ou ausente em ${hero.id}.known_souvenir_ids.`,
+          });
+        }
+
+        for (const itemId of sb.core_item_ids_verified ?? []) {
+          if (!fullItemCatalogIds.has(itemId)) {
+            hardErrors.push({
+              code: "broken_reference",
+              file: "routes.json",
+              subject: `${subject}.core_item_ids_verified`,
+              message: `souvenir_build "${sb.souvenir_id}" em "${route.id}" cita core item "${itemId}" ausente de items.json/antiques.json/base_items.`,
+            });
+          }
+        }
+
+        for (const slot of sb.unverified_core_item_slots ?? []) {
+          knownGaps.push({
+            code: "unverified_core_item_icon",
+            file: "routes.json",
+            subject: `${subject}.slot_${slot.slot}`,
+            message: `Ícone não verificado (${slot.evidence}): ${slot.notes}`,
+          });
+        }
+      }
+    }
   }
 
   // 10. Itens passivos em augments.json ausentes do catálogo local

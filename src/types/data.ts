@@ -177,6 +177,19 @@ export interface RouteEmpiricalMetrics {
   souvenir_harlequin_plus_delta_pp: number | null;
 }
 
+export interface SouvenirBuildRecord {
+  souvenir_id: string;
+  core_item_ids_verified: string[];
+  unverified_core_item_slots: RouteUnverifiedCoreSlot[];
+  augment_to_chase: string | null;
+  souvenir_runs_text: string | null;
+  overall_win_rate_pct: number | null;
+  harlequin_plus_win_rate_pct: number | null;
+  overall_delta_pp: number | null;
+  harlequin_plus_delta_pp: number | null;
+  provenance: DataProvenance;
+}
+
 /**
  * Camada empírica e de recomendação (Schema v2).
  * Separada dos catálogos determinísticos.
@@ -205,6 +218,7 @@ export interface RouteRecord {
   boss_survival_items: string[];
   synergy_notes: string | null;
   souvenir_pivots: Record<string, string>;
+  souvenir_builds?: SouvenirBuildRecord[];
   empirical: RouteEmpiricalMetrics;
   provenance: DataProvenance;
 }

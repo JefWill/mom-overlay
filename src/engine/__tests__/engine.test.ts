@@ -85,8 +85,8 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     expect(souvenirs.every((s) => s.scope === "unknown")).toBe(true);
 
     const items = getAllCatalogItems();
-    expect(items.length).toBe(14);
-    expect(items.every((i) => i.cost === null)).toBe(true);
+    expect(items.length).toBe(19);
+    expect(items.every((i) => i.cost !== null)).toBe(true);
 
     const routes = getAllRoutes();
     expect(routes).toHaveLength(3);

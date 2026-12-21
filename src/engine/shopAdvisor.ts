@@ -15,6 +15,7 @@ import {
   getAntiqueById,
   normalizeItemId,
 } from "./recipes";
+import { getRerollBasePrice } from "./reroll";
 
 const heroesDb = heroesDbRaw as HeroesDatabase;
 const augmentsDb = augmentsDbRaw as AugmentsDatabase;
@@ -109,28 +110,45 @@ export function calculateAugmentPriceInflation(
 }
 
 /**
- * Disciplina de reroll por capítulo: desencoraja rerolls nos Capítulos 1–2.
+ * Disciplina de reroll por capítulo:
+ * - [regra] preço-base: 50g no Ato 1, +75g por ato seguinte (escala com o uso; incremento desconhecido).
+ * - [empírico] vídeo 18/12/2026: rerollar cedo encarece rerolls tardios e compete com reserva de vida (≥500g em tiers altos).
+ * - [recomendação] evitar nos Capítulos 1–2; janela de pesca = Capítulo 3 antes do boss, preservando reserva de Vida Extra.
  */
 export function getRerollAdvice(chapter: 1 | 2 | 3, currentGold: number, extraLifeGold: number): {
   allowReroll: boolean;
   message: string;
+  estimatedBasePrice: number | null;
+  layerNote: string;
 } {
+  const estimatedBasePrice = getRerollBasePrice(chapter);
+  const priceTag =
+    estimatedBasePrice != null
+      ? `base ${estimatedBasePrice}g (+uso desconhecido)`
+      : "base indisponível";
+  const layerNote = `[regra] ${priceTag} • [empírico] vídeo 18/12/2026 (patch 09/12/2026)`;
+
   if (chapter <= 2) {
     return {
       allowReroll: false,
-      message: `Capítulo ${chapter}: evite dar reroll na loja; guarde ouro para promoções (sale) e para o Capítulo 3.`,
+      estimatedBasePrice,
+      layerNote,
+      message: `[recomendação] Capítulo ${chapter} (${priceTag}): evite dar reroll na loja; guarde ouro para a reserva de Vida Extra (${extraLifeGold}g; ≥500g nos tiers altos), promoções e a janela de pesca no Capítulo 3 antes do boss.`,
     };
   }
   if (currentGold < extraLifeGold) {
     return {
       allowReroll: false,
-      message: `Capítulo 3: segure rerolls até garantir a reserva de Vida Extra (${extraLifeGold}g).`,
+      estimatedBasePrice,
+      layerNote,
+      message: `[recomendação] Capítulo 3 (${priceTag}): segure rerolls até garantir a reserva de Vida Extra (${extraLifeGold}g).`,
     };
   }
   return {
     allowReroll: true,
-    message:
-      "Capítulo 3 com reserva de Vida Extra segura: reroll liberado para fechar Antiguidades finais ou peças-chave.",
+    estimatedBasePrice,
+    layerNote,
+    message: `[recomendação] Capítulo 3 antes do boss (${priceTag}) com reserva de Vida Extra segura: janela ideal para pescar Antiguidades finais ou peças-chave.`,
   };
 }
 

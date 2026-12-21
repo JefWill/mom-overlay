@@ -123,6 +123,135 @@
       "boss_survival_items": [],
       "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. damage_profile mantido 'unknown' porque o slide não define perfil formal.",
       "souvenir_pivots": {},
+      "souvenir_builds": [
+        {
+          "souvenir_id": "axe_souvenir",
+          "core_item_ids_verified": ["assault_cuirass", "aghanims_scepter", "shivas_guard", "octarine_core"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Tidal Wave",
+          "souvenir_runs_text": "97 runs",
+          "overall_win_rate_pct": 46,
+          "harlequin_plus_win_rate_pct": 23,
+          "overall_delta_pp": 14.3,
+          "harlequin_plus_delta_pp": 0.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 1 Axe)"]
+          }
+        },
+        {
+          "souvenir_id": "captains_wheel",
+          "core_item_ids_verified": ["kaya", "shivas_guard", "vladmirs_offering", "octarine_core"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Tidal Wave",
+          "souvenir_runs_text": "1.2k runs",
+          "overall_win_rate_pct": 42,
+          "harlequin_plus_win_rate_pct": 36,
+          "overall_delta_pp": 9.9,
+          "harlequin_plus_delta_pp": 13.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel)"]
+          }
+        },
+        {
+          "souvenir_id": "ball_of_light",
+          "core_item_ids_verified": ["aghanims_scepter", "shivas_guard", "vladmirs_offering", "phase_boots"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Admirals Rum",
+          "souvenir_runs_text": "36 runs",
+          "overall_win_rate_pct": 39,
+          "harlequin_plus_win_rate_pct": 21,
+          "overall_delta_pp": 6.8,
+          "harlequin_plus_delta_pp": -2.3,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 3 Ball of Light)"]
+          }
+        },
+        {
+          "souvenir_id": "skeletal_grimoire",
+          "core_item_ids_verified": ["daedalus", "satanic", "vladmirs_offering"],
+          "unverified_core_item_slots": [
+            {
+              "slot": 3,
+              "status": "unverified_icon",
+              "evidence": "imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire, core item #3)",
+              "notes": "Ícone corresponde a Armlet of Mordiggian (item_armlet), ainda ausente de data/items.json; mantido como unverified_icon até inclusão no catálogo."
+            }
+          ],
+          "augment_to_chase": "Admirals Rum",
+          "souvenir_runs_text": "71 runs",
+          "overall_win_rate_pct": 37,
+          "harlequin_plus_win_rate_pct": 22,
+          "overall_delta_pp": 4.5,
+          "harlequin_plus_delta_pp": -1.5,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire)"]
+          }
+        },
+        {
+          "souvenir_id": "old_pebble",
+          "core_item_ids_verified": ["aghanims_scepter", "satanic", "assault_cuirass", "phase_boots"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Admirals Rum",
+          "souvenir_runs_text": "99 runs",
+          "overall_win_rate_pct": 35,
+          "harlequin_plus_win_rate_pct": 20,
+          "overall_delta_pp": 3.2,
+          "harlequin_plus_delta_pp": -3.0,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 5 Old Pebble)"]
+          }
+        },
+        {
+          "souvenir_id": "rigwarls_backplate",
+          "core_item_ids_verified": ["octarine_core", "assault_cuirass", "vladmirs_offering", "aghanims_scepter"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Tidal Wave",
+          "souvenir_runs_text": "89 runs",
+          "overall_win_rate_pct": 35,
+          "harlequin_plus_win_rate_pct": 20,
+          "overall_delta_pp": 2.7,
+          "harlequin_plus_delta_pp": -3.3,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 6 Rigwarl's Backplate)"]
+          }
+        }
+      ],
       "empirical": {
         "hero_total_runs_exact": 5692,
         "hero_overall_win_rate_pct": 33,
@@ -251,6 +380,143 @@
       "boss_survival_items": [],
       "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #1 confirmado como Watcher's Gaze (correspondência 1:1 com Slide 2 + catálogo público).",
       "souvenir_pivots": {},
+      "souvenir_builds": [
+        {
+          "souvenir_id": "veil_of_avernus",
+          "core_item_ids_verified": ["vladmirs_offering", "daedalus", "satanic", "aghanims_scepter"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Overwhelming Odds",
+          "souvenir_runs_text": "128 runs",
+          "overall_win_rate_pct": 48,
+          "harlequin_plus_win_rate_pct": 33,
+          "overall_delta_pp": 7.2,
+          "harlequin_plus_delta_pp": -0.4,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 1 Veil of Avernus)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "stonehall_gauntlet",
+          "core_item_ids_verified": ["watchers_gaze", "daedalus", "vladmirs_offering", "satanic"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Outfight Them",
+          "souvenir_runs_text": "1.3k runs",
+          "overall_win_rate_pct": 48,
+          "harlequin_plus_win_rate_pct": 39,
+          "overall_delta_pp": 6.3,
+          "harlequin_plus_delta_pp": 6.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "shadow_priests_chasuble",
+          "core_item_ids_verified": ["watchers_gaze", "satanic", "consecrated_wraps", "phase_boots"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Moment Of Courage",
+          "souvenir_runs_text": "63 runs",
+          "overall_win_rate_pct": 44,
+          "harlequin_plus_win_rate_pct": 30,
+          "overall_delta_pp": 3.2,
+          "harlequin_plus_delta_pp": -3.4,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 3 Shadow Priest's Chasuble)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "bronze_legion_emblem",
+          "core_item_ids_verified": ["watchers_gaze", "daedalus", "sange_and_yasha", "assault_cuirass"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Moment Of Courage",
+          "souvenir_runs_text": "1.3k runs",
+          "overall_win_rate_pct": 44,
+          "harlequin_plus_win_rate_pct": 36,
+          "overall_delta_pp": 3.0,
+          "harlequin_plus_delta_pp": 2.8,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 4 Bronze Legion Emblem)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "commanders_warhorn",
+          "core_item_ids_verified": ["watchers_gaze", "daedalus", "satanic", "assault_cuirass"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Overwhelming Odds",
+          "souvenir_runs_text": "1.4k runs",
+          "overall_win_rate_pct": 42,
+          "harlequin_plus_win_rate_pct": 36,
+          "overall_delta_pp": 0.9,
+          "harlequin_plus_delta_pp": 2.5,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 5 Commander's Warhorn)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "pyrebrand",
+          "core_item_ids_verified": ["aghanims_scepter", "daedalus", "sange_and_yasha", "satanic"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Press The Attack",
+          "souvenir_runs_text": "874 runs",
+          "overall_win_rate_pct": 41,
+          "harlequin_plus_win_rate_pct": 33,
+          "overall_delta_pp": -0.6,
+          "harlequin_plus_delta_pp": -0.2,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/15-legion-commander-slide3.jpg (row 6 Pyrebrand)"]
+          }
+        }
+      ],
       "empirical": {
         "hero_total_runs_exact": 7260,
         "hero_overall_win_rate_pct": 40,
@@ -380,6 +646,141 @@
       "boss_survival_items": [],
       "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #2 confirmado como Treads of Ermacor (correspondência 1:1 com Slide 2 + catálogo público).",
       "souvenir_pivots": {},
+      "souvenir_builds": [
+        {
+          "souvenir_id": "zaru_kina_cape",
+          "core_item_ids_verified": ["watchers_gaze", "treads_of_ermacor", "desolator", "monkey_king_bar"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Take Aim",
+          "souvenir_runs_text": "197 runs",
+          "overall_win_rate_pct": 39,
+          "harlequin_plus_win_rate_pct": 28,
+          "overall_delta_pp": 7.7,
+          "harlequin_plus_delta_pp": 6.5,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 1 Zaru'Kina Cape)"]
+          }
+        },
+        {
+          "souvenir_id": "chaotic_sacrifice",
+          "core_item_ids_verified": ["treads_of_ermacor", "satanic", "butterfly", "mjollnir"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Keen Scope",
+          "souvenir_runs_text": "65 runs",
+          "overall_win_rate_pct": 39,
+          "harlequin_plus_win_rate_pct": 29,
+          "overall_delta_pp": 7.0,
+          "harlequin_plus_delta_pp": 7.7,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 2 Chaotic Sacrifice)"]
+          }
+        },
+        {
+          "souvenir_id": "gatling_core",
+          "core_item_ids_verified": ["daedalus", "satanic", "butterfly"],
+          "unverified_core_item_slots": [
+            {
+              "slot": 4,
+              "status": "unverified_icon",
+              "evidence": "imagens/24-sniper-slide3.jpg (row 3 Gatling Core, core item #4)",
+              "notes": "Ícone corresponde a Hurricane Pike (item_hurricane_pike), ainda ausente de data/items.json; mantido como unverified_icon até inclusão no catálogo."
+            }
+          ],
+          "augment_to_chase": "Concussive Grenade",
+          "souvenir_runs_text": "428 runs",
+          "overall_win_rate_pct": 38,
+          "harlequin_plus_win_rate_pct": 27,
+          "overall_delta_pp": 6.7,
+          "harlequin_plus_delta_pp": 5.8,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/24-sniper-slide3.jpg (row 3 Gatling Core)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "training_scope",
+          "core_item_ids_verified": ["daedalus", "treads_of_ermacor", "satanic", "aghanims_scepter"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Concussive Grenade",
+          "souvenir_runs_text": "2.2k runs",
+          "overall_win_rate_pct": 36,
+          "harlequin_plus_win_rate_pct": 27,
+          "overall_delta_pp": 4.9,
+          "harlequin_plus_delta_pp": 5.6,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/24-sniper-slide3.jpg (row 4 Training Scope)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "side_gunner",
+          "core_item_ids_verified": ["watchers_gaze", "satanic", "daedalus", "butterfly"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Take Aim",
+          "souvenir_runs_text": "294 runs",
+          "overall_win_rate_pct": 35,
+          "harlequin_plus_win_rate_pct": 24,
+          "overall_delta_pp": 3.6,
+          "harlequin_plus_delta_pp": 3.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 5 Side Gunner)"]
+          }
+        },
+        {
+          "souvenir_id": "paragons_hammer",
+          "core_item_ids_verified": ["daedalus", "butterfly", "desolator", "monkey_king_bar"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Assassinate",
+          "souvenir_runs_text": "162 runs",
+          "overall_win_rate_pct": 34,
+          "harlequin_plus_win_rate_pct": 20,
+          "overall_delta_pp": 2.5,
+          "harlequin_plus_delta_pp": -1.0,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 6 Paragon's Hammer)"]
+          }
+        }
+      ],
       "empirical": {
         "hero_total_runs_exact": 10909,
         "hero_overall_win_rate_pct": 32,

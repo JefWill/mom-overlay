@@ -16,9 +16,9 @@ import {
   getAllowedAntiquesRanked,
   getAntiqueById,
   getBaseItemById,
+  getBuildForSouvenir,
   getDifficultyProfile,
   getHeroById,
-  getRoutesForHero,
   isHeroAntiquePoolVerified,
   normalizeItemId,
 } from "@/engine";
@@ -42,6 +42,7 @@ export function ShopRngTab() {
     manualGold,
     difficultyTier,
     chapter,
+    activeSouvenir,
     gsi,
     manualInventory,
     toggleManualInventoryItem,
@@ -72,7 +73,15 @@ export function ShopRngTab() {
 
   const hero = getHeroById(effective.effectiveHeroId);
   const poolVerified = isHeroAntiquePoolVerified(hero);
-  const activeRoute = getRoutesForHero(effective.effectiveHeroId)[0] ?? null;
+  const resolvedBuild = getBuildForSouvenir(effective.effectiveHeroId, activeSouvenir);
+  const activeRoute = useMemo(() => {
+    if (!resolvedBuild.route) return null;
+    if (!resolvedBuild.isSouvenirSpecific) return resolvedBuild.route;
+    return {
+      ...resolvedBuild.route,
+      core_item_ids_verified: resolvedBuild.coreItemIds,
+    };
+  }, [resolvedBuild.coreItemIds, resolvedBuild.isSouvenirSpecific, resolvedBuild.route]);
   const effectiveInventory = effective.effectiveInventory;
   const ownedSet = useMemo(
     () => new Set(effectiveInventory.map(normalizeItemId)),
