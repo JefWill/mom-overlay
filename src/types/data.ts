@@ -3,6 +3,20 @@ export type AntiqueRole = "cdr" | "spell_amp" | "save" | "lifesteal" | "boss_dps
 export type DamageProfile = "magic" | "physical" | "pure" | "support";
 export type AugmentRarity = "common" | "uncommon" | "rare" | "legendary" | "eldritch";
 export type EldritchSeverity = "acceptable" | "neutral" | "dangerous";
+export type VerificationStatus = "verified" | "unverified" | "unknown" | "needs_ocr";
+export type ProvenanceConfidence = "high" | "medium" | "low" | "unknown";
+
+/**
+ * Metadados mínimos de proveniência para rastreio de origem sem inventar valores.
+ * Campos ausentes significam origem ainda não documentada/verificada.
+ */
+export interface DataProvenance {
+  source?: string | null;
+  source_date?: string | null;
+  patch?: string | null;
+  confidence?: ProvenanceConfidence | number | null;
+  verification_status?: VerificationStatus;
+}
 
 export interface HeroRecord {
   id: string;
@@ -15,10 +29,12 @@ export interface HeroRecord {
   exclusive_souvenirs: string[];
   main_pool: string[];
   flex_pool: string[];
+  provenance?: DataProvenance;
 }
 
 export interface HeroesDatabase {
   patch: string;
+  provenance?: DataProvenance;
   heroes: HeroRecord[];
 }
 
@@ -26,6 +42,7 @@ export interface BaseItemRecord {
   id: string;
   name: string;
   cost: number;
+  provenance?: DataProvenance;
 }
 
 export interface AntiqueRecord {
@@ -38,10 +55,12 @@ export interface AntiqueRecord {
   augment_slots: number;
   roles: AntiqueRole[];
   upgradable_to: string | null;
+  provenance?: DataProvenance;
 }
 
 export interface AntiquesDatabase {
   patch: string;
+  provenance?: DataProvenance;
   base_items: Record<string, BaseItemRecord>;
   antiques: AntiqueRecord[];
 }
@@ -62,10 +81,12 @@ export interface RouteRecord {
   boss_survival_items: string[];
   synergy_notes: string;
   souvenir_pivots: Record<string, string>;
+  provenance?: DataProvenance;
 }
 
 export interface RoutesDatabase {
   patch: string;
+  provenance?: DataProvenance;
   routes: RouteRecord[];
 }
 
@@ -76,6 +97,7 @@ export interface ItemSupportAugment {
   description: string;
   requires_active_cooldown: boolean;
   positioning_rule: string | null;
+  provenance?: DataProvenance;
 }
 
 export interface SocketToolAugment {
@@ -83,6 +105,7 @@ export interface SocketToolAugment {
   name: string;
   category: "socket_tools";
   description: string;
+  provenance?: DataProvenance;
 }
 
 export interface EldritchModifierRecord {
@@ -92,10 +115,12 @@ export interface EldritchModifierRecord {
   penalty_type: string;
   description: string;
   profile_severity: Record<DamageProfile, EldritchSeverity>;
+  provenance?: DataProvenance;
 }
 
 export interface AugmentsDatabase {
   patch: string;
+  provenance?: DataProvenance;
   rarity_price_surcharge: Record<AugmentRarity, number>;
   item_support: ItemSupportAugment[];
   socket_tools: SocketToolAugment[];
@@ -112,6 +137,7 @@ export interface StrangeExchangeNode {
   cost: number;
   is_capstone: boolean;
   effect: string;
+  provenance?: DataProvenance;
 }
 
 export interface StrangeExchangeTrack {
@@ -120,10 +146,12 @@ export interface StrangeExchangeTrack {
   description: string;
   total_cost: number;
   nodes: StrangeExchangeNode[];
+  provenance?: DataProvenance;
 }
 
 export interface StrangeExchangeDatabase {
   patch: string;
+  provenance?: DataProvenance;
   total_nodes: number;
   total_points: number;
   cogs_formula: {
