@@ -95,7 +95,7 @@ export interface ShopRecommendation {
 
 export interface ScoredAntique {
   antique: AntiqueRecord;
-  slotsPer1000Gold: number;
+  slotsPer1000Gold: number | null;
   matchesRoute: boolean;
 }
 

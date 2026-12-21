@@ -50,21 +50,27 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
       "legion_commander",
       "sniper",
     ]);
-    expect(getHeroById("kunkka")?.allowed_antiques_count_observed).toBe(14);
-    expect(getHeroById("legion_commander")?.allowed_antiques_count_observed).toBe(15);
-    expect(getHeroById("sniper")?.allowed_antiques_count_observed).toBe(16);
+    expect(getHeroById("kunkka")?.allowed_antiques_count_observed).toBe(15);
+    expect(getHeroById("legion_commander")?.allowed_antiques_count_observed).toBe(17);
+    expect(getHeroById("sniper")?.allowed_antiques_count_observed).toBe(18);
 
-    for (const hero of heroes) {
-      expect(hero.allowed_antiques).toBeNull();
-      expect(hero.allowed_antiques_status).toBe("unverified");
-      expect(isHeroAntiquePoolVerified(hero)).toBe(false);
+    // Os 3 heróis do slice agora possuem pools allowed_antiques nominalmente verificados
+    for (const id of ["kunkka", "legion_commander", "sniper"]) {
+      const hero = getHeroById(id)!;
+      expect(hero.allowed_antiques_status).toBe("verified");
+      expect(hero.allowed_antiques).toHaveLength(hero.allowed_antiques_count_observed!);
+      expect(isHeroAntiquePoolVerified(hero)).toBe(true);
     }
 
+    // Os 28 heróis fora do slice permanecem unverified sem souvenirs/pools inventados
     const unverified = heroes.filter(
       (h) => h.provenance.verification_status === "unverified"
     );
     expect(unverified).toHaveLength(28);
     for (const h of unverified) {
+      expect(h.allowed_antiques).toBeNull();
+      expect(h.allowed_antiques_status).toBe("unverified");
+      expect(isHeroAntiquePoolVerified(h)).toBe(false);
       expect(h.known_souvenir_ids).toEqual([]);
       expect(h.attribute).toBeNull();
       expect(h.starter).toBeNull();
@@ -113,12 +119,28 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     expect(sniperRoute.unverified_core_item_slots[0]?.status).toBe("unverified_icon");
   });
 
-  it("mantém intactos os catálogos legados de Antiguidades e Strange Exchange nesta rodada", () => {
+  it("reconcilia as 24 antiguidades da união do slice e preserva 6 fora do slice como unverified", () => {
     const antiques = getAllAntiques();
+    expect(antiques).toHaveLength(30);
     const byId = new Map(antiques.map((a) => [a.id, a]));
-    expect(byId.get("princes_knife")?.augment_slots).toBe(8);
-    expect(byId.get("book_of_the_dead")?.augment_slots).toBe(2);
 
+    const reconciled = antiques.filter(
+      (a) => a.provenance.verification_status === "verified_from_image"
+    );
+    expect(reconciled).toHaveLength(24);
+    for (const a of reconciled) {
+      expect(a.augment_slots).toBeNull();
+      expect(a.roles).toBeNull();
+      expect(a.total_cost).not.toBeNull();
+    }
+
+    expect(byId.get("spell_prism")?.total_cost).toBe(5400);
+    expect(byId.get("apex")?.alt_recipes).toHaveLength(3);
+    expect(byId.get("vambrace")?.alt_recipes).toHaveLength(3);
+    expect(byId.get("princes_knife")?.provenance.verification_status).toBe("unverified");
+    expect(byId.get("princes_knife")?.components).toBeNull();
+
+    // Strange Exchange preservado intacto nesta rodada
     const se = getStrangeExchangeData();
     expect(se.tracks).toHaveLength(8);
     const totalNodes = se.tracks.reduce((acc, t) => acc + t.nodes.length, 0);
@@ -163,14 +185,19 @@ describe("Escalada de Dificuldade e Reserva de Vida Extra", () => {
   });
 });
 
-describe("Expansão Recursiva de Receitas (legado)", () => {
-  it("expande Spell Prism recursivamente e abate itens do inventário GSI", () => {
-    const withGsiItems = expandAntiqueRecipe("spell_prism", [
-      "item_quickening_charm",
-      "item_staff_of_wizardry",
-    ]);
-    expect(withGsiItems).not.toBeNull();
-    expect(withGsiItems!.remainingCost).toBe(1800);
+describe("Expansão Recursiva de Receitas (Schema v2)", () => {
+  it("expande Spell Prism reconciliada e retorna null para antiguidade unverified", () => {
+    const full = expandAntiqueRecipe("spell_prism", []);
+    expect(full).not.toBeNull();
+    expect(full!.totalCost).toBe(5400);
+    expect(full!.remainingCost).toBe(5400);
+
+    const withQuickening = expandAntiqueRecipe("spell_prism", ["item_quickening_charm"]);
+    expect(withQuickening).not.toBeNull();
+    // Quickening Charm (2000) possuído -> falta Ultimate Orb (2800) + recipe (600) = 3400
+    expect(withQuickening!.remainingCost).toBe(3400);
+
+    expect(expandAntiqueRecipe("princes_knife")).toBeNull();
   });
 });
 
@@ -184,15 +211,40 @@ describe("Otimizador Strange Exchange (8×8 — lógica preservada nesta rodada)
   });
 });
 
-describe("Assistente de Loja: Pool Não Verificado, Penalidade -50% e Reserva", () => {
-  it("não bloqueia antiguidades silenciosamente quando allowed_antiques é null/unverified", () => {
+describe("Assistente de Loja: Pools Verificados, Pool Não Verificado, Penalidade -50% e Reserva", () => {
+  it("aplica filtro estrito de allowed_antiques nos 3 heróis do slice", () => {
     const kunkkaRoute = getRoutesForHero("kunkka")[0];
-    expect(getAllowedAntiquesRanked("kunkka", kunkkaRoute)).toEqual([]);
+    const lcRoute = getRoutesForHero("legion_commander")[0];
+    const sniperRoute = getRoutesForHero("sniper")[0];
 
-    const offerEval = evaluateShopOffer({
-      offer: { itemId: "spell_prism", name: "Spell Prism", basePrice: 4600 },
+    expect(getAllowedAntiquesRanked("kunkka", kunkkaRoute)).toHaveLength(13);
+    expect(getAllowedAntiquesRanked("legion_commander", lcRoute)).toHaveLength(15);
+    expect(getAllowedAntiquesRanked("sniper", sniperRoute)).toHaveLength(13);
+
+    const forbiddenForKunkka = evaluateShopOffer({
+      offer: { itemId: "ballista", name: "Ballista", basePrice: 6500 },
       heroId: "kunkka",
       route: kunkkaRoute,
+    });
+    expect(forbiddenForKunkka.allowedForHero).toBe(false);
+    expect(forbiddenForKunkka.verdict).toBe("avoid");
+
+    const forbiddenForSniper = evaluateShopOffer({
+      offer: { itemId: "arcanists_armor", name: "Arcanist's Armor", basePrice: 8250 },
+      heroId: "sniper",
+      route: sniperRoute,
+    });
+    expect(forbiddenForSniper.allowedForHero).toBe(false);
+    expect(forbiddenForSniper.verdict).toBe("avoid");
+  });
+
+  it("não bloqueia antiguidades silenciosamente nos 28 heróis unverified", () => {
+    expect(getAllowedAntiquesRanked("axe", null)).toEqual([]);
+
+    const offerEval = evaluateShopOffer({
+      offer: { itemId: "spell_prism", name: "Spell Prism", basePrice: 5400 },
+      heroId: "axe",
+      route: null,
     });
     expect(offerEval.allowedForHero).toBeNull();
     expect(offerEval.verdict).toBe("unknown_pool");

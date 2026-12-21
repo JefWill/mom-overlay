@@ -70,7 +70,11 @@ function findDuplicates(values) {
 }
 
 function isVerifiedStatus(status) {
-  return status === "verified_primary_game" || status === "verified_from_image";
+  return (
+    status === "verified_primary_game" ||
+    status === "verified_from_image" ||
+    status === "verified_public_tracker"
+  );
 }
 
 function validateVerifiedProvenance(hardErrors, file, subject, prov) {
@@ -128,9 +132,9 @@ export function validateGameDataCore(bundle) {
     "souvenirs.json": bundle.souvenirs.patch,
     "items.json": bundle.items.patch,
     "routes.json": bundle.routes.patch,
+    "antiques.json": bundle.antiques.patch,
   };
   const legacyPatches = {
-    "antiques.json": bundle.antiques.patch,
     "augments.json": bundle.augments.patch,
     "strange_exchange.json": bundle.strangeExchange.patch,
   };
@@ -163,7 +167,7 @@ export function validateGameDataCore(bundle) {
         code: "legacy_patch_unreconciled",
         file: "data/",
         subject: "patch",
-        message: `Arquivos legados (antiques/augments/strange_exchange) permanecem marcados como "${pLeg}" enquanto os arquivos v2 usam "${pV2}". Reconciliação prevista para a próxima rodada.`,
+        message: `Arquivos legados (augments/strange_exchange) permanecem marcados como "${pLeg}" enquanto os arquivos v2 usam "${pV2}". Reconciliação prevista para a próxima rodada.`,
       });
     }
   }
@@ -325,8 +329,9 @@ export function validateGameDataCore(bundle) {
   ]);
   const legacyCatalogIds = new Set([...antiqueById.keys(), ...baseItemIds]);
 
-  // 6. Validação de heróis (pool trap, refs, proveniência e lacunas)
+  // 6. Validação de heróis (pool trap, contagem exata, refs, proveniência e lacunas)
   const unverifiedHeroes = [];
+  const verifiedAntiquePoolHeroes = [];
   const heroesWithUnverifiedAntiquePool = [];
   const heroesWithUnknownGsiName = [];
 
@@ -363,15 +368,54 @@ export function validateGameDataCore(bundle) {
         subject: hero.id,
         message: `Pool nominal allowed_antiques de "${hero.id}" ainda não verificado.`,
       });
-    } else if (Array.isArray(hero.allowed_antiques)) {
-      for (const ref of hero.allowed_antiques) {
-        if (!antiqueById.has(ref)) {
+    } else if (hero.allowed_antiques_status === "verified") {
+      verifiedAntiquePoolHeroes.push(hero.id);
+      if (!isVerifiedStatus(hero.provenance?.verification_status)) {
+        hardErrors.push({
+          code: "invalid_provenance",
+          file: "heroes.json",
+          subject: `${hero.id}.provenance`,
+          message: `Herói "${hero.id}" tem allowed_antiques_status="verified", mas sua proveniência não possui status verificado.`,
+        });
+      }
+      if (
+        !Array.isArray(hero.allowed_antiques) ||
+        hero.allowed_antiques_count_observed == null ||
+        hero.allowed_antiques.length !== hero.allowed_antiques_count_observed
+      ) {
+        hardErrors.push({
+          code: "allowed_antiques_count_mismatch",
+          file: "heroes.json",
+          subject: `${hero.id}.allowed_antiques`,
+          message: `Contagem divergente em "${hero.id}": allowed_antiques tem ${Array.isArray(hero.allowed_antiques) ? hero.allowed_antiques.length : "null"} item(ns), mas allowed_antiques_count_observed=${hero.allowed_antiques_count_observed ?? "null"}.`,
+        });
+      }
+      if (Array.isArray(hero.allowed_antiques)) {
+        for (const dup of findDuplicates(hero.allowed_antiques)) {
           hardErrors.push({
-            code: "broken_reference",
+            code: "duplicate_id",
             file: "heroes.json",
             subject: `${hero.id}.allowed_antiques`,
-            message: `Referência quebrada: ${hero.id}.allowed_antiques cita antiguidade inexistente "${ref}".`,
+            message: `Antiguidade duplicada "${dup}" em ${hero.id}.allowed_antiques.`,
           });
+        }
+        for (const ref of hero.allowed_antiques) {
+          const targetAntique = antiqueById.get(ref);
+          if (!targetAntique) {
+            hardErrors.push({
+              code: "broken_reference",
+              file: "heroes.json",
+              subject: `${hero.id}.allowed_antiques`,
+              message: `Referência quebrada: ${hero.id}.allowed_antiques cita antiguidade inexistente "${ref}".`,
+            });
+          } else if (!isVerifiedStatus(targetAntique.provenance?.verification_status)) {
+            hardErrors.push({
+              code: "broken_reference",
+              file: "heroes.json",
+              subject: `${hero.id}.allowed_antiques`,
+              message: `Referência inválida: ${hero.id}.allowed_antiques (verified) cita antiguidade ainda não verificada "${ref}".`,
+            });
+          }
         }
       }
     }
@@ -417,9 +461,40 @@ export function validateGameDataCore(bundle) {
     }
   }
 
-  // 8. Referências de antiguidades -> componentes / upgradable_to
+  // 8. Referências, proveniência e lacunas de antiguidades / base_items (Schema v2)
+  for (const [baseId, baseItem] of Object.entries(bundle.antiques.base_items)) {
+    validateVerifiedProvenance(hardErrors, "antiques.json", `base_items.${baseId}`, baseItem.provenance);
+  }
+
+  let reconciledAntiquesCount = 0;
+  const unverifiedAntiques = [];
+  const antiquesMissingSlotsOrRoles = [];
+
   for (const antique of bundle.antiques.antiques) {
-    for (const comp of antique.components) {
+    validateVerifiedProvenance(hardErrors, "antiques.json", antique.id, antique.provenance);
+
+    if (isVerifiedStatus(antique.provenance?.verification_status)) {
+      reconciledAntiquesCount += 1;
+      if (antique.augment_slots === null || antique.roles === null) {
+        antiquesMissingSlotsOrRoles.push(antique.id);
+        knownGaps.push({
+          code: "missing_antique_slots_or_roles",
+          file: "antiques.json",
+          subject: antique.id,
+          message: `Antiguidade "${antique.id}" reconciliada, mas augment_slots/roles permanecem null (sem fonte primária).`,
+        });
+      }
+    } else {
+      unverifiedAntiques.push(antique.id);
+      knownGaps.push({
+        code: "unverified_antique",
+        file: "antiques.json",
+        subject: antique.id,
+        message: `Antiguidade "${antique.id}" fora do slice ainda não verificada.`,
+      });
+    }
+
+    for (const comp of antique.components ?? []) {
       if (!legacyCatalogIds.has(comp)) {
         hardErrors.push({
           code: "broken_reference",
@@ -429,13 +504,32 @@ export function validateGameDataCore(bundle) {
         });
       }
     }
-    if (antique.upgradable_to && !antiqueById.has(antique.upgradable_to)) {
-      hardErrors.push({
-        code: "broken_reference",
-        file: "antiques.json",
-        subject: `${antique.id}.upgradable_to`,
-        message: `upgradable_to inexistente "${antique.upgradable_to}" em "${antique.id}".`,
-      });
+    for (const altList of antique.alt_recipes ?? []) {
+      for (const comp of altList) {
+        if (!legacyCatalogIds.has(comp)) {
+          hardErrors.push({
+            code: "broken_reference",
+            file: "antiques.json",
+            subject: `${antique.id}.alt_recipes`,
+            message: `Componente inexistente "${comp}" em alt_recipes de "${antique.id}".`,
+          });
+        }
+      }
+    }
+    const upgrades = Array.isArray(antique.upgradable_to)
+      ? antique.upgradable_to
+      : antique.upgradable_to
+      ? [antique.upgradable_to]
+      : [];
+    for (const up of upgrades) {
+      if (!antiqueById.has(up)) {
+        hardErrors.push({
+          code: "broken_reference",
+          file: "antiques.json",
+          subject: `${antique.id}.upgradable_to`,
+          message: `upgradable_to inexistente "${up}" em "${antique.id}".`,
+        });
+      }
     }
   }
 
@@ -578,6 +672,10 @@ export function validateGameDataCore(bundle) {
         .filter((h) => isVerifiedStatus(h.provenance?.verification_status))
         .map((h) => h.id)
         .sort(),
+      verifiedAntiquePoolHeroes: verifiedAntiquePoolHeroes.sort(),
+      reconciledAntiquesCount,
+      unverifiedAntiques: unverifiedAntiques.sort(),
+      antiquesMissingSlotsOrRoles: antiquesMissingSlotsOrRoles.sort(),
       unverifiedHeroes: unverifiedHeroes.sort(),
       heroesWithUnverifiedAntiquePool: heroesWithUnverifiedAntiquePool.sort(),
       heroesWithUnknownGsiName: heroesWithUnknownGsiName.sort(),
@@ -611,7 +709,13 @@ export function formatDataValidationReport(report) {
     `Heróis ainda não verificados (${report.summary.unverifiedHeroes.length}): ${report.summary.unverifiedHeroes.join(", ") || "nenhum"}`
   );
   lines.push(
+    `Pools allowed_antiques verificados (${report.summary.verifiedAntiquePoolHeroes.length}): ${report.summary.verifiedAntiquePoolHeroes.join(", ") || "nenhum"}`
+  );
+  lines.push(
     `Heróis com pool allowed_antiques não verificado (${report.summary.heroesWithUnverifiedAntiquePool.length}): ${report.summary.heroesWithUnverifiedAntiquePool.length === 31 ? "todos os 31" : report.summary.heroesWithUnverifiedAntiquePool.join(", ") || "nenhum"}`
+  );
+  lines.push(
+    `Antiguidades reconciliadas: ${report.summary.reconciledAntiquesCount} | não verificadas fora do slice: ${report.summary.unverifiedAntiques.length} (${report.summary.unverifiedAntiques.join(", ") || "nenhuma"}) | sem augment_slots/roles: ${report.summary.antiquesMissingSlotsOrRoles.length}`
   );
   lines.push(
     `Heróis sem gsi_name confirmado (${report.summary.heroesWithUnknownGsiName.length}): ${report.summary.heroesWithUnknownGsiName.join(", ") || "nenhum"}`

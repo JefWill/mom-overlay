@@ -244,7 +244,10 @@ export function ShopRngTab() {
       <section className="space-y-1.5">
         <div className="flex items-center justify-between px-0.5 text-[10.5px]">
           <span className="font-semibold text-carnival-gold">
-            Pool Permitido ({allowedRanked.length}) • Sockets / 1k Ouro
+            Pool Permitido ({allowedRanked.length})
+            {allowedRanked.some((entry) => entry.slotsPer1000Gold != null)
+              ? " • Sockets / 1k Ouro"
+              : " • Custo verificado"}
           </span>
           <span className="text-carnival-muted">
             Ignorados (-50%): {skippedItemIds.length}
@@ -270,7 +273,7 @@ export function ShopRngTab() {
               offer: {
                 itemId: antique.id,
                 name: antique.name,
-                basePrice: antique.total_cost,
+                basePrice: antique.total_cost ?? 0,
                 onSale: saleMode,
                 preSocketedRarities:
                   preSocketRarity === "none" ? [] : [preSocketRarity],
@@ -342,12 +345,21 @@ export function ShopRngTab() {
 
                 <div className="mt-1 flex items-center justify-between text-[10px] text-carnival-muted">
                   <span>
-                    <strong className="text-purple-300">{antique.augment_slots} sockets</strong>{" "}
-                    ({slotsPer1000Gold}/1k)
+                    {antique.augment_slots != null ? (
+                      <>
+                        <strong className="text-purple-300">{antique.augment_slots} sockets</strong>{" "}
+                        {slotsPer1000Gold != null ? `(${slotsPer1000Gold}/1k)` : ""}
+                      </>
+                    ) : (
+                      <span className="opacity-80">sockets n/v</span>
+                    )}
                   </span>
                   <span className="font-mono text-carnival-gold">
-                    {antique.total_cost + evalRes.inflatedByGold}g
-                    {evalRes.inflatedByGold > 0 ? ` (+${evalRes.inflatedByGold}g)` : ""}
+                    {antique.total_cost != null
+                      ? `${antique.total_cost + evalRes.inflatedByGold}g${
+                          evalRes.inflatedByGold > 0 ? ` (+${evalRes.inflatedByGold}g)` : ""
+                        }`
+                      : "custo n/v"}
                   </span>
                 </div>
 

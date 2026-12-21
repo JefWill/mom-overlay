@@ -6,6 +6,7 @@ export type EldritchSeverity = "acceptable" | "neutral" | "dangerous";
 export type VerificationStatus =
   | "verified_primary_game"
   | "verified_from_image"
+  | "verified_public_tracker"
   | "ocr_only"
   | "unverified"
   | "unknown";
@@ -98,26 +99,33 @@ export interface ItemsDatabase {
 export interface BaseItemRecord {
   id: string;
   name: string;
-  cost: number;
-  provenance?: DataProvenance;
+  gsi_name?: string | null;
+  cost: number | null;
+  provenance: DataProvenance;
 }
 
 export interface AntiqueRecord {
   id: string;
   name: string;
+  gsi_name: string | null;
   is_intermediate: boolean;
-  components: string[];
-  recipe_cost: number;
-  total_cost: number;
-  augment_slots: number;
-  roles: AntiqueRole[];
-  upgradable_to: string | null;
-  provenance?: DataProvenance;
+  in_achievement_checklist: boolean | null;
+  components: string[] | null;
+  alt_recipes?: string[][] | null;
+  recipe_cost: number | null;
+  total_cost: number | null;
+  augment_slots: number | null;
+  roles: AntiqueRole[] | null;
+  upgradable_to: string[] | null;
+  legacy_notes?: string | null;
+  provenance: DataProvenance;
 }
 
 export interface AntiquesDatabase {
+  schema_version: 2;
   patch: string;
-  provenance?: DataProvenance;
+  legacy_snapshot_path: string;
+  provenance: DataProvenance;
   base_items: Record<string, BaseItemRecord>;
   antiques: AntiqueRecord[];
 }

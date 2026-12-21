@@ -28,9 +28,12 @@ export interface DataValidationIssue {
     | "broken_reference"
     | "forbidden_route_antique"
     | "empty_unverified_pool_trap"
+    | "allowed_antiques_count_mismatch"
     | "invalid_provenance"
     | "empirical_field_in_catalog"
     | "unverified_antique_pool"
+    | "unverified_antique"
+    | "missing_antique_slots_or_roles"
     | "unknown_gsi_name"
     | "missing_item_cost"
     | "unverified_core_item_icon"
@@ -51,6 +54,10 @@ export interface DataValidationReport {
     knownGapCount: number;
     canonicalHeroCount: number;
     verifiedSliceHeroes: string[];
+    verifiedAntiquePoolHeroes: string[];
+    reconciledAntiquesCount: number;
+    unverifiedAntiques: string[];
+    antiquesMissingSlotsOrRoles: string[];
     unverifiedHeroes: string[];
     heroesWithUnverifiedAntiquePool: string[];
     heroesWithUnknownGsiName: string[];

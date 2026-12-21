@@ -3,7 +3,7 @@
   "patch": "2026-12-09",
   "provenance": {
     "source": "pacote-ia-midway-of-madness (02-indice-herois.csv + imagens Slide 2/3)",
-    "source_date": "2026-12-18",
+    "source_date": "2026-12-20",
     "patch": "2026-12-09",
     "event": "Midway of Madness",
     "confidence": "medium",
@@ -15,9 +15,10 @@
       "imagens/15-legion-commander-slide2.jpg",
       "imagens/15-legion-commander-slide3.jpg",
       "imagens/24-sniper-slide2.jpg",
-      "imagens/24-sniper-slide3.jpg"
+      "imagens/24-sniper-slide3.jpg",
+      "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
     ],
-    "notes": "Roster de 31 heróis reconciliado com o pacote; 12 heróis fantasmas removidos. Apenas Kunkka, Legion Commander e Sniper possuem verificação visual de souvenirs e contagem de antiguidades nesta rodada (vertical slice). Nenhum pool allowed_antiques foi inventado."
+    "notes": "Roster de 31 heróis reconciliado com o pacote; 12 heróis fantasmas removidos. Vertical slice (Kunkka, Legion Commander e Sniper) possui souvenirs verificados e allowed_antiques nominalmente verificado (15, 17 e 18 após recontagem ampliada de 8 colunas/linha no Slide 2). Os outros 28 heróis permanecem mínimos e unverified."
   },
   "heroes": [
     {
@@ -40,7 +41,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -64,14 +67,18 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
     {
       "id": "bex_and_bogg",
       "name": "Bex & Bogg",
-      "aliases": ["Bex"],
+      "aliases": [
+        "Bex"
+      ],
       "gsi_name": null,
       "gsi_name_confidence": "unknown",
       "attribute": null,
@@ -88,7 +95,9 @@
         "event": "Midway of Madness",
         "confidence": "low",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "ID canônico preservado com alias 'Bex'. gsi_name pendente de captura GSI ao vivo. Fora do vertical slice inicial."
       }
     },
@@ -112,7 +121,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -136,7 +147,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -160,7 +173,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -184,7 +199,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -208,7 +225,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -232,7 +251,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -256,7 +277,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -280,7 +303,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -304,7 +329,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "gsi_name ainda não confirmado via captura GSI ao vivo. Fora do vertical slice inicial."
       }
     },
@@ -317,9 +344,25 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": 14,
+      "allowed_antiques": [
+        "apex",
+        "fairys_trinket",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "penta_edged_sword",
+        "quickening_charm",
+        "slippers_of_the_abyss",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 15,
       "known_souvenir_ids": [
         "axe_souvenir",
         "captains_wheel",
@@ -338,17 +381,18 @@
         "fishing_pole"
       ],
       "provenance": {
-        "source": "pacote-ia-midway-of-madness",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
         "confidence": "high",
         "verification_status": "verified_from_image",
         "evidence": [
           "imagens/13-kunkka-slide2.jpg",
-          "imagens/13-kunkka-slide3.jpg"
+          "imagens/13-kunkka-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Vertical slice: souvenirs e contagem visual de Available Antiques (14) conferidos nas imagens. Lista nominal allowed_antiques, attribute, starter e unlock_cogs seguem null até verificação primária."
+        "notes": "Vertical slice + Fase A+B: pool nominal allowed_antiques (15 = 12 finais + 3 sub-antiguidades) verificado 1-a-1 contra catalog.json e recorte ampliado do Slide 2 (grade de 8 colunas: 8+7=15; corrige contagem anterior não ampliada de 14). Campos attribute, starter e unlock_cogs seguem null até verificação primária."
       }
     },
     {
@@ -371,7 +415,9 @@
         "event": "Midway of Madness",
         "confidence": "low",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "gsi_name pendente de captura GSI ao vivo. Fora do vertical slice inicial."
       }
     },
@@ -384,9 +430,27 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": 15,
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "elven_tunic",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "penta_edged_sword",
+        "quickening_charm",
+        "slippers_of_the_abyss",
+        "spell_prism",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe",
+        "vindicators_axe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 17,
       "known_souvenir_ids": [
         "veil_of_avernus",
         "stonehall_gauntlet",
@@ -405,17 +469,18 @@
         "zaru_kina_cape"
       ],
       "provenance": {
-        "source": "pacote-ia-midway-of-madness",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
         "confidence": "high",
         "verification_status": "verified_from_image",
         "evidence": [
           "imagens/15-legion-commander-slide2.jpg",
-          "imagens/15-legion-commander-slide3.jpg"
+          "imagens/15-legion-commander-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Vertical slice: souvenirs e contagem visual de Available Antiques (15) conferidos nas imagens. Lista nominal allowed_antiques, attribute, starter e unlock_cogs seguem null até verificação primária."
+        "notes": "Vertical slice + Fase A+B: pool nominal allowed_antiques (17 = 14 finais + 3 sub-antiguidades) verificado 1-a-1 contra catalog.json e recorte ampliado do Slide 2 (grade de 8 colunas: 8+8+1=17; corrige contagem anterior não ampliada de 15). Campos attribute, starter e unlock_cogs seguem null até verificação primária."
       }
     },
     {
@@ -438,7 +503,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -462,7 +529,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -486,7 +555,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -510,7 +581,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -534,7 +607,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -558,7 +633,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -582,7 +659,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -595,9 +674,28 @@
       "attribute": null,
       "starter": null,
       "unlock_cogs": null,
-      "allowed_antiques": null,
-      "allowed_antiques_status": "unverified",
-      "allowed_antiques_count_observed": 16,
+      "allowed_antiques": [
+        "apex",
+        "ballista",
+        "elven_tunic",
+        "enchanted_quiver",
+        "fairys_trinket",
+        "keen_optic",
+        "khanda",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "quickening_charm",
+        "slippers_of_the_abyss",
+        "spell_prism",
+        "telescope",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vindicators_axe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 18,
       "known_souvenir_ids": [
         "zaru_kina_cape",
         "chaotic_sacrifice",
@@ -615,17 +713,18 @@
         "slyraks_heart"
       ],
       "provenance": {
-        "source": "pacote-ia-midway-of-madness",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
         "confidence": "high",
         "verification_status": "verified_from_image",
         "evidence": [
           "imagens/24-sniper-slide2.jpg",
-          "imagens/24-sniper-slide3.jpg"
+          "imagens/24-sniper-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Vertical slice: souvenirs e contagem visual de Available Antiques (16) conferidos nas imagens. Lista nominal allowed_antiques, attribute, starter e unlock_cogs seguem null até verificação primária."
+        "notes": "Vertical slice + Fase A+B: pool nominal allowed_antiques (18 = 12 finais + 6 sub-antiguidades) verificado 1-a-1 contra catalog.json e recorte ampliado do Slide 2 (grade de 8 colunas: 8+8+2=18; corrige contagem anterior não ampliada de 16). Campos attribute, starter e unlock_cogs seguem null até verificação primária."
       }
     },
     {
@@ -648,7 +747,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -672,7 +773,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -696,7 +799,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -720,7 +825,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -744,7 +851,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -768,7 +877,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
@@ -792,14 +903,18 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
       }
     },
     {
       "id": "windranger",
       "name": "Windranger",
-      "aliases": ["Windrunner"],
+      "aliases": [
+        "Windrunner"
+      ],
       "gsi_name": "npc_dota_hero_windrunner",
       "gsi_name_confidence": "high",
       "attribute": null,
@@ -816,7 +931,9 @@
         "event": "Midway of Madness",
         "confidence": "medium",
         "verification_status": "unverified",
-        "evidence": ["02-indice-herois.csv"],
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
         "notes": "ID canônico preservado com alias 'Windrunner'. Fora do vertical slice inicial."
       }
     }

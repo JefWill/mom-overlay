@@ -75,17 +75,23 @@ export function getAllowedAntiquesRanked(
     .filter((a) => !a.is_intermediate && allowedSet.has(a.id))
     .map((antique) => ({
       antique,
-      slotsPer1000Gold: Number(
-        ((antique.augment_slots / Math.max(1, antique.total_cost)) * 1000).toFixed(2)
-      ),
+      slotsPer1000Gold:
+        antique.augment_slots != null && antique.total_cost != null
+          ? Number(((antique.augment_slots / Math.max(1, antique.total_cost)) * 1000).toFixed(2))
+          : null,
       matchesRoute: routeItems.has(antique.id),
     }))
     .sort((a, b) => {
       if (a.matchesRoute !== b.matchesRoute) return a.matchesRoute ? -1 : 1;
-      if (b.slotsPer1000Gold !== a.slotsPer1000Gold) {
+      if (a.slotsPer1000Gold != null && b.slotsPer1000Gold != null && b.slotsPer1000Gold !== a.slotsPer1000Gold) {
         return b.slotsPer1000Gold - a.slotsPer1000Gold;
       }
-      return b.antique.augment_slots - a.antique.augment_slots;
+      if (a.slotsPer1000Gold != null && b.slotsPer1000Gold == null) return -1;
+      if (a.slotsPer1000Gold == null && b.slotsPer1000Gold != null) return 1;
+      const costA = a.antique.total_cost ?? Number.MAX_SAFE_INTEGER;
+      const costB = b.antique.total_cost ?? Number.MAX_SAFE_INTEGER;
+      if (costA !== costB) return costA - costB;
+      return a.antique.name.localeCompare(b.antique.name);
     });
 }
 
@@ -221,14 +227,15 @@ export function evaluateShopOffer(params: {
     );
   }
 
-  // 3. Densidade de sockets
-  if (antique && antique.augment_slots >= 6) {
+  // 3. Densidade de sockets (apenas quando augment_slots e total_cost são conhecidos)
+  if (antique && antique.augment_slots != null && antique.augment_slots >= 6) {
     score += 20;
     reasons.push(
-      `Alta densidade de sockets (${antique.augment_slots} slots • ${(
-        (antique.augment_slots / Math.max(1, antique.total_cost)) *
-        1000
-      ).toFixed(2)} slots/1k ouro).`
+      `Alta densidade de sockets (${antique.augment_slots} slots${
+        antique.total_cost != null
+          ? ` • ${((antique.augment_slots / Math.max(1, antique.total_cost)) * 1000).toFixed(2)} slots/1k ouro`
+          : ""
+      }).`
     );
   }
 

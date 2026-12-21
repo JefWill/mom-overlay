@@ -41,7 +41,15 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
       "sniper",
     ]);
     expect(report.summary.unverifiedHeroes).toHaveLength(28);
-    expect(report.summary.heroesWithUnverifiedAntiquePool).toHaveLength(31);
+    expect(report.summary.verifiedAntiquePoolHeroes).toEqual([
+      "kunkka",
+      "legion_commander",
+      "sniper",
+    ]);
+    expect(report.summary.heroesWithUnverifiedAntiquePool).toHaveLength(28);
+    expect(report.summary.reconciledAntiquesCount).toBe(24);
+    expect(report.summary.unverifiedAntiques).toHaveLength(6);
+    expect(report.summary.antiquesMissingSlotsOrRoles).toHaveLength(24);
     expect(report.summary.heroesWithUnknownGsiName).toEqual(["bex_and_bogg", "largo"]);
     expect(report.summary.heroesWithoutRoutes).toHaveLength(28);
     expect(report.summary.unverifiedCoreItemIconCount).toBe(2);
@@ -81,7 +89,7 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
     broken.routes.routes[0].starting_souvenir_id = "souvenir_inexistente";
     broken.routes.routes[0].core_item_ids_verified.push("item_inexistente");
     broken.routes.routes[0].best_allies.push({ hero_id: "heroi_fantasma", delta_pp: 1.0 });
-    broken.antiques.antiques[0].components.push("componente_inexistente");
+    broken.antiques.antiques[0].components!.push("componente_inexistente");
 
     const report = validateGameData(broken);
     const codes = new Set(report.hardErrors.map((e) => e.code));
@@ -113,11 +121,43 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
 
   it("falha para armadilha allowed_antiques: [] quando status é unverified", () => {
     const broken = cloneBundle();
-    const sniper = broken.heroes.heroes.find((h) => h.id === "sniper")!;
-    sniper.allowed_antiques = [];
-    sniper.allowed_antiques_status = "unverified";
+    const axe = broken.heroes.heroes.find((h) => h.id === "axe")!;
+    axe.allowed_antiques = [];
+    axe.allowed_antiques_status = "unverified";
 
     const report = validateGameData(broken);
     expect(report.hardErrors.some((e) => e.code === "empty_unverified_pool_trap")).toBe(true);
+  });
+
+  it("falha quando allowed_antiques verified tem contagem divergente, ref não verificada ou proveniência incompleta", () => {
+    const brokenCount = cloneBundle();
+    const kunkka = brokenCount.heroes.heroes.find((h) => h.id === "kunkka")!;
+    kunkka.allowed_antiques!.pop();
+    expect(
+      validateGameData(brokenCount).hardErrors.some(
+        (e) => e.code === "allowed_antiques_count_mismatch"
+      )
+    ).toBe(true);
+
+    const brokenRef = cloneBundle();
+    const lc = brokenRef.heroes.heroes.find((h) => h.id === "legion_commander")!;
+    lc.allowed_antiques![0] = "princes_knife"; // unverified fora do slice
+    expect(
+      validateGameData(brokenRef).hardErrors.some((e) => e.code === "broken_reference")
+    ).toBe(true);
+
+    const brokenProv = cloneBundle();
+    const sniper = brokenProv.heroes.heroes.find((h) => h.id === "sniper")!;
+    sniper.provenance.verification_status = "unverified";
+    expect(
+      validateGameData(brokenProv).hardErrors.some((e) => e.code === "invalid_provenance")
+    ).toBe(true);
+
+    const brokenAntiqueProv = cloneBundle();
+    const ant = brokenAntiqueProv.antiques.antiques.find((a) => a.id === "spell_prism")!;
+    ant.provenance.evidence = [];
+    expect(
+      validateGameData(brokenAntiqueProv).hardErrors.some((e) => e.code === "invalid_provenance")
+    ).toBe(true);
   });
 });
