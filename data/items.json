@@ -1,0 +1,277 @@
+{
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "provenance": {
+    "source": "pacote-ia-midway-of-madness (recortes Slide 3: Kunkka, Legion Commander, Sniper)",
+    "source_date": "2026-12-18",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "high",
+    "verification_status": "verified_from_image",
+    "evidence": [
+      "imagens/13-kunkka-slide3.jpg",
+      "imagens/15-legion-commander-slide3.jpg",
+      "imagens/24-sniper-slide3.jpg"
+    ],
+    "notes": "Somente itens normais visualmente inequívocos nos recortes de alta resolução dos 3 heróis do vertical slice. Campos cost, has_active_cooldown e gsi_name permanecem null porque não há fonte primária de preço/atributos no pacote."
+  },
+  "items": [
+    {
+      "id": "kaya",
+      "name": "Kaya",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #1)"]
+      }
+    },
+    {
+      "id": "shivas_guard",
+      "name": "Shiva's Guard",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #2)"]
+      }
+    },
+    {
+      "id": "vladmirs_offering",
+      "name": "Vladmir's Offering",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #3)",
+          "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet, core item #3)"
+        ]
+      }
+    },
+    {
+      "id": "octarine_core",
+      "name": "Octarine Core",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #4)"]
+      }
+    },
+    {
+      "id": "daedalus",
+      "name": "Daedalus",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet, core item #2)",
+          "imagens/24-sniper-slide3.jpg (row 4 Training Scope, core item #1)"
+        ]
+      }
+    },
+    {
+      "id": "satanic",
+      "name": "Satanic",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet, core item #4)",
+          "imagens/24-sniper-slide3.jpg (row 4 Training Scope, core item #3)"
+        ]
+      }
+    },
+    {
+      "id": "aghanims_scepter",
+      "name": "Aghanim's Scepter",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 1 Axe, core item #2)",
+          "imagens/15-legion-commander-slide3.jpg (row 1 Veil of Avernus, core item #4)",
+          "imagens/24-sniper-slide3.jpg (row 4 Training Scope, core item #4)"
+        ]
+      }
+    },
+    {
+      "id": "assault_cuirass",
+      "name": "Assault Cuirass",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 1 Axe, core item #1)",
+          "imagens/15-legion-commander-slide3.jpg (row 4 Bronze Legion Emblem, core item #4)"
+        ]
+      }
+    },
+    {
+      "id": "phase_boots",
+      "name": "Phase Boots",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 3 Ball of Light, core item #4)",
+          "imagens/15-legion-commander-slide3.jpg (row 3 Shadow Priest's Chasuble, core item #4)"
+        ]
+      }
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg (row 2 Chaotic Sacrifice, core item #3)"]
+      }
+    },
+    {
+      "id": "mjollnir",
+      "name": "Mjollnir",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg (row 2 Chaotic Sacrifice, core item #4)"]
+      }
+    },
+    {
+      "id": "desolator",
+      "name": "Desolator",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg (row 1 Zaru'Kina Cape, core item #3)"]
+      }
+    },
+    {
+      "id": "monkey_king_bar",
+      "name": "Monkey King Bar",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg (row 1 Zaru'Kina Cape, core item #4)"]
+      }
+    },
+    {
+      "id": "sange_and_yasha",
+      "name": "Sange and Yasha",
+      "gsi_name": null,
+      "cost": null,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg (row 4 Bronze Legion Emblem, core item #3)"]
+      }
+    }
+  ]
+}

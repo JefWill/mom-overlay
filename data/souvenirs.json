@@ -1,0 +1,560 @@
+{
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "provenance": {
+    "source": "pacote-ia-midway-of-madness (imagens Slide 3 de Kunkka, Legion Commander e Sniper)",
+    "source_date": "2026-12-18",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "high",
+    "verification_status": "verified_from_image",
+    "evidence": [
+      "imagens/13-kunkka-slide3.jpg",
+      "imagens/15-legion-commander-slide3.jpg",
+      "imagens/24-sniper-slide3.jpg"
+    ],
+    "notes": "Catálogo determinístico mínimo dos souvenirs observados visualmente nos 3 heróis do vertical slice. Campo scope permanece 'unknown' porque os slides não comprovam exclusividade global nos outros 28 heróis."
+  },
+  "souvenirs": [
+    {
+      "id": "axe_souvenir",
+      "name": "Axe",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "captains_wheel",
+      "name": "Captain's Wheel",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "ball_of_light",
+      "name": "Ball of Light",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "skeletal_grimoire",
+      "name": "Skeletal Grimoire",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka", "sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg", "imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "old_pebble",
+      "name": "Old Pebble",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "rigwarls_backplate",
+      "name": "Rigwarl's Backplate",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka", "legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg", "imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "grand_magus_staff",
+      "name": "Grand Magus Staff",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "phoenix_ash",
+      "name": "Phoenix Ash",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka", "legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg", "imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "nishai_totem",
+      "name": "Nishai Totem",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "explosive_boots",
+      "name": "Explosive Boots",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "yurneros_katana",
+      "name": "Yurnero's Katana",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka", "legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg", "imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "snowball_from_cobalt",
+      "name": "Snowball from Cobalt",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "aggrons_lucky_tibia",
+      "name": "Aggron's Lucky Tibia",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka", "legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg", "imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "tiny_boat",
+      "name": "Tiny Boat",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg"]
+      }
+    },
+    {
+      "id": "fishing_pole",
+      "name": "Fishing Pole",
+      "scope": "unknown",
+      "observed_hero_ids": ["kunkka", "legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/13-kunkka-slide3.jpg", "imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "veil_of_avernus",
+      "name": "Veil of Avernus",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "stonehall_gauntlet",
+      "name": "Stonehall Gauntlet",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "shadow_priests_chasuble",
+      "name": "Shadow Priest's Chasuble",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "bronze_legion_emblem",
+      "name": "Bronze Legion Emblem",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "commanders_warhorn",
+      "name": "Commander's Warhorn",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "pyrebrand",
+      "name": "Pyrebrand",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "spectral_prowlers",
+      "name": "Spectral Prowlers",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "trample_claws",
+      "name": "Trample Claws",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg"]
+      }
+    },
+    {
+      "id": "flightless_tachi",
+      "name": "Flightless Tachi",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander", "sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg", "imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "zaru_kina_cape",
+      "name": "Zaru'Kina Cape",
+      "scope": "unknown",
+      "observed_hero_ids": ["legion_commander", "sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/15-legion-commander-slide3.jpg", "imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "chaotic_sacrifice",
+      "name": "Chaotic Sacrifice",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "gatling_core",
+      "name": "Gatling Core",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "training_scope",
+      "name": "Training Scope",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "side_gunner",
+      "name": "Side Gunner",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "paragons_hammer",
+      "name": "Paragon's Hammer",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "voodoo_staff",
+      "name": "Voodoo Staff",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "jaw_of_the_vile",
+      "name": "Jaw of the Vile",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "frostburn_skull",
+      "name": "Frostburn Skull",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "gorgons_gem",
+      "name": "Gorgon's Gem",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "nightsilver_glaive",
+      "name": "Nightsilver Glaive",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    },
+    {
+      "id": "slyraks_heart",
+      "name": "Slyrak's Heart",
+      "scope": "unknown",
+      "observed_hero_ids": ["sniper"],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": ["imagens/24-sniper-slide3.jpg"]
+      }
+    }
+  ]
+}
