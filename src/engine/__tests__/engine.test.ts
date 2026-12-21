@@ -85,7 +85,7 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     expect(souvenirs.every((s) => s.scope === "unknown")).toBe(true);
 
     const items = getAllCatalogItems();
-    expect(items.length).toBe(19);
+    expect(items.length).toBe(21);
     expect(items.every((i) => i.cost !== null)).toBe(true);
 
     const routes = getAllRoutes();
@@ -141,26 +141,42 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     expect(normalizeItemId("item_pers")).toBe("perseverance");
   });
 
-  it("reconcilia as 24 antiguidades da união do slice e preserva 6 fora do slice como unverified", () => {
+  it("reconcilia todas as 31 antiguidades (24 do slice + 7 via catálogo público) sem augment_slots/roles inventados", () => {
     const antiques = getAllAntiques();
-    expect(antiques).toHaveLength(30);
+    expect(antiques).toHaveLength(31);
     const byId = new Map(antiques.map((a) => [a.id, a]));
 
-    const reconciled = antiques.filter(
+    const reconciledFromImage = antiques.filter(
       (a) => a.provenance.verification_status === "verified_from_image"
     );
-    expect(reconciled).toHaveLength(24);
-    for (const a of reconciled) {
+    const reconciledFromTracker = antiques.filter(
+      (a) => a.provenance.verification_status === "verified_public_tracker"
+    );
+    expect(reconciledFromImage).toHaveLength(24);
+    expect(reconciledFromTracker).toHaveLength(7);
+    expect(reconciledFromTracker.map((a) => a.id).sort()).toEqual([
+      "book_of_the_dead",
+      "devils_will",
+      "force_boots",
+      "princes_knife",
+      "trickster_cloak",
+      "trident",
+      "wand_of_the_brine",
+    ]);
+    for (const a of antiques) {
       expect(a.augment_slots).toBeNull();
       expect(a.roles).toBeNull();
       expect(a.total_cost).not.toBeNull();
+      expect(a.components).not.toBeNull();
     }
 
     expect(byId.get("spell_prism")?.total_cost).toBe(5400);
     expect(byId.get("apex")?.alt_recipes).toHaveLength(3);
     expect(byId.get("vambrace")?.alt_recipes).toHaveLength(3);
-    expect(byId.get("princes_knife")?.provenance.verification_status).toBe("unverified");
-    expect(byId.get("princes_knife")?.components).toBeNull();
+    expect(byId.get("princes_knife")?.components).toEqual(["falcon_blade", "mage_slayer"]);
+    expect(byId.get("princes_knife")?.total_cost).toBe(4700);
+    expect(byId.get("trident")?.alt_recipes).toHaveLength(4);
+    expect(byId.get("wand_of_the_brine")?.total_cost).toBe(5500);
 
     // Strange Exchange preservado intacto nesta rodada
     const se = getStrangeExchangeData();
@@ -208,7 +224,7 @@ describe("Escalada de Dificuldade e Reserva de Vida Extra", () => {
 });
 
 describe("Expansão Recursiva de Receitas (Schema v2)", () => {
-  it("expande Spell Prism reconciliada e retorna null para antiguidade unverified", () => {
+  it("expande Spell Prism e Prince's Knife reconciliadas", () => {
     const full = expandAntiqueRecipe("spell_prism", []);
     expect(full).not.toBeNull();
     expect(full!.totalCost).toBe(5400);
@@ -219,7 +235,9 @@ describe("Expansão Recursiva de Receitas (Schema v2)", () => {
     // Quickening Charm (2000) possuído -> falta Ultimate Orb (2800) + recipe (600) = 3400
     expect(withQuickening!.remainingCost).toBe(3400);
 
-    expect(expandAntiqueRecipe("princes_knife")).toBeNull();
+    const princesKnife = expandAntiqueRecipe("princes_knife", []);
+    expect(princesKnife).not.toBeNull();
+    expect(princesKnife!.totalCost).toBe(4700);
   });
 });
 

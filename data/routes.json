@@ -186,15 +186,8 @@
         },
         {
           "souvenir_id": "skeletal_grimoire",
-          "core_item_ids_verified": ["daedalus", "satanic", "vladmirs_offering"],
-          "unverified_core_item_slots": [
-            {
-              "slot": 3,
-              "status": "unverified_icon",
-              "evidence": "imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire, core item #3)",
-              "notes": "Ícone corresponde a Armlet of Mordiggian (item_armlet), ainda ausente de data/items.json; mantido como unverified_icon até inclusão no catálogo."
-            }
-          ],
+          "core_item_ids_verified": ["daedalus", "satanic", "armlet", "vladmirs_offering"],
+          "unverified_core_item_slots": [],
           "augment_to_chase": "Admirals Rum",
           "souvenir_runs_text": "71 runs",
           "overall_win_rate_pct": 37,
@@ -208,7 +201,10 @@
             "event": "Midway of Madness",
             "confidence": "high",
             "verification_status": "verified_from_image",
-            "evidence": ["imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire)"]
+            "evidence": [
+              "imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire, core item #3 = Armlet of Mordiggian)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
           }
         },
         {
@@ -689,15 +685,8 @@
         },
         {
           "souvenir_id": "gatling_core",
-          "core_item_ids_verified": ["daedalus", "satanic", "butterfly"],
-          "unverified_core_item_slots": [
-            {
-              "slot": 4,
-              "status": "unverified_icon",
-              "evidence": "imagens/24-sniper-slide3.jpg (row 3 Gatling Core, core item #4)",
-              "notes": "Ícone corresponde a Hurricane Pike (item_hurricane_pike), ainda ausente de data/items.json; mantido como unverified_icon até inclusão no catálogo."
-            }
-          ],
+          "core_item_ids_verified": ["daedalus", "satanic", "butterfly", "hurricane_pike"],
+          "unverified_core_item_slots": [],
           "augment_to_chase": "Concussive Grenade",
           "souvenir_runs_text": "428 runs",
           "overall_win_rate_pct": 38,
@@ -712,7 +701,7 @@
             "confidence": "high",
             "verification_status": "verified_from_image",
             "evidence": [
-              "imagens/24-sniper-slide3.jpg (row 3 Gatling Core)",
+              "imagens/24-sniper-slide3.jpg (row 3 Gatling Core, core item #4 = Hurricane Pike)",
               "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
             ]
           }

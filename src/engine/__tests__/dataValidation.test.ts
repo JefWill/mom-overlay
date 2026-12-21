@@ -47,9 +47,9 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
       "sniper",
     ]);
     expect(report.summary.heroesWithUnverifiedAntiquePool).toHaveLength(28);
-    expect(report.summary.reconciledAntiquesCount).toBe(24);
-    expect(report.summary.unverifiedAntiques).toHaveLength(6);
-    expect(report.summary.antiquesMissingSlotsOrRoles).toHaveLength(24);
+    expect(report.summary.reconciledAntiquesCount).toBe(31);
+    expect(report.summary.unverifiedAntiques).toHaveLength(0);
+    expect(report.summary.antiquesMissingSlotsOrRoles).toHaveLength(31);
     expect(report.summary.heroesWithUnknownGsiName).toEqual(["bex_and_bogg", "largo"]);
     expect(report.summary.heroesWithoutRoutes).toHaveLength(28);
     expect(report.summary.unverifiedCoreItemIconCount).toBe(0);
@@ -141,7 +141,9 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
 
     const brokenRef = cloneBundle();
     const lc = brokenRef.heroes.heroes.find((h) => h.id === "legion_commander")!;
-    lc.allowed_antiques![0] = "princes_knife"; // unverified fora do slice
+    lc.allowed_antiques![0] = "princes_knife";
+    brokenRef.antiques.antiques.find((a) => a.id === "princes_knife")!.provenance.verification_status =
+      "unverified"; // referência a antiguidade não verificada
     expect(
       validateGameData(brokenRef).hardErrors.some((e) => e.code === "broken_reference")
     ).toBe(true);

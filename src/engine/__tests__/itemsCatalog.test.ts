@@ -34,14 +34,16 @@ const EXPECTED_ITEMS: Record<
   kaya_and_sange: { gsi_name: "item_kaya_and_sange", cost: 4000, has_active_cooldown: null },
   yasha_and_kaya: { gsi_name: "item_yasha_and_kaya", cost: 4000, has_active_cooldown: null },
   stygian_desolator: { gsi_name: "item_dc_stygian_desolator", cost: 5700, has_active_cooldown: null },
+  armlet: { gsi_name: "item_armlet", cost: 2500, has_active_cooldown: null },
+  hurricane_pike: { gsi_name: "item_hurricane_pike", cost: 4550, has_active_cooldown: true },
 };
 
 describe("Catálogo de itens reconciliado (items.json + itemCosts.ts)", () => {
   const itemsDb = itemsDbRaw as ItemsDatabase;
   const augmentsDb = augmentsDbRaw as AugmentsDatabase;
 
-  it("contém 19 itens com gsi_name, cost e has_active_cooldown fiéis ao catalog.json", () => {
-    expect(itemsDb.items).toHaveLength(19);
+  it("contém 21 itens com gsi_name, cost e has_active_cooldown fiéis ao catalog.json", () => {
+    expect(itemsDb.items).toHaveLength(21);
 
     for (const item of itemsDb.items) {
       const expected = EXPECTED_ITEMS[item.id];

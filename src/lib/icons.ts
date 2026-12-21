@@ -30,6 +30,8 @@ const ITEM_CDN_SLUGS: Record<string, string | null> = {
   arcanists_armor: null,
   vermillion_robe: null,
   fairys_trinket: null,
+  devils_will: null,
+  book_of_the_dead: null,
 };
 
 export function getHeroIconUrl(heroId: string): string | null {
@@ -52,7 +54,7 @@ export function getItemIconUrl(itemId: string): string | null {
 
 export function getMonogram(name: string): string {
   const words = name
-    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .replace(/[^a-zA-Z0-9\s]/g, "")
     .trim()
     .split(/\s+/)
     .filter(Boolean);

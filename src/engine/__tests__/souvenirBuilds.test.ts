@@ -54,10 +54,10 @@ describe("Per-souvenir dynamic builds", () => {
     expect(kunkkaGrimoire.coreItemIds).toEqual([
       "daedalus",
       "satanic",
+      "armlet",
       "vladmirs_offering",
     ]);
-    expect(kunkkaGrimoire.unverifiedCoreItemSlots).toHaveLength(1);
-    expect(kunkkaGrimoire.unverifiedCoreItemSlots[0].slot).toBe(3);
+    expect(kunkkaGrimoire.unverifiedCoreItemSlots).toHaveLength(0);
 
     const lcWarhorn = getBuildForSouvenir("legion_commander", "commanders_warhorn");
     expect(lcWarhorn.isSouvenirSpecific).toBe(true);
@@ -86,9 +86,8 @@ describe("Per-souvenir dynamic builds", () => {
 
     const sniperGatling = getBuildForSouvenir("sniper", "gatling_core");
     expect(sniperGatling.isSouvenirSpecific).toBe(true);
-    expect(sniperGatling.coreItemIds).toEqual(["daedalus", "satanic", "butterfly"]);
-    expect(sniperGatling.unverifiedCoreItemSlots).toHaveLength(1);
-    expect(sniperGatling.unverifiedCoreItemSlots[0].slot).toBe(4);
+    expect(sniperGatling.coreItemIds).toEqual(["daedalus", "satanic", "butterfly", "hurricane_pike"]);
+    expect(sniperGatling.unverifiedCoreItemSlots).toHaveLength(0);
     expect(sniperGatling.augmentToChase).toBe("Concussive Grenade");
   });
 

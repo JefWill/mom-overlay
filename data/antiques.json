@@ -16,7 +16,7 @@
       "imagens/24-sniper-slide2.jpg",
       "data/legacy/antiques-7.42a.snapshot.json"
     ],
-    "notes": "12 entradas do legado 7.42a removidas de antiques[] ativo e preservadas integralmente em data/legacy/antiques-7.42a.snapshot.json: reclassificadas como itens/componentes normais (não-antiguidades): vampire_fangs, broom_handle, ristuls_devotion, sabatons_of_mordiggian, hydras_breath, stygian_desolator; reclassificada como souvenir: aggrons_lucky_tibia; ausentes do catálogo público atual do modo: mirror_shield, fallen_sky, ex_machina, pirate_hat, seer_stone. As 24 antiguidades da união Kunkka/LC/Sniper foram reconciliadas (augment_slots e roles mantidos null por ausência de fonte primária). Outras 6 antiguidades reais fora do slice (princes_knife, trickster_cloak, trident, book_of_the_dead, devils_will, force_boots) permanecem em antiques[] como unverified."
+    "notes": "12 entradas do legado 7.42a removidas de antiques[] ativo e preservadas integralmente em data/legacy/antiques-7.42a.snapshot.json: reclassificadas como itens/componentes normais (não-antiguidades): vampire_fangs, broom_handle, ristuls_devotion, sabatons_of_mordiggian, hydras_breath, stygian_desolator; reclassificada como souvenir: aggrons_lucky_tibia; ausentes do catálogo público atual do modo: mirror_shield, fallen_sky, ex_machina, pirate_hat, seer_stone. As 24 antiguidades da união Kunkka/LC/Sniper foram reconciliadas (augment_slots e roles mantidos null por ausência de fonte primária). Outras 6 antiguidades reais fora do slice (princes_knife, trickster_cloak, trident, book_of_the_dead, devils_will, force_boots) permanecem em antiques[] como unverified. Pré-lote 0 (2026-12-21): as 6 antiguidades antes unverified + wand_of_the_brine foram reconciliadas a partir do catálogo público (augment_slots/roles seguem null)."
   },
   "base_items": {
     "aether_lens": {
@@ -773,6 +773,222 @@
           "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
         "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "boots_of_speed": {
+      "id": "boots_of_speed",
+      "name": "Boots of Speed",
+      "gsi_name": "item_boots",
+      "cost": 500,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "dagon_5": {
+      "id": "dagon_5",
+      "name": "Dagon",
+      "gsi_name": "item_dagon_5",
+      "cost": 7400,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "falcon_blade": {
+      "id": "falcon_blade",
+      "name": "Falcon Blade",
+      "gsi_name": "item_falcon_blade",
+      "cost": 1125,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "force_staff": {
+      "id": "force_staff",
+      "name": "Force Staff",
+      "gsi_name": "item_force_staff",
+      "cost": 2200,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "glimmer_cape": {
+      "id": "glimmer_cape",
+      "name": "Glimmer Cape",
+      "gsi_name": "item_glimmer_cape",
+      "cost": 2150,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "kaya": {
+      "id": "kaya",
+      "name": "Kaya",
+      "gsi_name": "item_kaya",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "kaya_and_sange": {
+      "id": "kaya_and_sange",
+      "name": "Kaya and Sange",
+      "gsi_name": "item_kaya_and_sange",
+      "cost": 4000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "mage_slayer": {
+      "id": "mage_slayer",
+      "name": "Mage Slayer",
+      "gsi_name": "item_mage_slayer",
+      "cost": 3100,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "necronomicon_3": {
+      "id": "necronomicon_3",
+      "name": "Necronomicon",
+      "gsi_name": "item_necronomicon_3",
+      "cost": 5200,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "sange_and_yasha": {
+      "id": "sange_and_yasha",
+      "name": "Sange and Yasha",
+      "gsi_name": "item_sange_and_yasha",
+      "cost": 4000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "solar_crest": {
+      "id": "solar_crest",
+      "name": "Solar Crest",
+      "gsi_name": "item_solar_crest",
+      "cost": 2575,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "yasha_and_kaya": {
+      "id": "yasha_and_kaya",
+      "name": "Yasha and Kaya",
+      "gsi_name": "item_yasha_and_kaya",
+      "cost": 4000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
       }
     }
   },
@@ -1598,163 +1814,229 @@
     {
       "id": "princes_knife",
       "name": "Prince's Knife",
-      "gsi_name": null,
+      "gsi_name": "item_dc_princes_knife",
       "is_intermediate": false,
-      "in_achievement_checklist": null,
-      "components": null,
+      "in_achievement_checklist": true,
+      "components": [
+        "falcon_blade",
+        "mage_slayer"
+      ],
       "alt_recipes": null,
-      "recipe_cost": null,
-      "total_cost": null,
+      "recipe_cost": 750,
+      "total_cost": 4700,
       "augment_slots": null,
       "roles": null,
       "upgradable_to": null,
-      "legacy_notes": "Fora da união dos 3 heróis do slice; valores legados 7.42a preservados em data/legacy/antiques-7.42a.snapshot.json (total_cost=4000, recipe_cost=600, augment_slots=8, components=[broom_handle, blade_of_alacrity, void_stone]) e não copiados como verificados.",
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4000 -> 4700; recipe_cost: 600 -> 750; components: [broom_handle, blade_of_alacrity, void_stone] -> [falcon_blade, mage_slayer]; augment_slots legado (8) mantido null.",
       "provenance": {
-        "source": "data/legacy/antiques-7.42a.snapshot.json",
-        "source_date": null,
-        "patch": "7.42a",
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "unknown",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "data/legacy/antiques-7.42a.snapshot.json"
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Aguardando reconciliação em rodada futura com os demais 28 heróis."
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica). Soma componentes+receita = 4975 vs custo publicado 4700; valor publicado preservado sem ajuste."
       }
     },
     {
       "id": "trickster_cloak",
       "name": "Trickster Cloak",
-      "gsi_name": null,
+      "gsi_name": "item_dc_trickster_cloak",
       "is_intermediate": false,
-      "in_achievement_checklist": null,
-      "components": null,
+      "in_achievement_checklist": true,
+      "components": [
+        "solar_crest",
+        "glimmer_cape"
+      ],
       "alt_recipes": null,
-      "recipe_cost": null,
-      "total_cost": null,
+      "recipe_cost": 1200,
+      "total_cost": 5925,
       "augment_slots": null,
       "roles": null,
       "upgradable_to": null,
-      "legacy_notes": "Fora da união dos 3 heróis do slice; valores legados 7.42a preservados em data/legacy/antiques-7.42a.snapshot.json (total_cost=3600, recipe_cost=500, augment_slots=7, components=[cloak, shadow_amulet, talisman_of_evasion]) e não copiados como verificados.",
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 3600 -> 5925; recipe_cost: 500 -> 1200; components: [cloak, shadow_amulet, talisman_of_evasion] -> [solar_crest, glimmer_cape]; augment_slots legado (7) mantido null.",
       "provenance": {
-        "source": "data/legacy/antiques-7.42a.snapshot.json",
-        "source_date": null,
-        "patch": "7.42a",
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "unknown",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "data/legacy/antiques-7.42a.snapshot.json"
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Aguardando reconciliação em rodada futura com os demais 28 heróis."
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
       }
     },
     {
       "id": "trident",
       "name": "Trident",
-      "gsi_name": null,
+      "gsi_name": "item_dc_trident",
       "is_intermediate": false,
-      "in_achievement_checklist": null,
-      "components": null,
-      "alt_recipes": null,
-      "recipe_cost": null,
-      "total_cost": null,
+      "in_achievement_checklist": true,
+      "components": [
+        "kaya",
+        "sange",
+        "yasha"
+      ],
+      "alt_recipes": [
+        [
+          "kaya",
+          "sange",
+          "yasha"
+        ],
+        [
+          "kaya_and_sange",
+          "yasha"
+        ],
+        [
+          "sange_and_yasha",
+          "kaya"
+        ],
+        [
+          "yasha_and_kaya",
+          "sange"
+        ]
+      ],
+      "recipe_cost": 1000,
+      "total_cost": 7000,
       "augment_slots": null,
       "roles": null,
       "upgradable_to": null,
-      "legacy_notes": "Fora da união dos 3 heróis do slice; valores legados 7.42a preservados em data/legacy/antiques-7.42a.snapshot.json (total_cost=6151, recipe_cost=1, augment_slots=6, components=[kaya, sange, yasha]) e não copiados como verificados.",
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 6151 -> 7000; recipe_cost: 1 -> 1000; components: [kaya, sange, yasha] -> [kaya, sange, yasha]; augment_slots legado (6) mantido null.",
       "provenance": {
-        "source": "data/legacy/antiques-7.42a.snapshot.json",
-        "source_date": null,
-        "patch": "7.42a",
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "unknown",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "data/legacy/antiques-7.42a.snapshot.json"
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Aguardando reconciliação em rodada futura com os demais 28 heróis."
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
       }
     },
     {
       "id": "book_of_the_dead",
       "name": "Book of the Dead",
-      "gsi_name": null,
+      "gsi_name": "item_necronomicon_4",
       "is_intermediate": false,
-      "in_achievement_checklist": null,
-      "components": null,
+      "in_achievement_checklist": true,
+      "components": [
+        "necronomicon_3"
+      ],
       "alt_recipes": null,
-      "recipe_cost": null,
-      "total_cost": null,
+      "recipe_cost": 1250,
+      "total_cost": 6450,
       "augment_slots": null,
       "roles": null,
       "upgradable_to": null,
-      "legacy_notes": "Fora da união dos 3 heróis do slice; valores legados 7.42a preservados em data/legacy/antiques-7.42a.snapshot.json (total_cost=6400, recipe_cost=800, augment_slots=2, components=[mystic_staff, reaver]) e não copiados como verificados.",
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 6400 -> 6450; recipe_cost: 800 -> 1250; components: [mystic_staff, reaver] -> [necronomicon_3]; augment_slots legado (2) mantido null.",
       "provenance": {
-        "source": "data/legacy/antiques-7.42a.snapshot.json",
-        "source_date": null,
-        "patch": "7.42a",
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "unknown",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "data/legacy/antiques-7.42a.snapshot.json"
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Aguardando reconciliação em rodada futura com os demais 28 heróis."
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
       }
     },
     {
       "id": "devils_will",
       "name": "Devil's Will",
-      "gsi_name": null,
+      "gsi_name": "item_dc_devils_will",
       "is_intermediate": false,
-      "in_achievement_checklist": null,
-      "components": null,
+      "in_achievement_checklist": true,
+      "components": [
+        "dagon_5"
+      ],
       "alt_recipes": null,
-      "recipe_cost": null,
-      "total_cost": null,
+      "recipe_cost": 1100,
+      "total_cost": 8500,
       "augment_slots": null,
       "roles": null,
       "upgradable_to": null,
-      "legacy_notes": "Fora da união dos 3 heróis do slice; valores legados 7.42a preservados em data/legacy/antiques-7.42a.snapshot.json (total_cost=6000, recipe_cost=700, augment_slots=5, components=[vampire_fangs, sacred_relic]) e não copiados como verificados.",
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 6000 -> 8500; recipe_cost: 700 -> 1100; components: [vampire_fangs, sacred_relic] -> [dagon_5]; augment_slots legado (5) mantido null.",
       "provenance": {
-        "source": "data/legacy/antiques-7.42a.snapshot.json",
-        "source_date": null,
-        "patch": "7.42a",
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "unknown",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "data/legacy/antiques-7.42a.snapshot.json"
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Aguardando reconciliação em rodada futura com os demais 28 heróis."
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
       }
     },
     {
       "id": "force_boots",
       "name": "Force Boots",
-      "gsi_name": null,
+      "gsi_name": "item_dc_force_boots",
       "is_intermediate": false,
-      "in_achievement_checklist": null,
-      "components": null,
+      "in_achievement_checklist": true,
+      "components": [
+        "boots_of_speed",
+        "force_staff",
+        "aether_lens"
+      ],
       "alt_recipes": null,
-      "recipe_cost": null,
-      "total_cost": null,
+      "recipe_cost": 0,
+      "total_cost": 4800,
       "augment_slots": null,
       "roles": null,
       "upgradable_to": null,
-      "legacy_notes": "Fora da união dos 3 heróis do slice; valores legados 7.42a preservados em data/legacy/antiques-7.42a.snapshot.json (total_cost=3100, recipe_cost=900, augment_slots=5, components=[boots_of_speed, staff_of_wizardry, ring_of_health]) e não copiados como verificados.",
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 3100 -> 4800; recipe_cost: 900 -> 0; components: [boots_of_speed, staff_of_wizardry, ring_of_health] -> [boots_of_speed, force_staff, aether_lens]; augment_slots legado (5) mantido null.",
       "provenance": {
-        "source": "data/legacy/antiques-7.42a.snapshot.json",
-        "source_date": null,
-        "patch": "7.42a",
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
         "event": "Midway of Madness",
-        "confidence": "unknown",
-        "verification_status": "unverified",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
         "evidence": [
-          "data/legacy/antiques-7.42a.snapshot.json"
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Aguardando reconciliação em rodada futura com os demais 28 heróis."
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
+      }
+    },
+    {
+      "id": "wand_of_the_brine",
+      "name": "Wand of the Brine",
+      "gsi_name": "item_wand_of_the_brine",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "mystic_staff",
+        "kaya"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 600,
+      "total_cost": 5500,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (adicionada no Pré-lote 0).",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica). Soma componentes+receita = 5400 vs custo publicado 5500; valor publicado preservado sem ajuste."
       }
     }
   ]

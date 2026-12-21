@@ -417,6 +417,48 @@
         ],
         "notes": "Item passivo/sem recarga listado em augments.json; nome, gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público. has_active_cooldown: regra por desc (Active: => true; desc sem Active:/Toggle: => false; sem desc => null)."
       }
+    },
+    {
+      "id": "armlet",
+      "name": "Armlet of Mordiggian",
+      "gsi_name": "item_armlet",
+      "cost": 2500,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem; gsi_name/cost lidos do catálogo público. desc contém apenas \"Toggle:\" (sem \"Active:\"), portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "hurricane_pike",
+      "name": "Hurricane Pike",
+      "gsi_name": "item_hurricane_pike",
+      "cost": 4550,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg (row 3 Gatling Core, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem; gsi_name/cost lidos do catálogo público. desc contém \"Active:\", portanto has_active_cooldown true."
+      }
     }
   ]
 }
