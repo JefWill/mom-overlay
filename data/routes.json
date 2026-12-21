@@ -163,18 +163,12 @@
       ],
       "damage_profile": "unknown",
       "core_item_ids_verified": [
+        "watchers_gaze",
         "daedalus",
         "vladmirs_offering",
         "satanic"
       ],
-      "unverified_core_item_slots": [
-        {
-          "slot": 1,
-          "status": "unverified_icon",
-          "evidence": "15-legion-commander-slide3.jpg row 2 (Stonehall Gauntlet), core item #1",
-          "notes": "Ícone de elmo com chifres em tom laranja/bronze sem confirmação segura de ID nesta rodada."
-        }
-      ],
+      "unverified_core_item_slots": [],
       "augment_to_chase": "Outfight Them",
       "chapter_buy_order": null,
       "priority_augments": [
@@ -255,7 +249,7 @@
         { "hero_id": "techies", "delta_pp": -7.8 }
       ],
       "boss_survival_items": [],
-      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #1 da linha 2 marcado explicitamente como unverified_icon.",
+      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #1 confirmado como Watcher's Gaze (correspondência 1:1 com Slide 2 + catálogo público).",
       "souvenir_pivots": {},
       "empirical": {
         "hero_total_runs_exact": 7260,
@@ -269,17 +263,18 @@
         "souvenir_harlequin_plus_delta_pp": 6.1
       },
       "provenance": {
-        "source": "pacote-ia-midway-of-madness",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
         "confidence": "high",
         "verification_status": "verified_from_image",
         "evidence": [
           "imagens/15-legion-commander-slide2.jpg",
-          "imagens/15-legion-commander-slide3.jpg"
+          "imagens/15-legion-commander-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Core items #2-#4 verificados visualmente; slot #1 preservado em unverified_core_item_slots."
+        "notes": "Todos os 4 core items verificados: slot #1 (Watcher's Gaze) confirmado 1:1 contra Slide 2 (Available Antiques) e catalog.json; slots #2-#4 verificados visualmente."
       }
     },
     {
@@ -298,18 +293,12 @@
       "damage_profile": "unknown",
       "core_item_ids_verified": [
         "daedalus",
+        "treads_of_ermacor",
         "satanic",
         "aghanims_scepter"
       ],
-      "unverified_core_item_slots": [
-        {
-          "slot": 2,
-          "status": "unverified_icon",
-          "evidence": "24-sniper-slide3.jpg row 4 (Training Scope), core item #2",
-          "notes": "Ícone vermelho de luva/bota customizada sem confirmação segura de ID nesta rodada."
-        }
-      ],
-      "augment_to_chase": "Concussive Gren... (truncado na imagem)",
+      "unverified_core_item_slots": [],
+      "augment_to_chase": "Concussive Grenade",
       "chapter_buy_order": null,
       "priority_augments": [
         {
@@ -389,7 +378,7 @@
         { "hero_id": "invoker", "delta_pp": -6.6 }
       ],
       "boss_survival_items": [],
-      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #2 da linha 4 marcado explicitamente como unverified_icon.",
+      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #2 confirmado como Treads of Ermacor (correspondência 1:1 com Slide 2 + catálogo público).",
       "souvenir_pivots": {},
       "empirical": {
         "hero_total_runs_exact": 10909,
@@ -403,17 +392,18 @@
         "souvenir_harlequin_plus_delta_pp": 5.6
       },
       "provenance": {
-        "source": "pacote-ia-midway-of-madness",
-        "source_date": "2026-12-18",
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
         "patch": "2026-12-09",
         "event": "Midway of Madness",
         "confidence": "high",
         "verification_status": "verified_from_image",
         "evidence": [
           "imagens/24-sniper-slide2.jpg",
-          "imagens/24-sniper-slide3.jpg"
+          "imagens/24-sniper-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
         ],
-        "notes": "Core items #1, #3 e #4 verificados visualmente; slot #2 preservado em unverified_core_item_slots. Rótulo 'Augment to chase' aparece truncado como 'Concussive Gren...' na imagem."
+        "notes": "Todos os 4 core items verificados: slot #2 (Treads of Ermacor) confirmado 1:1 contra Slide 2 (Available Antiques) e catalog.json; slots #1, #3 e #4 verificados visualmente. Rótulo 'Augment to chase' aparecia truncado como 'Concussive Gren...' no Slide 3 e foi confirmado como 'Concussive Grenade' via sniper/concussive_grenade em catalog.json."
       }
     }
   ]

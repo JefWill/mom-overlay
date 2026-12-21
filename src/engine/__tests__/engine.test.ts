@@ -21,6 +21,7 @@ import {
   getRoutesForHero,
   getStrangeExchangeData,
   isHeroAntiquePoolVerified,
+  normalizeItemId,
   optimizeStrangeExchange,
   validateItemSupportAugment,
 } from "@/engine";
@@ -109,14 +110,35 @@ describe("Base de Dados v2 (Roster Canônico + Vertical Slice)", () => {
     const lcRoute = getRoutesForHero("legion_commander")[0];
     expect(lcRoute.empirical.souvenir_runs_text).toBe("1.3k runs");
     expect(lcRoute.empirical.souvenir_runs_exact).toBeNull();
-    expect(lcRoute.unverified_core_item_slots[0]?.slot).toBe(1);
-    expect(lcRoute.unverified_core_item_slots[0]?.status).toBe("unverified_icon");
+    expect(lcRoute.core_item_ids_verified).toEqual([
+      "watchers_gaze",
+      "daedalus",
+      "vladmirs_offering",
+      "satanic",
+    ]);
+    expect(lcRoute.unverified_core_item_slots).toEqual([]);
 
     const sniperRoute = getRoutesForHero("sniper")[0];
     expect(sniperRoute.empirical.souvenir_runs_text).toBe("2.2k runs");
     expect(sniperRoute.empirical.souvenir_runs_exact).toBeNull();
-    expect(sniperRoute.unverified_core_item_slots[0]?.slot).toBe(2);
-    expect(sniperRoute.unverified_core_item_slots[0]?.status).toBe("unverified_icon");
+    expect(sniperRoute.core_item_ids_verified).toEqual([
+      "daedalus",
+      "treads_of_ermacor",
+      "satanic",
+      "aghanims_scepter",
+    ]);
+    expect(sniperRoute.unverified_core_item_slots).toEqual([]);
+    expect(sniperRoute.augment_to_chase).toBe("Concussive Grenade");
+  });
+
+  it("normaliza aliases reais de itens GSI do Dota 2 para o catálogo interno", () => {
+    expect(normalizeItemId("item_vladmir")).toBe("vladmirs_offering");
+    expect(normalizeItemId("item_greater_crit")).toBe("daedalus");
+    expect(normalizeItemId("item_ultimate_scepter")).toBe("aghanims_scepter");
+    expect(normalizeItemId("item_dc_spell_prism")).toBe("spell_prism");
+    expect(normalizeItemId("item_treads_of_ermacor")).toBe("treads_of_ermacor");
+    expect(normalizeItemId("item_watchers_gaze")).toBe("watchers_gaze");
+    expect(normalizeItemId("item_pers")).toBe("perseverance");
   });
 
   it("reconcilia as 24 antiguidades da união do slice e preserva 6 fora do slice como unverified", () => {

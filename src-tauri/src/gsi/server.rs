@@ -33,6 +33,7 @@ pub struct GsiStore {
     snapshot: GsiSnapshot,
     last_valid_received_at: Option<Instant>,
     last_redacted_debug_json: Option<String>,
+    last_ingame_redacted_debug_json: Option<String>,
     expected_token: String,
     timeout: Duration,
 }
@@ -43,6 +44,7 @@ impl GsiStore {
             snapshot: GsiSnapshot::default(),
             last_valid_received_at: None,
             last_redacted_debug_json: None,
+            last_ingame_redacted_debug_json: None,
             expected_token,
             timeout,
         }
@@ -84,10 +86,16 @@ impl GsiStore {
             snapshot: next_snapshot.clone(),
         };
 
+        let is_ingame_payload =
+            next_snapshot.hero_gsi_name.is_some() || !next_snapshot.inventory_items.is_empty();
+
         self.snapshot = next_snapshot;
         self.last_valid_received_at = Some(now);
-        self.last_redacted_debug_json =
-            serde_json::to_string_pretty(&redact_gsi_value(&raw_value)).ok();
+        let redacted = serde_json::to_string_pretty(&redact_gsi_value(&raw_value)).ok();
+        self.last_redacted_debug_json = redacted.clone();
+        if is_ingame_payload {
+            self.last_ingame_redacted_debug_json = redacted;
+        }
 
         Ok(outcome)
     }
@@ -115,7 +123,9 @@ impl GsiStore {
     }
 
     pub fn redacted_debug_json(&self) -> Option<String> {
-        self.last_redacted_debug_json.clone()
+        self.last_ingame_redacted_debug_json
+            .clone()
+            .or_else(|| self.last_redacted_debug_json.clone())
     }
 }
 
@@ -371,5 +381,29 @@ mod tests {
             .ingest_value(valid_payload(effective, 2222), now, "t1".to_string())
             .expect("servidor deve aceitar o mesmo token efetivo do preview e instalador");
         assert_eq!(ok.snapshot.gold, 2222);
+    }
+
+    #[test]
+    fn preserves_ingame_debug_json_when_menu_packet_arrives() {
+        let mut store = GsiStore::new("expected_tok".to_string(), Duration::from_secs(30));
+        let now = Instant::now();
+
+        store
+            .ingest_value(valid_payload("expected_tok", 1348), now, "t1".to_string())
+            .unwrap();
+
+        let menu_payload = serde_json::json!({
+            "auth": { "token": "expected_tok" },
+            "player": { "steamid": "76561198000000000", "activity": "menu" }
+        });
+        store
+            .ingest_value(menu_payload, now + Duration::from_secs(2), "t2".to_string())
+            .unwrap();
+
+        let debug = store.redacted_debug_json().expect("debug preservado");
+        assert!(debug.contains("npc_dota_hero_largo"));
+        assert!(debug.contains("item_kaya"));
+        assert!(!debug.contains("expected_tok"));
+        assert!(!debug.contains("76561198000000000"));
     }
 }

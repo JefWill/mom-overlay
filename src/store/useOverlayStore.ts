@@ -29,6 +29,8 @@ export const DEFAULT_ROIS: RoiBox[] = [
 export interface OverlayStoreState {
   activeTab: ActiveTab;
   windowState: OverlayWindowState;
+  compactMode: boolean;
+  selectedRecipeAntiqueId: string | null;
   config: AppConfig;
   gsi: GsiSnapshot;
 
@@ -62,6 +64,8 @@ export interface OverlayStoreState {
   // Actions
   setActiveTab: (tab: ActiveTab) => void;
   setWindowState: (state: OverlayWindowState) => void;
+  setCompactMode: (compact: boolean) => void;
+  setSelectedRecipeAntiqueId: (antiqueId: string | null) => void;
   setConfig: (config: AppConfig) => void;
   setGsi: (snapshot: GsiSnapshot) => void;
   setManualHeroId: (heroId: string) => void;
@@ -96,6 +100,8 @@ const createEmptyShuffle = () =>
 export const useOverlayStore = create<OverlayStoreState>((set) => ({
   activeTab: "advisor",
   windowState: { click_through: false, visible: true },
+  compactMode: false,
+  selectedRecipeAntiqueId: null,
   config: DEFAULT_APP_CONFIG,
   gsi: EMPTY_GSI_SNAPSHOT,
 
@@ -124,6 +130,8 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
 
   setActiveTab: (activeTab) => set({ activeTab }),
   setWindowState: (windowState) => set({ windowState }),
+  setCompactMode: (compactMode) => set({ compactMode }),
+  setSelectedRecipeAntiqueId: (selectedRecipeAntiqueId) => set({ selectedRecipeAntiqueId }),
   setConfig: (config) => set({ config }),
   setGsi: (gsi) =>
     set((state) => {
@@ -151,6 +159,7 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
       return {
         manualHeroId,
         manualHeroOverride: manualHeroId,
+        selectedRecipeAntiqueId: null,
         activeSouvenir: route?.starting_souvenir_id ?? "",
       };
     }),
@@ -163,11 +172,12 @@ export const useOverlayStore = create<OverlayStoreState>((set) => ({
         return {
           manualHeroOverride: null,
           manualHeroId: detectedHero.id,
+          selectedRecipeAntiqueId: null,
           activeSouvenir:
             route?.starting_souvenir_id ?? detectedHero.known_souvenir_ids[0] ?? "",
         };
       }
-      return { manualHeroOverride: null };
+      return { manualHeroOverride: null, selectedRecipeAntiqueId: null };
     }),
   setDifficultyTier: (difficultyTier) =>
     set({ difficultyTier: Math.max(1, Math.min(12, difficultyTier)) }),

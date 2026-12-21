@@ -15,6 +15,12 @@ use serde::{Deserialize, Serialize};
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
+/// Remove o prefixo de caminho estendido do Windows (`\\?\`) para exibição limpa na UI.
+pub fn clean_display_path(path: &Path) -> String {
+    let raw = path.to_string_lossy();
+    raw.strip_prefix(r"\\?\").unwrap_or(&raw).to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NormalizedBox {
     pub x: f32,
@@ -275,7 +281,7 @@ pub fn run_on_demand_scan(
     let message = if templates.is_empty() {
         format!(
             "Captura concluída (OCR executado). Zero templates de ícone em {} ({}) — adicione ícones PNG em templates/{{souvenirs,antiques,items}}/ para ativar reconhecimento visual.",
-            templates_dir.display(),
+            clean_display_path(templates_dir),
             templates_source
         )
     } else {
@@ -361,5 +367,13 @@ mod tests {
         assert!(json["rarity"].is_null());
         assert!(json["sockets"].is_null());
         assert!(json["offer_state"].is_null());
+    }
+
+    #[test]
+    fn clean_display_path_strips_windows_extended_prefix() {
+        let p = Path::new(r"\\?\D:\dota2overlay\templates");
+        assert_eq!(clean_display_path(p), r"D:\dota2overlay\templates");
+        let normal = Path::new(r"D:\dota2overlay\templates");
+        assert_eq!(clean_display_path(normal), r"D:\dota2overlay\templates");
     }
 }

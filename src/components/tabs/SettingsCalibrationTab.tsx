@@ -26,6 +26,7 @@ export function SettingsCalibrationTab() {
   const [installResult, setInstallResult] = useState<GsiInstallResult | null>(null);
   const [showDebugJson, setShowDebugJson] = useState(false);
   const [debugJson, setDebugJson] = useState<string | null>(null);
+  const [copiedDebug, setCopiedDebug] = useState(false);
 
   useEffect(() => {
     if (!dotaPath) {
@@ -47,6 +48,20 @@ export function SettingsCalibrationTab() {
     if (next) {
       const redacted = await fetchGsiDebugPayload();
       setDebugJson(redacted);
+    }
+  };
+
+  const handleCopyDebugJson = async () => {
+    const redacted = debugJson ?? (await fetchGsiDebugPayload());
+    if (!redacted) return;
+    setDebugJson(redacted);
+    setShowDebugJson(true);
+    try {
+      await navigator.clipboard.writeText(redacted);
+      setCopiedDebug(true);
+      setTimeout(() => setCopiedDebug(false), 1800);
+    } catch {
+      setCopiedDebug(false);
     }
   };
 
@@ -109,15 +124,24 @@ export function SettingsCalibrationTab() {
           <div className="text-[9.5px] text-amber-300">{gsi.disconnected_reason}</div>
         )}
 
-        <button
-          type="button"
-          onClick={handleToggleDebugJson}
-          className="text-[10px] font-semibold text-carnival-gold hover:underline"
-        >
-          {showDebugJson
-            ? "Ocultar debug GSI (redigido)"
-            : "Inspecionar último JSON GSI (redigido)"}
-        </button>
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={handleToggleDebugJson}
+            className="text-[10px] font-semibold text-carnival-gold hover:underline"
+          >
+            {showDebugJson
+              ? "Ocultar debug GSI (redigido)"
+              : "Inspecionar último JSON GSI (redigido)"}
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyDebugJson}
+            className="rounded border border-carnival-border bg-carnival-bg px-1.5 py-0.5 text-[9.5px] font-semibold text-carnival-text hover:border-carnival-gold hover:text-carnival-gold"
+          >
+            {copiedDebug ? "Copiado!" : "Copiar JSON"}
+          </button>
+        </div>
 
         {showDebugJson && (
           <pre className="max-h-36 overflow-auto rounded bg-carnival-bg p-2 font-mono text-[9.5px] text-emerald-200">
@@ -125,8 +149,9 @@ export function SettingsCalibrationTab() {
           </pre>
         )}
         <p className="text-[9.5px] text-carnival-muted">
-          Nota: alteração de porta GSI requer reiniciar o overlay e reinstalar o arquivo{" "}
-          <code>.cfg</code>. Timeout atual: <strong>{config.gsi_timeout_secs}s</strong>.
+          Último payload in-game é preservado mesmo após voltar ao menu. Alteração de porta
+          GSI requer reiniciar o overlay e reinstalar o <code>.cfg</code>. Timeout atual:{" "}
+          <strong>{config.gsi_timeout_secs}s</strong>.
         </p>
       </section>
 

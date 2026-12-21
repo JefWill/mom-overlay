@@ -17,9 +17,12 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use tracing::{info, warn};
 use vision::matcher::{inspect_templates_dir, TemplatesDiagnostics};
 use vision::roi::NormalizedRoi;
-use vision::{busy_scan_result, run_on_demand_scan, VisionCoordinator, VisionScanResult};
+use vision::{
+    busy_scan_result, clean_display_path, run_on_demand_scan, VisionCoordinator, VisionScanResult,
+};
 use window::{
-    apply_click_through, apply_window_anchor, set_overlay_visibility, OverlayWindowState,
+    apply_click_through, apply_compact_mode, apply_window_anchor, set_overlay_visibility,
+    OverlayWindowState,
 };
 
 pub struct SharedAppState {
@@ -50,10 +53,10 @@ fn resolve_templates_with_diagnostics(app: &AppHandle) -> (PathBuf, TemplatesDia
             let counts = inspect_templates_dir(ov);
             if counts.total() > 0 {
                 let diag = TemplatesDiagnostics {
-                    active_dir: ov.to_string_lossy().to_string(),
+                    active_dir: clean_display_path(ov),
                     source: "app_data_override".to_string(),
-                    bundled_dir: bundled_dir.as_ref().map(|p| p.to_string_lossy().to_string()),
-                    override_dir: Some(ov.to_string_lossy().to_string()),
+                    bundled_dir: bundled_dir.as_ref().map(|p| clean_display_path(p)),
+                    override_dir: Some(clean_display_path(ov)),
                     total: counts.total(),
                     by_category: counts,
                     ready: true,
@@ -68,10 +71,10 @@ fn resolve_templates_with_diagnostics(app: &AppHandle) -> (PathBuf, TemplatesDia
             let counts = inspect_templates_dir(bundled);
             let total = counts.total();
             let diag = TemplatesDiagnostics {
-                active_dir: bundled.to_string_lossy().to_string(),
+                active_dir: clean_display_path(bundled),
                 source: "bundled_resource".to_string(),
-                bundled_dir: Some(bundled.to_string_lossy().to_string()),
-                override_dir: override_dir.as_ref().map(|p| p.to_string_lossy().to_string()),
+                bundled_dir: Some(clean_display_path(bundled)),
+                override_dir: override_dir.as_ref().map(|p| clean_display_path(p)),
                 total,
                 by_category: counts,
                 ready: total > 0,
@@ -90,10 +93,10 @@ fn resolve_templates_with_diagnostics(app: &AppHandle) -> (PathBuf, TemplatesDia
     let total = counts.total();
 
     let diag = TemplatesDiagnostics {
-        active_dir: dev_dir.to_string_lossy().to_string(),
+        active_dir: clean_display_path(&dev_dir),
         source: "dev_fallback".to_string(),
-        bundled_dir: bundled_dir.as_ref().map(|p| p.to_string_lossy().to_string()),
-        override_dir: override_dir.as_ref().map(|p| p.to_string_lossy().to_string()),
+        bundled_dir: bundled_dir.as_ref().map(|p| clean_display_path(p)),
+        override_dir: override_dir.as_ref().map(|p| clean_display_path(p)),
         total,
         by_category: counts,
         ready: total > 0,
@@ -160,6 +163,25 @@ fn toggle_click_through(
         !guard.click_through
     };
     set_click_through(app, state, next_enabled)
+}
+
+#[tauri::command]
+fn set_compact_mode(
+    app: AppHandle,
+    state: State<'_, SharedAppState>,
+    compact: bool,
+) -> Result<bool, String> {
+    let win = app
+        .get_webview_window("main")
+        .ok_or_else(|| "Janela principal não encontrada".to_string())?;
+    let anchor_side = state
+        .config
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .anchor_side
+        .clone();
+    apply_compact_mode(&win, compact, &anchor_side)?;
+    Ok(compact)
 }
 
 #[tauri::command]
@@ -449,6 +471,7 @@ pub fn run() {
             get_window_state,
             set_click_through,
             toggle_click_through,
+            set_compact_mode,
             get_gsi_snapshot,
             get_gsi_debug_payload,
             get_templates_diagnostics,

@@ -29,6 +29,13 @@ export async function toggleClickThrough(): Promise<OverlayWindowState> {
   return invoke<OverlayWindowState>("toggle_click_through");
 }
 
+export async function setOverlayCompactMode(compact: boolean): Promise<boolean> {
+  if (!isTauriRuntime()) {
+    return compact;
+  }
+  return invoke<boolean>("set_compact_mode", { compact });
+}
+
 export async function fetchGsiSnapshot(): Promise<GsiSnapshot> {
   if (!isTauriRuntime()) {
     return EMPTY_GSI_SNAPSHOT;

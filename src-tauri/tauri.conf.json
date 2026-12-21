@@ -15,9 +15,10 @@
       {
         "label": "main",
         "title": "Midway of Madness Overlay",
-        "width": 368,
-        "height": 780,
-        "minWidth": 340,
+        "width": 344,
+        "height": 670,
+        "minWidth": 280,
+        "minHeight": 160,
         "maxWidth": 420,
         "resizable": true,
         "transparent": true,
@@ -26,12 +27,12 @@
         "skipTaskbar": false,
         "shadow": false,
         "focus": false,
-        "x": 16,
-        "y": 48
+        "x": 12,
+        "y": 42
       }
     ],
     "security": {
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: https://asset.localhost"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: https://asset.localhost https://cdn.cloudflare.steamstatic.com"
     }
   },
   "bundle": {

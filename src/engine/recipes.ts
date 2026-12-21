@@ -16,13 +16,42 @@ export function getAntiqueById(id: string): AntiqueRecord | undefined {
   return antiqueById.get(id);
 }
 
+export function getBaseItemById(id: string) {
+  return antiquesDb.base_items[id];
+}
+
+const GSI_ITEM_ALIASES: Record<string, string> = {
+  vladmir: "vladmirs_offering",
+  greater_crit: "daedalus",
+  ultimate_scepter: "aghanims_scepter",
+  assault: "assault_cuirass",
+  pers: "perseverance",
+  lesser_crit: "crystalys",
+  eagle: "eaglesong",
+  relic: "sacred_relic",
+  sobi_mask: "sages_mask",
+  mantle: "mantle_of_intelligence",
+  pipe: "pipe_of_insight",
+  fairy_trinket: "fairys_trinket",
+  angels_demise: "khanda",
+  heart: "heart_of_tarrasque",
+  skadi: "skadi",
+  boots: "boots_of_speed",
+  lifesteal: "morbid_mask",
+  gloves: "gloves_of_haste",
+  boots_of_elves: "band_of_elvenskin",
+  robe: "robe_of_the_magi",
+};
+
 export function normalizeItemId(rawName: string): string {
-  return rawName
+  const cleaned = rawName
     .trim()
     .toLowerCase()
     .replace(/^item_/, "")
+    .replace(/^dc_/, "")
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_|_$/g, "");
+  return GSI_ITEM_ALIASES[cleaned] ?? cleaned;
 }
 
 /**

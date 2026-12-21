@@ -52,7 +52,7 @@ describe("Validação e Proveniência dos Dados v2 (data/*.json)", () => {
     expect(report.summary.antiquesMissingSlotsOrRoles).toHaveLength(24);
     expect(report.summary.heroesWithUnknownGsiName).toEqual(["bex_and_bogg", "largo"]);
     expect(report.summary.heroesWithoutRoutes).toHaveLength(28);
-    expect(report.summary.unverifiedCoreItemIconCount).toBe(2);
+    expect(report.summary.unverifiedCoreItemIconCount).toBe(0);
     expect(report.summary.itemsWithNullCost.length).toBe(14);
     expect(report.summary.filesWithoutVerifiedProvenance).toEqual([
       "heroes.json",
