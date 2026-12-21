@@ -1,3 +1,4 @@
+use crate::gsi::installer::DEFAULT_GSI_TOKEN;
 use crate::vision::roi::{default_rois, NormalizedRoi};
 use serde::{Deserialize, Serialize};
 use std::fs;
@@ -21,9 +22,21 @@ impl Default for HotkeyConfig {
     }
 }
 
+fn default_gsi_token() -> String {
+    DEFAULT_GSI_TOKEN.to_string()
+}
+
+fn default_gsi_timeout_secs() -> u64 {
+    45
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AppConfig {
     pub gsi_port: u16,
+    #[serde(default = "default_gsi_token")]
+    pub gsi_token: String,
+    #[serde(default = "default_gsi_timeout_secs")]
+    pub gsi_timeout_secs: u64,
     pub opacity: f32,
     pub anchor_side: String,
     pub dota_path: Option<String>,
@@ -34,10 +47,24 @@ impl Default for AppConfig {
     fn default() -> Self {
         Self {
             gsi_port: 4099,
+            gsi_token: default_gsi_token(),
+            gsi_timeout_secs: default_gsi_timeout_secs(),
             opacity: 0.92,
             anchor_side: "left".to_string(),
             dota_path: None,
             hotkeys: HotkeyConfig::default(),
+        }
+    }
+}
+
+impl AppConfig {
+    /// Retorna o token GSI efetivo compartilhado por servidor, preview e instalador `.cfg`.
+    pub fn effective_gsi_token(&self) -> &str {
+        let trimmed = self.gsi_token.trim();
+        if trimmed.is_empty() {
+            DEFAULT_GSI_TOKEN
+        } else {
+            trimmed
         }
     }
 }
@@ -105,6 +132,8 @@ mod tests {
     fn app_config_roundtrip_json() {
         let cfg = AppConfig {
             gsi_port: 4100,
+            gsi_token: "custom_token".to_string(),
+            gsi_timeout_secs: 60,
             opacity: 0.85,
             anchor_side: "right".to_string(),
             dota_path: Some(r"C:\Steam\dota 2 beta".to_string()),
@@ -113,12 +142,32 @@ mod tests {
         let json = serde_json::to_string(&cfg).expect("serializar AppConfig");
         let parsed: AppConfig = serde_json::from_str(&json).expect("desserializar AppConfig");
         assert_eq!(parsed.gsi_port, 4100);
+        assert_eq!(parsed.gsi_token, "custom_token");
+        assert_eq!(parsed.gsi_timeout_secs, 60);
         assert!((parsed.opacity - 0.85).abs() < f32::EPSILON);
         assert_eq!(parsed.anchor_side, "right");
         assert_eq!(parsed.dota_path.as_deref(), Some(r"C:\Steam\dota 2 beta"));
         assert_eq!(parsed.hotkeys.toggle_mode, "Alt+O");
         assert_eq!(parsed.hotkeys.toggle_visibility, "Alt+H");
         assert_eq!(parsed.hotkeys.capture_vision, "F8");
+    }
+
+    #[test]
+    fn app_config_backward_compatible_defaults() {
+        let legacy = r#"{
+            "gsi_port": 4099,
+            "opacity": 0.9,
+            "anchor_side": "left",
+            "dota_path": null,
+            "hotkeys": {
+                "toggle_mode": "Alt+O",
+                "toggle_visibility": "Alt+H",
+                "capture_vision": "F8"
+            }
+        }"#;
+        let parsed: AppConfig = serde_json::from_str(legacy).expect("config legado");
+        assert_eq!(parsed.gsi_token, DEFAULT_GSI_TOKEN);
+        assert_eq!(parsed.gsi_timeout_secs, 45);
     }
 
     #[test]

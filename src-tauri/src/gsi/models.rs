@@ -101,10 +101,13 @@ pub struct GsiItem {
     pub charges: Option<u32>,
 }
 
-/// Snapshot normalizado enviado ao frontend a cada atualização relevante da GSI.
+/// Snapshot normalizado enviado ao frontend a cada atualização válida da GSI.
+/// Não transporta payload bruto (`raw_json`) nem identificadores sensíveis.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct GsiSnapshot {
     pub connected: bool,
+    pub stale: bool,
+    pub disconnected_reason: Option<String>,
     pub last_received_iso: Option<String>,
     pub hero_gsi_name: Option<String>,
     pub hero_level: u32,
@@ -117,7 +120,30 @@ pub struct GsiSnapshot {
     pub inventory_items: Vec<String>,
     pub has_scepter: bool,
     pub has_shard: bool,
-    pub raw_json: Option<String>,
+}
+
+/// Remove recursivamente campos sensíveis (token, steamid, accountid) de um JSON para debug local.
+pub fn redact_gsi_value(value: &serde_json::Value) -> serde_json::Value {
+    match value {
+        serde_json::Value::Object(map) => {
+            let redacted = map
+                .iter()
+                .map(|(k, v)| {
+                    let lower = k.to_lowercase();
+                    if matches!(lower.as_str(), "token" | "steamid" | "accountid" | "steam_id") {
+                        (k.clone(), serde_json::Value::String("[REDACTED]".to_string()))
+                    } else {
+                        (k.clone(), redact_gsi_value(v))
+                    }
+                })
+                .collect();
+            serde_json::Value::Object(redacted)
+        }
+        serde_json::Value::Array(items) => {
+            serde_json::Value::Array(items.iter().map(redact_gsi_value).collect())
+        }
+        other => other.clone(),
+    }
 }
 
 impl GsiPayload {
@@ -135,13 +161,15 @@ impl GsiPayload {
             .collect()
     }
 
-    pub fn to_snapshot(&self, raw_json: String, timestamp_iso: String) -> GsiSnapshot {
+    pub fn to_snapshot(&self, timestamp_iso: String) -> GsiSnapshot {
         let hero = self.hero.as_ref();
         let player = self.player.as_ref();
         let map = self.map.as_ref();
 
         GsiSnapshot {
             connected: true,
+            stale: false,
+            disconnected_reason: None,
             last_received_iso: Some(timestamp_iso),
             hero_gsi_name: hero.and_then(|h| h.name.clone()),
             hero_level: hero.and_then(|h| h.level).unwrap_or(0),
@@ -154,7 +182,6 @@ impl GsiPayload {
             inventory_items: self.extract_item_names(),
             has_scepter: hero.and_then(|h| h.aghanims_scepter).unwrap_or(false),
             has_shard: hero.and_then(|h| h.aghanims_shard).unwrap_or(false),
-            raw_json: Some(raw_json),
         }
     }
 }
@@ -166,8 +193,9 @@ mod tests {
     #[test]
     fn parses_gsi_payload_and_builds_snapshot() {
         let raw = r#"{
+            "auth": { "token": "secret_tok" },
             "map": { "clock_time": 420, "customgamename": "Midway of Madness" },
-            "player": { "gold": 1450 },
+            "player": { "steamid": "76561198000000000", "gold": 1450 },
             "hero": {
                 "name": "npc_dota_hero_largo",
                 "level": 12,
@@ -188,8 +216,10 @@ mod tests {
         let payload: GsiPayload = serde_json::from_str(raw).expect("desserializar GsiPayload");
         assert_eq!(payload.extract_item_names(), vec!["item_kaya", "item_blink"]);
 
-        let snap = payload.to_snapshot(raw.to_string(), "2026-12-20T18:00:00Z".to_string());
+        let snap = payload.to_snapshot("2026-12-20T18:00:00Z".to_string());
         assert!(snap.connected);
+        assert!(!snap.stale);
+        assert!(snap.disconnected_reason.is_none());
         assert_eq!(snap.hero_gsi_name.as_deref(), Some("npc_dota_hero_largo"));
         assert_eq!(snap.hero_level, 12);
         assert!(snap.alive);
@@ -207,11 +237,25 @@ mod tests {
     fn handles_empty_payload_defaults() {
         let payload: GsiPayload = serde_json::from_str("{}").expect("payload vazio");
         assert!(payload.extract_item_names().is_empty());
-        let snap = payload.to_snapshot("{}".to_string(), "now".to_string());
+        let snap = payload.to_snapshot("now".to_string());
         assert!(snap.connected);
+        assert!(!snap.stale);
         assert!(snap.alive);
         assert_eq!(snap.gold, 0);
         assert_eq!(snap.hero_level, 0);
         assert!(snap.hero_gsi_name.is_none());
+    }
+
+    #[test]
+    fn redacts_sensitive_fields_recursively() {
+        let raw = serde_json::json!({
+            "auth": { "token": "mom_overlay_local_v1" },
+            "player": { "steamid": "76561198000000000", "accountid": "12345", "gold": 900 }
+        });
+        let redacted = redact_gsi_value(&raw);
+        assert_eq!(redacted["auth"]["token"], "[REDACTED]");
+        assert_eq!(redacted["player"]["steamid"], "[REDACTED]");
+        assert_eq!(redacted["player"]["accountid"], "[REDACTED]");
+        assert_eq!(redacted["player"]["gold"], 900);
     }
 }

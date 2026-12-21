@@ -18,6 +18,37 @@ pub struct TemplateMatch {
     pub needs_confirmation: bool,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MatchCandidate {
+    pub id: String,
+    pub category: String,
+    pub confidence: f32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct TemplatesCategoryCount {
+    pub souvenirs: usize,
+    pub antiques: usize,
+    pub items: usize,
+}
+
+impl TemplatesCategoryCount {
+    pub fn total(&self) -> usize {
+        self.souvenirs + self.antiques + self.items
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TemplatesDiagnostics {
+    pub active_dir: String,
+    pub source: String,
+    pub bundled_dir: Option<String>,
+    pub override_dir: Option<String>,
+    pub total: usize,
+    pub by_category: TemplatesCategoryCount,
+    pub ready: bool,
+}
+
 /// Calcula perceptual difference hash (dHash 8×8 = 64 bits) imune ao idioma do cliente.
 pub fn compute_dhash(img: &DynamicImage) -> u64 {
     let gray = img.resize_exact(9, 8, FilterType::Triangle).to_luma8();
@@ -42,7 +73,47 @@ pub fn hash_similarity(a: u64, b: u64) -> f32 {
     (1.0 - dist / 64.0).clamp(0.0, 1.0)
 }
 
-/// Carrega templates de ícones (.png/.jpg) de `templates/<category>/`.
+fn is_supported_image(path: &Path) -> bool {
+    let Some(ext) = path.extension().and_then(|e| e.to_str()) else {
+        return false;
+    };
+    matches!(ext.to_lowercase().as_str(), "png" | "jpg" | "jpeg" | "webp")
+}
+
+/// Conta rapidamente arquivos de imagem suportados por categoria em `templates/`.
+pub fn inspect_templates_dir(templates_root: &Path) -> TemplatesCategoryCount {
+    let count_cat = |category: &str| -> usize {
+        let dir = templates_root.join(category);
+        let Ok(read_dir) = fs::read_dir(&dir) else {
+            return 0;
+        };
+        read_dir
+            .flatten()
+            .filter(|entry| is_supported_image(&entry.path()))
+            .count()
+    };
+
+    TemplatesCategoryCount {
+        souvenirs: count_cat("souvenirs"),
+        antiques: count_cat("antiques"),
+        items: count_cat("items"),
+    }
+}
+
+pub fn count_loaded_by_category(templates: &[TemplateEntry]) -> TemplatesCategoryCount {
+    let mut counts = TemplatesCategoryCount::default();
+    for entry in templates {
+        match entry.category.as_str() {
+            "souvenirs" => counts.souvenirs += 1,
+            "antiques" => counts.antiques += 1,
+            "items" => counts.items += 1,
+            _ => {}
+        }
+    }
+    counts
+}
+
+/// Carrega templates de ícones (.png/.jpg/.jpeg/.webp) de `templates/<category>/`.
 pub fn load_templates_from_dir(templates_root: &Path) -> Vec<TemplateEntry> {
     let mut entries = Vec::new();
     let categories = ["souvenirs", "antiques", "items"];
@@ -55,10 +126,7 @@ pub fn load_templates_from_dir(templates_root: &Path) -> Vec<TemplateEntry> {
 
         for entry in read_dir.flatten() {
             let path = entry.path();
-            let Some(ext) = path.extension().and_then(|e| e.to_str()) else {
-                continue;
-            };
-            if !matches!(ext.to_lowercase().as_str(), "png" | "jpg" | "jpeg" | "webp") {
+            if !is_supported_image(&path) {
                 continue;
             }
             let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else {
@@ -77,27 +145,44 @@ pub fn load_templates_from_dir(templates_root: &Path) -> Vec<TemplateEntry> {
     entries
 }
 
+/// Retorna os melhores candidatos ordenados por confiança decrescente.
+pub fn match_top_candidates(
+    crop: &DynamicImage,
+    templates: &[TemplateEntry],
+    category: &str,
+    limit: usize,
+) -> Vec<MatchCandidate> {
+    let query_hash = compute_dhash(crop);
+    let mut scored: Vec<MatchCandidate> = templates
+        .iter()
+        .filter(|t| t.category == category)
+        .map(|t| MatchCandidate {
+            id: t.id.clone(),
+            category: t.category.clone(),
+            confidence: hash_similarity(query_hash, t.dhash),
+        })
+        .collect();
+
+    scored.sort_by(|a, b| b.confidence.total_cmp(&a.confidence));
+    scored.truncate(limit);
+    scored
+}
+
 /// Compara um recorte de ROI contra os templates carregados da categoria informada.
 pub fn match_best_template(
     crop: &DynamicImage,
     templates: &[TemplateEntry],
     category: &str,
 ) -> Option<TemplateMatch> {
-    let query_hash = compute_dhash(crop);
-
-    templates
-        .iter()
-        .filter(|t| t.category == category)
-        .map(|t| {
-            let confidence = hash_similarity(query_hash, t.dhash);
-            TemplateMatch {
-                id: t.id.clone(),
-                category: t.category.clone(),
-                confidence,
-                needs_confirmation: confidence < 0.75,
-            }
+    match_top_candidates(crop, templates, category, 1)
+        .into_iter()
+        .next()
+        .map(|top| TemplateMatch {
+            id: top.id,
+            category: top.category,
+            confidence: top.confidence,
+            needs_confirmation: top.confidence < 0.75,
         })
-        .max_by(|a, b| a.confidence.total_cmp(&b.confidence))
 }
 
 #[cfg(test)]
@@ -157,5 +242,36 @@ mod tests {
         assert_eq!(best.category, "antiques");
         assert!((best.confidence - 1.0).abs() < f32::EPSILON);
         assert!(!best.needs_confirmation);
+
+        let top = match_top_candidates(&normal, &templates, "antiques", 3);
+        assert_eq!(top.len(), 2);
+        assert_eq!(top[0].id, "antique_match");
+        assert_eq!(top[1].id, "antique_other");
+    }
+
+    #[test]
+    fn counts_loaded_templates_by_category() {
+        let entries = vec![
+            TemplateEntry {
+                id: "a".to_string(),
+                category: "souvenirs".to_string(),
+                dhash: 0,
+            },
+            TemplateEntry {
+                id: "b".to_string(),
+                category: "antiques".to_string(),
+                dhash: 1,
+            },
+            TemplateEntry {
+                id: "c".to_string(),
+                category: "antiques".to_string(),
+                dhash: 2,
+            },
+        ];
+        let counts = count_loaded_by_category(&entries);
+        assert_eq!(counts.souvenirs, 1);
+        assert_eq!(counts.antiques, 2);
+        assert_eq!(counts.items, 0);
+        assert_eq!(counts.total(), 3);
     }
 }
