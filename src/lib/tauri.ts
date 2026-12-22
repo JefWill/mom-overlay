@@ -8,7 +8,7 @@ import {
   type GsiSnapshot,
   type OverlayWindowState,
 } from "@/types/gsi";
-import type { VisionScanResult } from "@/types/vision";
+import type { TemplatesDiagnostics, VisionScanResult } from "@/types/vision";
 import { DEFAULT_ROIS, type RoiBox } from "@/store/useOverlayStore";
 
 export function isTauriRuntime(): boolean {
@@ -29,11 +29,40 @@ export async function toggleClickThrough(): Promise<OverlayWindowState> {
   return invoke<OverlayWindowState>("toggle_click_through");
 }
 
+export async function setOverlayCompactMode(compact: boolean): Promise<boolean> {
+  if (!isTauriRuntime()) {
+    return compact;
+  }
+  return invoke<boolean>("set_compact_mode", { compact });
+}
+
 export async function fetchGsiSnapshot(): Promise<GsiSnapshot> {
   if (!isTauriRuntime()) {
     return EMPTY_GSI_SNAPSHOT;
   }
   return invoke<GsiSnapshot>("get_gsi_snapshot");
+}
+
+export async function fetchGsiDebugPayload(): Promise<string | null> {
+  if (!isTauriRuntime()) {
+    return null;
+  }
+  return invoke<string | null>("get_gsi_debug_payload");
+}
+
+export async function fetchTemplatesDiagnostics(): Promise<TemplatesDiagnostics> {
+  if (!isTauriRuntime()) {
+    return {
+      active_dir: "templates",
+      source: "browser_fallback",
+      bundled_dir: null,
+      override_dir: null,
+      total: 0,
+      by_category: { souvenirs: 0, antiques: 0, items: 0 },
+      ready: false,
+    };
+  }
+  return invoke<TemplatesDiagnostics>("get_templates_diagnostics");
 }
 
 export async function fetchAppConfig(): Promise<AppConfig> {
@@ -90,11 +119,15 @@ export async function triggerVisionScan(customRois?: RoiBox[]): Promise<VisionSc
   if (!isTauriRuntime()) {
     return {
       success: false,
+      scan_seq: 0,
       timestamp_iso: new Date().toISOString(),
       message:
         "Captura F8 disponível apenas no executável desktop Windows com Dota 2 em Janela sem Bordas.",
       templates_loaded: 0,
+      templates_by_category: { souvenirs: 0, antiques: 0, items: 0 },
+      templates_source: "browser_fallback",
       matches: [],
+      offers: [],
       ocr_shop: null,
       ocr_eldritch: null,
     };

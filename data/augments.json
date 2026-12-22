@@ -1,5 +1,19 @@
 {
   "patch": "7.42a",
+  "provenance": {
+    "source": "data/augments.json legado 7.42a + catálogo público mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815)",
+    "source_date": "2026-12-20",
+    "patch": "7.42a",
+    "confidence": "low",
+    "verification_status": "unverified",
+    "evidence": [
+      "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+    ],
+    "notes": "Arquivo legado 7.42a mantido sem alterações de conteúdo. Única mudança: id \"kaya_and_yasha\" renomeado para \"yasha_and_kaya\" em passive_or_no_cooldown_items (id real do catálogo público: item_yasha_and_kaya)."
+  },
+  "known_conflicts": [
+    "treads_of_ermacor e vambrace estão em passive_or_no_cooldown_items (legado 7.42a), mas o catálogo público (ver 20261220150815) descreve \"Active: Switch Attribute\" sem cooldown explícito. Lista mantida inalterada; conflito não resolvido (sem fonte primária de cooldown)."
+  ],
   "rarity_price_surcharge": {
     "common": 250,
     "uncommon": 500,
@@ -70,7 +84,7 @@
   "passive_or_no_cooldown_items": [
     "kaya_and_sange",
     "sange_and_yasha",
-    "kaya_and_yasha",
+    "yasha_and_kaya",
     "trident",
     "daedalus",
     "crystalys",

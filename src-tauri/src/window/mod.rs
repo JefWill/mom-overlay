@@ -96,17 +96,51 @@ pub fn apply_window_anchor(window: &WebviewWindow, anchor_side: &str) -> Result<
         .outer_size()
         .map_err(|e| format!("Falha ao obter dimensões da janela: {e}"))?;
 
-    let margin_x: i32 = 16;
-    let margin_y: i32 = 48;
+    let margin_x: i32 = 12;
+    let preferred_margin_y: i32 = 42;
+    let max_y = mon_pos.y + (mon_size.height as i32 - win_size.height as i32 - 8).max(0);
+    let margin_y = if preferred_margin_y <= (mon_size.height as i32 - win_size.height as i32) {
+        preferred_margin_y
+    } else {
+        8
+    };
 
     let target_x = if anchor_side == "right" {
         mon_pos.x + mon_size.width as i32 - win_size.width as i32 - margin_x
     } else {
         mon_pos.x + margin_x
     };
-    let target_y = mon_pos.y + margin_y;
+    let target_y = (mon_pos.y + margin_y).clamp(mon_pos.y, max_y);
 
     window
         .set_position(tauri::PhysicalPosition::new(target_x, target_y))
         .map_err(|e| format!("Falha ao ancorar janela overlay: {e}"))
+}
+
+/// Alterna entre o modo compacto (faixa visual fixa de build/receita) e o modo completo
+/// ajustando a altura automaticamente para caber com folga em 1366×768.
+pub fn apply_compact_mode(
+    window: &WebviewWindow,
+    compact: bool,
+    anchor_side: &str,
+) -> Result<(), String> {
+    let monitor_logical_height = window
+        .current_monitor()
+        .ok()
+        .flatten()
+        .or_else(|| window.primary_monitor().ok().flatten())
+        .map(|m| m.size().height as f64 / m.scale_factor())
+        .unwrap_or(768.0);
+
+    let size = if compact {
+        tauri::LogicalSize::new(316.0, 176.0)
+    } else {
+        let clamped_height = 670.0_f64.min((monitor_logical_height - 56.0).max(480.0));
+        tauri::LogicalSize::new(344.0, clamped_height)
+    };
+
+    window
+        .set_size(size)
+        .map_err(|e| format!("Falha ao redimensionar janela overlay: {e}"))?;
+    apply_window_anchor(window, anchor_side)
 }

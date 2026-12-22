@@ -1,0 +1,844 @@
+{
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "provenance": {
+    "source": "pacote-ia-midway-of-madness (recortes Slide 3: Kunkka, Legion Commander, Sniper)",
+    "source_date": "2026-12-20",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "high",
+    "verification_status": "verified_from_image",
+    "evidence": [
+      "imagens/13-kunkka-slide3.jpg",
+      "imagens/15-legion-commander-slide3.jpg",
+      "imagens/24-sniper-slide3.jpg",
+      "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+    ],
+    "notes": "Itens normais visualmente inequívocos nos recortes dos 3 heróis do vertical slice (14 itens) + 5 itens passivos citados em augments.json adicionados a partir do catálogo público. cost, gsi_name (chave do catálogo) e has_active_cooldown vêm do catálogo público mom.thewondercow.workers.dev (ver 20261220150815, 2026-12-20); has_active_cooldown fica null quando o catálogo não traz desc."
+  },
+  "items": [
+    {
+      "id": "kaya",
+      "name": "Kaya",
+      "gsi_name": "item_kaya",
+      "cost": 2000,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #1)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "shivas_guard",
+      "name": "Shiva's Guard",
+      "gsi_name": "item_shivas_guard",
+      "cost": 4500,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #2)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "vladmirs_offering",
+      "name": "Vladmir's Offering",
+      "gsi_name": "item_vladmir",
+      "cost": 2200,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #3)",
+          "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "octarine_core",
+      "name": "Octarine Core",
+      "gsi_name": "item_octarine_core",
+      "cost": 5100,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "daedalus",
+      "name": "Daedalus",
+      "gsi_name": "item_greater_crit",
+      "cost": 5200,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet, core item #2)",
+          "imagens/24-sniper-slide3.jpg (row 4 Training Scope, core item #1)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "satanic",
+      "name": "Satanic",
+      "gsi_name": "item_satanic",
+      "cost": 5050,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet, core item #4)",
+          "imagens/24-sniper-slide3.jpg (row 4 Training Scope, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "aghanims_scepter",
+      "name": "Aghanim's Scepter",
+      "gsi_name": "item_ultimate_scepter",
+      "cost": 4200,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 1 Axe, core item #2)",
+          "imagens/15-legion-commander-slide3.jpg (row 1 Veil of Avernus, core item #4)",
+          "imagens/24-sniper-slide3.jpg (row 4 Training Scope, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "assault_cuirass",
+      "name": "Assault Cuirass",
+      "gsi_name": "item_assault",
+      "cost": 5125,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 1 Axe, core item #1)",
+          "imagens/15-legion-commander-slide3.jpg (row 4 Bronze Legion Emblem, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "phase_boots",
+      "name": "Phase Boots",
+      "gsi_name": "item_phase_boots",
+      "cost": 1450,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 3 Ball of Light, core item #4)",
+          "imagens/15-legion-commander-slide3.jpg (row 3 Shadow Priest's Chasuble, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly",
+      "gsi_name": "item_butterfly",
+      "cost": 5000,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg (row 2 Chaotic Sacrifice, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "mjollnir",
+      "name": "Mjollnir",
+      "gsi_name": "item_mjollnir",
+      "cost": 5500,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg (row 2 Chaotic Sacrifice, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "desolator",
+      "name": "Desolator",
+      "gsi_name": "item_desolator",
+      "cost": 3500,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg (row 1 Zaru'Kina Cape, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "monkey_king_bar",
+      "name": "Monkey King Bar",
+      "gsi_name": "item_monkey_king_bar",
+      "cost": 5000,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg (row 1 Zaru'Kina Cape, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "sange_and_yasha",
+      "name": "Sange and Yasha",
+      "gsi_name": "item_sange_and_yasha",
+      "cost": 4000,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg (row 4 Bronze Legion Emblem, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem (evidência de slide mantida); gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público (ver 20261220150815, 2026-12-20). has_active_cooldown: true se desc contém \"Active:\", false se desc existe sem \"Active:\"/\"Toggle:\", null se desc ausente no catálogo (sem cooldown explícito no catálogo)."
+      }
+    },
+    {
+      "id": "skadi",
+      "name": "Eye of Skadi",
+      "gsi_name": "item_skadi",
+      "cost": 5900,
+      "has_active_cooldown": false,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Item passivo/sem recarga listado em augments.json; nome, gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público. has_active_cooldown: regra por desc (Active: => true; desc sem Active:/Toggle: => false; sem desc => null)."
+      }
+    },
+    {
+      "id": "heart_of_tarrasque",
+      "name": "Heart of Tarrasque",
+      "gsi_name": "item_heart",
+      "cost": 5300,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Item passivo/sem recarga listado em augments.json; nome, gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público. has_active_cooldown: regra por desc (Active: => true; desc sem Active:/Toggle: => false; sem desc => null)."
+      }
+    },
+    {
+      "id": "kaya_and_sange",
+      "name": "Kaya and Sange",
+      "gsi_name": "item_kaya_and_sange",
+      "cost": 4000,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Item passivo/sem recarga listado em augments.json; nome, gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público. has_active_cooldown: regra por desc (Active: => true; desc sem Active:/Toggle: => false; sem desc => null)."
+      }
+    },
+    {
+      "id": "yasha_and_kaya",
+      "name": "Yasha and Kaya",
+      "gsi_name": "item_yasha_and_kaya",
+      "cost": 4000,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Item passivo/sem recarga listado em augments.json; nome, gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público. has_active_cooldown: regra por desc (Active: => true; desc sem Active:/Toggle: => false; sem desc => null)."
+      }
+    },
+    {
+      "id": "stygian_desolator",
+      "name": "Stygian Desolator",
+      "gsi_name": "item_dc_stygian_desolator",
+      "cost": 5700,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Item passivo/sem recarga listado em augments.json; nome, gsi_name (chave do catálogo), cost e has_active_cooldown lidos do catálogo público. has_active_cooldown: regra por desc (Active: => true; desc sem Active:/Toggle: => false; sem desc => null)."
+      }
+    },
+    {
+      "id": "armlet",
+      "name": "Armlet of Mordiggian",
+      "gsi_name": "item_armlet",
+      "cost": 2500,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire, core item #3)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem; gsi_name/cost lidos do catálogo público. desc contém apenas \"Toggle:\" (sem \"Active:\"), portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "hurricane_pike",
+      "name": "Hurricane Pike",
+      "gsi_name": "item_hurricane_pike",
+      "cost": 4550,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg (row 3 Gatling Core, core item #4)",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Presença na build verificada por imagem; gsi_name/cost lidos do catálogo público. desc contém \"Active:\", portanto has_active_cooldown true."
+      }
+    },
+    {
+      "id": "aghanims_shard",
+      "name": "Aghanim's Shard",
+      "gsi_name": "item_aghanims_shard",
+      "cost": 1400,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name e cost lidos do catálogo público (ver 20261220150815); desc sem \"Active:\", portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "arcane_blink",
+      "name": "Arcane Blink",
+      "gsi_name": "item_arcane_blink",
+      "cost": 6800,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "berserkers_sabatons",
+      "name": "Sabatons of Mordiggian",
+      "gsi_name": "item_berserkers_sabatons",
+      "cost": 5950,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name e cost lidos do catálogo público (ver 20261220150815); desc sem \"Active:\", portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "black_king_bar",
+      "name": "Black King Bar",
+      "gsi_name": "item_black_king_bar",
+      "cost": 4050,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "bloodstone",
+      "name": "Bloodstone",
+      "gsi_name": "item_bloodstone",
+      "cost": 4700,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "caduceus",
+      "name": "Caduceus",
+      "gsi_name": "item_caduceus",
+      "cost": 5400,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "crellas_crozier",
+      "name": "Crella's Crozier",
+      "gsi_name": "item_crellas_crozier",
+      "cost": 4800,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "boots_of_bearing",
+      "name": "Boots of Bearing",
+      "gsi_name": "item_dc_boots_of_bearing",
+      "cost": 4225,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "guardian_greaves",
+      "name": "Guardian Greaves",
+      "gsi_name": "item_guardian_greaves",
+      "cost": 4350,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "gleipnir",
+      "name": "Gleipnir",
+      "gsi_name": "item_gungir",
+      "cost": 4650,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "harpoon",
+      "name": "Harpoon",
+      "gsi_name": "item_harpoon",
+      "cost": 4700,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "hydras_breath",
+      "name": "Hydra's Breath",
+      "gsi_name": "item_hydras_breath",
+      "cost": 5900,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name e cost lidos do catálogo público (ver 20261220150815); desc sem \"Active:\", portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "manta_style",
+      "name": "Manta Style",
+      "gsi_name": "item_manta",
+      "cost": 4550,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "moon_shard",
+      "name": "Moon Shard",
+      "gsi_name": "item_moon_shard",
+      "cost": 4000,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name e cost lidos do catálogo público (ver 20261220150815); desc sem \"Active:\", portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "overwhelming_blink",
+      "name": "Overwhelming Blink",
+      "gsi_name": "item_overwhelming_blink",
+      "cost": 6800,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "ristuls_devotion",
+      "name": "Ristul's Devotion",
+      "gsi_name": "item_ristuls_devotion",
+      "cost": 3800,
+      "has_active_cooldown": null,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name e cost lidos do catálogo público (ver 20261220150815); desc sem \"Active:\", portanto has_active_cooldown mantido null."
+      }
+    },
+    {
+      "id": "starforge",
+      "name": "Starforge",
+      "gsi_name": "item_starforge",
+      "cost": 6000,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "swift_blink",
+      "name": "Swift Blink",
+      "gsi_name": "item_swift_blink",
+      "cost": 6800,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    },
+    {
+      "id": "wind_waker",
+      "name": "Wind Waker",
+      "gsi_name": "item_wind_waker",
+      "cost": 6800,
+      "has_active_cooldown": true,
+      "kind": "normal_item",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1: gsi_name, cost e has_active_cooldown (desc contém \"Active:\") lidos do catálogo público (ver 20261220150815)."
+      }
+    }
+  ]
+}

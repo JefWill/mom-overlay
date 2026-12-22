@@ -1,16 +1,27 @@
+import { useState } from "react";
 import { AlertTriangle, RotateCcw, Skull, Sparkles } from "lucide-react";
 import {
   getAutomatonCursePenaltyPct,
   getBossTacticalBrief,
+  getHeroById,
   getRoutesForHero,
 } from "@/engine";
+import {
+  classifyEldritchAugment,
+  evaluateEncoreLives,
+} from "@/engine/eldritchAndBoss";
+import { selectEffectiveState } from "@/store/effectiveState";
 import { useOverlayStore } from "@/store/useOverlayStore";
 
 const SHUFFLE_SYMBOLS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"];
 
 export function BossMinigamesTab() {
   const {
+    gsi,
     manualHeroId,
+    manualHeroOverride,
+    manualGold,
+    manualInventory,
     difficultyTier,
     insanityWins,
     setInsanityWins,
@@ -24,9 +35,25 @@ export function BossMinigamesTab() {
     resetShuffleBoard,
   } = useOverlayStore();
 
+  const effective = selectEffectiveState({
+    gsi,
+    manualHeroId,
+    manualHeroOverride,
+    manualGold,
+    manualInventory,
+  });
+
   const brief = getBossTacticalBrief(difficultyTier, insanityWins);
-  const activeRoute = getRoutesForHero(manualHeroId)[0] ?? null;
+  const hero = getHeroById(effective.effectiveHeroId);
+  const isHeroVerified =
+    hero?.provenance.verification_status === "verified_from_image" ||
+    hero?.provenance.verification_status === "verified_primary_game";
+  const activeRoute = getRoutesForHero(effective.effectiveHeroId)[0] ?? null;
   const cursePenalty = getAutomatonCursePenaltyPct(zeroLifeDeaths);
+  const [teamLives, setTeamLives] = useState(5);
+  const livesEval = evaluateEncoreLives(teamLives, difficultyTier);
+  const eldritchMixed = classifyEldritchAugment(true);
+  const eldritchPure = classifyEldritchAugment(false);
 
   return (
     <div className="space-y-2.5">
@@ -69,7 +96,14 @@ export function BossMinigamesTab() {
           </div>
         )}
 
-        {activeRoute && (
+        {!isHeroVerified && hero && (
+          <div className="rounded border border-amber-500/40 bg-amber-950/30 p-1.5 text-[10px] text-amber-200">
+            Dados específicos de <strong>{hero.name}</strong> ainda não verificados nesta
+            rodada; exibindo apenas briefing geral do chefe.
+          </div>
+        )}
+
+        {activeRoute && activeRoute.boss_survival_items.length > 0 && (
           <div className="border-t border-carnival-border/70 pt-1.5 text-[10px]">
             <span className="text-carnival-muted">Sobrevivência recomendada: </span>
             <span className="font-semibold text-carnival-gold">
@@ -127,6 +161,89 @@ export function BossMinigamesTab() {
               </div>
             </div>
           )}
+        </div>
+        {/* Vidas do time (Encore <5 / boss estágio 1-2 ≥3) */}
+        <div className="space-y-1.5 border-t border-carnival-border/70 pt-1.5 text-[10px]">
+          <div className="flex items-center justify-between rounded bg-carnival-bg px-2 py-1">
+            <span className="text-carnival-muted">Vidas do time (0–12):</span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Diminuir vidas do time"
+                onClick={() => setTeamLives((v) => Math.max(0, v - 1))}
+                className="rounded bg-carnival-panel px-1.5 text-carnival-text hover:text-white"
+              >
+                -
+              </button>
+              <span
+                className={`min-w-[1.5rem] text-center font-mono font-bold ${
+                  livesEval.encoreRisk === "critical"
+                    ? "text-rose-400"
+                    : teamLives >= 3
+                    ? "text-emerald-300"
+                    : "text-amber-300"
+                }`}
+              >
+                {teamLives}
+              </span>
+              <button
+                type="button"
+                aria-label="Aumentar vidas do time"
+                onClick={() => setTeamLives((v) => Math.min(12, v + 1))}
+                className="rounded bg-carnival-panel px-1.5 text-carnival-text hover:text-white"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          {livesEval.encoreWarning && (
+            <div
+              className={`rounded border px-2 py-1 text-[9.5px] leading-snug ${
+                livesEval.encoreRisk === "critical"
+                  ? "border-rose-500/50 bg-rose-950/40 text-rose-200"
+                  : "border-emerald-500/40 bg-emerald-950/30 text-emerald-200"
+              }`}
+            >
+              {livesEval.encoreWarning}
+            </div>
+          )}
+
+          <div className="rounded border border-carnival-border/60 bg-carnival-bg/70 px-2 py-1 text-[9.5px] leading-snug text-carnival-text">
+            {livesEval.stageBossSurvivalHint}
+          </div>
+
+          <div className="text-[9px] text-carnival-muted">{livesEval.layerNote}</div>
+        </div>
+      </section>
+
+      {/* Eldritch: misto × puro (camadas explícitas) */}
+      <section className="rounded-lg border border-carnival-eldritch/40 bg-carnival-panel/90 p-2 space-y-1.5 text-[10px]">
+        <div className="flex items-center justify-between">
+          <span className="font-bold text-carnival-gold">
+            Eldritch: misto × puro
+          </span>
+          <span className="rounded bg-carnival-bg px-1.5 py-0.5 text-[9px] text-carnival-muted">
+            [empírico • vídeo 18/12/2026]
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-1.5">
+          <div className="rounded border border-emerald-500/30 bg-emerald-950/20 px-2 py-1">
+            <div className="font-semibold text-emerald-300">
+              {eldritchMixed.title} — {eldritchMixed.wrPenaltyLabel}
+            </div>
+            <div className="text-[9.5px] leading-snug text-carnival-text">
+              {eldritchMixed.message}
+            </div>
+          </div>
+          <div className="rounded border border-amber-500/30 bg-amber-950/20 px-2 py-1">
+            <div className="font-semibold text-amber-300">
+              {eldritchPure.title} — {eldritchPure.wrPenaltyLabel}
+            </div>
+            <div className="text-[9.5px] leading-snug text-carnival-text">
+              {eldritchPure.message}
+            </div>
+          </div>
         </div>
       </section>
 

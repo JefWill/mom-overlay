@@ -1,258 +1,799 @@
 {
-  "patch": "7.42a",
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "provenance": {
+    "source": "pacote-ia-midway-of-madness (imagens Slide 2 e Slide 3)",
+    "source_date": "2026-12-18",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "high",
+    "verification_status": "verified_from_image",
+    "evidence": [
+      "imagens/13-kunkka-slide2.jpg",
+      "imagens/13-kunkka-slide3.jpg",
+      "imagens/15-legion-commander-slide2.jpg",
+      "imagens/15-legion-commander-slide3.jpg",
+      "imagens/24-sniper-slide2.jpg",
+      "imagens/24-sniper-slide3.jpg"
+    ],
+    "notes": "Rotas antigas dos heróis fora do vertical slice foram removidas do caminho ativo para não aparecerem como verificadas. Contém apenas estatísticas empíricas e observações visuais dos 3 heróis do slice; valores arredondados nos slides são preservados como texto aproximado (*_text) com *_exact: null."
+  },
   "routes": [
     {
-      "id": "largo_feast_auto_stomp",
-      "hero_id": "largo",
-      "name": "Feast & Grow — Auto-Stomp W",
-      "starting_souvenir": "Feast & Grow",
-      "alternate_souvenirs": ["Perfect Rhythm"],
-      "damage_profile": "magic",
-      "chapter_buy_order": {
-        "chapter_1": ["arcane_boots", "voodoo_mask", "quickening_charm"],
-        "chapter_2": ["aghanims_scepter", "ristuls_devotion", "kaya_and_sange"],
-        "chapter_3": ["octarine_core", "guardian_greaves", "spell_prism", "trickster_cloak"]
-      },
-      "priority_augments": [
-        "Auto-Stomp W Cooldown & AoE",
-        "Adjacent Amplifier (acima/abaixo do W principal)",
-        "Item Extra Charge (Guardian Greaves / Eul's)"
-      ],
-      "boss_survival_items": ["trickster_cloak", "guardian_greaves", "blink_dagger", "euls_scepter"],
-      "synergy_notes": "Aghanim's + Ristul's Devotion + Octarine criam ciclo quase contínuo de Auto-Stomp W com spell lifesteal massivo. Trickster Cloak oferece 7 sockets e save confiável nas rodas.",
-      "souvenir_pivots": {
-        "Perfect Rhythm": "Priorize Spell Prism e Octarine ainda mais cedo no Capítulo 2 para manter stacks rítmicos sem queda durante a transição do Encore."
-      }
-    },
-    {
-      "id": "kunkka_torrent_fleet",
+      "id": "kunkka_captains_wheel_empirical",
       "hero_id": "kunkka",
-      "name": "Torrent Fleet — Captain's Wheel",
-      "starting_souvenir": "Captain's Wheel",
-      "alternate_souvenirs": ["Tiny Boat", "Tidebringer Cleave"],
-      "damage_profile": "magic",
-      "chapter_buy_order": {
-        "chapter_1": ["arcane_boots", "quickening_charm", "voodoo_mask"],
-        "chapter_2": ["aghanims_scepter", "octarine_core", "ristuls_devotion"],
-        "chapter_3": ["shivas_guard", "sabatons_of_mordiggian", "spell_prism"]
-      },
-      "priority_augments": [
-        "Torrent Storm / Ghostship Cooldown",
-        "Spell Amplification + Adjacent Amplifier",
-        "Item Extra Charge (Shiva's Guard / Eul's)"
+      "name": "Kunkka — Captain's Wheel (empírica)",
+      "kind": "empirical_build",
+      "starting_souvenir_id": "captains_wheel",
+      "alternate_souvenir_ids": [
+        "axe_souvenir",
+        "ball_of_light",
+        "skeletal_grimoire",
+        "old_pebble",
+        "rigwarls_backplate",
+        "grand_magus_staff"
       ],
-      "boss_survival_items": ["sabatons_of_mordiggian", "euls_scepter", "blink_dagger"],
-      "synergy_notes": "Dano mágico contínuo da Torrent Storm derrete a alta armadura do Cogliacci (~3x mais eficiente que físico). Sabatons + Ristul's garantem sustain em Tier 4+.",
-      "souvenir_pivots": {
-        "Tiny Boat": "Acelere Aghanim's + Spell Prism para spam de Ghostship com redução de dano Rum permanente.",
-        "Tidebringer Cleave": "Migre o perfil para físico/híbrido com Daedalus e Stygian Desolator, mantendo Blink/Eul's para as rodas."
+      "damage_profile": "unknown",
+      "core_item_ids_verified": [
+        "kaya",
+        "shivas_guard",
+        "vladmirs_offering",
+        "octarine_core"
+      ],
+      "unverified_core_item_slots": [],
+      "augment_to_chase": "Tidal Wave",
+      "chapter_buy_order": null,
+      "priority_augments": [
+        {
+          "label": "Cannon Ball Damage Pct",
+          "source_ability_or_souvenir": "Ghostship",
+          "overall_win_rate_pct": 57,
+          "harlequin_plus_win_rate_pct": 49,
+          "picked_pct": 13
+        },
+        {
+          "label": "Duration",
+          "source_ability_or_souvenir": "Captain's Wheel",
+          "overall_win_rate_pct": 57,
+          "harlequin_plus_win_rate_pct": 52,
+          "picked_pct": 5
+        },
+        {
+          "label": "Fleet Count",
+          "source_ability_or_souvenir": "Ghostship",
+          "overall_win_rate_pct": 57,
+          "harlequin_plus_win_rate_pct": 55,
+          "picked_pct": 2
+        },
+        {
+          "label": "Level",
+          "source_ability_or_souvenir": "Ghostship",
+          "overall_win_rate_pct": 54,
+          "harlequin_plus_win_rate_pct": 44,
+          "picked_pct": 2
+        },
+        {
+          "label": "Level",
+          "source_ability_or_souvenir": "Tidebringer",
+          "overall_win_rate_pct": 50,
+          "harlequin_plus_win_rate_pct": 37,
+          "picked_pct": 4
+        }
+      ],
+      "top_souvenir_pairs": [
+        {
+          "souvenir_ids": ["captains_wheel", "grand_magus_staff"],
+          "overall_win_rate_pct": 67,
+          "harlequin_plus_win_rate_pct": 66,
+          "peak_damage_text": "2.1M",
+          "median_damage_text": "993k"
+        },
+        {
+          "souvenir_ids": ["aggrons_lucky_tibia", "captains_wheel"],
+          "overall_win_rate_pct": 62,
+          "harlequin_plus_win_rate_pct": 56,
+          "peak_damage_text": "1.7M",
+          "median_damage_text": "837k"
+        },
+        {
+          "souvenir_ids": ["captains_wheel", "tiny_boat"],
+          "overall_win_rate_pct": 60,
+          "harlequin_plus_win_rate_pct": 49,
+          "peak_damage_text": "2.2M",
+          "median_damage_text": "921k"
+        }
+      ],
+      "npc_highlights": [
+        { "npc": "Shifty", "option": "Fill Slots", "action": "take", "delta_pp": 14.4 },
+        { "npc": "Doozy", "option": "Augment Amplifier", "action": "take", "delta_pp": 13.3 },
+        { "npc": "Keeno", "option": "Area of Effect", "action": "take", "delta_pp": 10.0 },
+        { "npc": "Zappy", "option": "Spell Amp", "action": "take", "delta_pp": 9.4 },
+        { "npc": "Ditto", "option": "Duplicate", "action": "take", "delta_pp": 9.3 }
+      ],
+      "best_allies": [
+        { "hero_id": "legion_commander", "delta_pp": 11.4 },
+        { "hero_id": "marci", "delta_pp": 9.2 },
+        { "hero_id": "dark_seer", "delta_pp": 7.3 }
+      ],
+      "worst_allies": [
+        { "hero_id": "spirit_breaker", "delta_pp": -10.6 },
+        { "hero_id": "ursa", "delta_pp": -9.3 },
+        { "hero_id": "invoker", "delta_pp": -7.2 }
+      ],
+      "boss_survival_items": [],
+      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. damage_profile mantido 'unknown' porque o slide não define perfil formal.",
+      "souvenir_pivots": {},
+      "souvenir_builds": [
+        {
+          "souvenir_id": "axe_souvenir",
+          "core_item_ids_verified": ["assault_cuirass", "aghanims_scepter", "shivas_guard", "octarine_core"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Tidal Wave",
+          "souvenir_runs_text": "97 runs",
+          "overall_win_rate_pct": 46,
+          "harlequin_plus_win_rate_pct": 23,
+          "overall_delta_pp": 14.3,
+          "harlequin_plus_delta_pp": 0.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 1 Axe)"]
+          }
+        },
+        {
+          "souvenir_id": "captains_wheel",
+          "core_item_ids_verified": ["kaya", "shivas_guard", "vladmirs_offering", "octarine_core"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Tidal Wave",
+          "souvenir_runs_text": "1.2k runs",
+          "overall_win_rate_pct": 42,
+          "harlequin_plus_win_rate_pct": 36,
+          "overall_delta_pp": 9.9,
+          "harlequin_plus_delta_pp": 13.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 2 Captain's Wheel)"]
+          }
+        },
+        {
+          "souvenir_id": "ball_of_light",
+          "core_item_ids_verified": ["aghanims_scepter", "shivas_guard", "vladmirs_offering", "phase_boots"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Admirals Rum",
+          "souvenir_runs_text": "36 runs",
+          "overall_win_rate_pct": 39,
+          "harlequin_plus_win_rate_pct": 21,
+          "overall_delta_pp": 6.8,
+          "harlequin_plus_delta_pp": -2.3,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 3 Ball of Light)"]
+          }
+        },
+        {
+          "souvenir_id": "skeletal_grimoire",
+          "core_item_ids_verified": ["daedalus", "satanic", "armlet", "vladmirs_offering"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Admirals Rum",
+          "souvenir_runs_text": "71 runs",
+          "overall_win_rate_pct": 37,
+          "harlequin_plus_win_rate_pct": 22,
+          "overall_delta_pp": 4.5,
+          "harlequin_plus_delta_pp": -1.5,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/13-kunkka-slide3.jpg (row 4 Skeletal Grimoire, core item #3 = Armlet of Mordiggian)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "old_pebble",
+          "core_item_ids_verified": ["aghanims_scepter", "satanic", "assault_cuirass", "phase_boots"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Admirals Rum",
+          "souvenir_runs_text": "99 runs",
+          "overall_win_rate_pct": 35,
+          "harlequin_plus_win_rate_pct": 20,
+          "overall_delta_pp": 3.2,
+          "harlequin_plus_delta_pp": -3.0,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 5 Old Pebble)"]
+          }
+        },
+        {
+          "souvenir_id": "rigwarls_backplate",
+          "core_item_ids_verified": ["octarine_core", "assault_cuirass", "vladmirs_offering", "aghanims_scepter"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Tidal Wave",
+          "souvenir_runs_text": "89 runs",
+          "overall_win_rate_pct": 35,
+          "harlequin_plus_win_rate_pct": 20,
+          "overall_delta_pp": 2.7,
+          "harlequin_plus_delta_pp": -3.3,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/13-kunkka-slide3.jpg (row 6 Rigwarl's Backplate)"]
+          }
+        }
+      ],
+      "empirical": {
+        "hero_total_runs_exact": 5692,
+        "hero_overall_win_rate_pct": 33,
+        "hero_delta_since_dec10_pp": -1.1,
+        "souvenir_runs_text": "1.2k runs",
+        "souvenir_runs_exact": null,
+        "souvenir_overall_win_rate_pct": 42,
+        "souvenir_overall_delta_pp": 9.9,
+        "souvenir_harlequin_plus_win_rate_pct": 36,
+        "souvenir_harlequin_plus_delta_pp": 13.1
+      },
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/13-kunkka-slide3.jpg"
+        ],
+        "notes": "Todos os 4 core items da linha 2 (Captain's Wheel) foram identificados visualmente no recorte de alta resolução."
       }
     },
     {
-      "id": "sniper_magic_assassinate",
-      "hero_id": "sniper",
-      "name": "Magic Assassinate — Training Scope",
-      "starting_souvenir": "Training Scope",
-      "alternate_souvenirs": ["Rapid Fire"],
-      "damage_profile": "magic",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "kaya", "quickening_charm"],
-        "chapter_2": ["aghanims_scepter", "kaya_and_sange", "treads_of_ermacor"],
-        "chapter_3": ["spell_prism", "hydras_breath", "daedalus"]
-      },
-      "priority_augments": [
-        "Assassinate Damage & Cooldown",
-        "Adjacent Amplifier no Treads of Ermacor (7 sockets)",
-        "Item Base Stats (Spell Prism / Treads)"
-      ],
-      "boss_survival_items": ["treads_of_ermacor", "blink_dagger", "euls_scepter"],
-      "synergy_notes": "Training Scope + Aghanim's transforma Assassinate em nuke mágico rápido e seguro à distância. Treads of Ermacor entrega 7 sockets de excelente custo-benefício.",
-      "souvenir_pivots": {
-        "Rapid Fire": "Priorize Hydra's Breath + Daedalus + Ballista no lugar de Kaya & Sange; evite Eldritch de -Attack Speed."
-      }
-    },
-    {
-      "id": "muerta_veil_harvest",
-      "hero_id": "muerta",
-      "name": "Veil Harvest — Pierce the Veil Magic",
-      "starting_souvenir": "Veil Harvest",
-      "alternate_souvenirs": ["Ricochet"],
-      "damage_profile": "magic",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "kaya", "voodoo_mask"],
-        "chapter_2": ["kaya_and_sange", "spell_prism", "vermillion_robe"],
-        "chapter_3": ["octarine_core", "trickster_cloak", "hydras_breath"]
-      },
-      "priority_augments": [
-        "Pierce the Veil Duration & Cooldown",
-        "Dead Shot / Gunslinger Proc",
-        "Adjacent Amplifier em Trickster Cloak (7 sockets)"
-      ],
-      "boss_survival_items": ["trickster_cloak", "euls_scepter", "blink_dagger"],
-      "synergy_notes": "Durante Pierce the Veil, todo ataque da Muerta vira dano mágico, ignorando a armadura absurda do Cogliacci e entregando DPS consistente no Encore.",
-      "souvenir_pivots": {
-        "Ricochet": "Adicione Treads of Ermacor e Daedalus para limpar ondas rapidamente, mantendo Spell Prism para uptime da ult no chefe."
-      }
-    },
-    {
-      "id": "legion_commander_stonehall",
+      "id": "legion_commander_stonehall_gauntlet_empirical",
       "hero_id": "legion_commander",
-      "name": "Stonehall Army — Tibia Refresh",
-      "starting_souvenir": "Stonehall Army",
-      "alternate_souvenirs": ["Press the Advantage"],
-      "damage_profile": "physical",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "blade_mail", "quickening_charm"],
-        "chapter_2": ["aggrons_lucky_tibia", "sabatons_of_mordiggian", "blink_dagger"],
-        "chapter_3": ["octarine_core", "spell_prism", "arcanists_armor"]
-      },
-      "priority_augments": [
-        "Overwhelming Odds / Press the Attack CDR",
-        "Moment of Courage Proc & Lifesteal",
-        "Item Extra Charge (Blink Dagger / Blade Mail)"
+      "name": "Legion Commander — Stonehall Gauntlet (empírica)",
+      "kind": "empirical_build",
+      "starting_souvenir_id": "stonehall_gauntlet",
+      "alternate_souvenir_ids": [
+        "veil_of_avernus",
+        "shadow_priests_chasuble",
+        "bronze_legion_emblem",
+        "commanders_warhorn",
+        "pyrebrand"
       ],
-      "boss_survival_items": ["blink_dagger", "sabatons_of_mordiggian", "arcanists_armor"],
-      "synergy_notes": "Aggron's Lucky Tibia + CDR multiplica resets de Press the Attack e Overwhelming Odds. Arcanist's Armor (7 sockets) segura dano mágico no Tier 4+.",
-      "souvenir_pivots": {
-        "Press the Advantage": "Foque em Press the Attack AoE + Ristul's Devotion para sustentar a equipe toda nas fases de Encore."
+      "damage_profile": "unknown",
+      "core_item_ids_verified": [
+        "watchers_gaze",
+        "daedalus",
+        "vladmirs_offering",
+        "satanic"
+      ],
+      "unverified_core_item_slots": [],
+      "augment_to_chase": "Outfight Them",
+      "chapter_buy_order": null,
+      "priority_augments": [
+        {
+          "label": "Radius",
+          "source_ability_or_souvenir": "Press The Attack",
+          "overall_win_rate_pct": 64,
+          "harlequin_plus_win_rate_pct": 54,
+          "picked_pct": 6
+        },
+        {
+          "label": "Chance",
+          "source_ability_or_souvenir": "Stonehall Gauntlet",
+          "overall_win_rate_pct": 63,
+          "harlequin_plus_win_rate_pct": 56,
+          "picked_pct": 3
+        },
+        {
+          "label": "Level",
+          "source_ability_or_souvenir": "Moment Of Courage",
+          "overall_win_rate_pct": 61,
+          "harlequin_plus_win_rate_pct": 54,
+          "picked_pct": 6
+        },
+        {
+          "label": "Bonus Damage",
+          "source_ability_or_souvenir": "Gladiators Unite",
+          "overall_win_rate_pct": 61,
+          "harlequin_plus_win_rate_pct": 53,
+          "picked_pct": 18
+        },
+        {
+          "label": "Damage",
+          "source_ability_or_souvenir": "Pyrebrand",
+          "overall_win_rate_pct": 61,
+          "harlequin_plus_win_rate_pct": 52,
+          "picked_pct": 2
+        }
+      ],
+      "top_souvenir_pairs": [
+        {
+          "souvenir_ids": ["commanders_warhorn", "flightless_tachi"],
+          "overall_win_rate_pct": 74,
+          "harlequin_plus_win_rate_pct": 71,
+          "peak_damage_text": "896k",
+          "median_damage_text": "629k"
+        },
+        {
+          "souvenir_ids": ["shadow_priests_chasuble", "stonehall_gauntlet"],
+          "overall_win_rate_pct": 74,
+          "harlequin_plus_win_rate_pct": 72,
+          "peak_damage_text": "1.7M",
+          "median_damage_text": "564k"
+        },
+        {
+          "souvenir_ids": ["aggrons_lucky_tibia", "stonehall_gauntlet"],
+          "overall_win_rate_pct": 73,
+          "harlequin_plus_win_rate_pct": 69,
+          "peak_damage_text": "1.3M",
+          "median_damage_text": "467k"
+        }
+      ],
+      "npc_highlights": [
+        { "npc": "Doozy", "option": "Augment Amplifier", "action": "take", "delta_pp": 14.3 },
+        { "npc": "Ditto", "option": "Duplicate", "action": "take", "delta_pp": 12.6 },
+        { "npc": "Pogo", "option": "Augment Upgrader", "action": "take", "delta_pp": 12.3 },
+        { "npc": "Fortuna", "option": "Gamble 100-1000", "action": "take", "delta_pp": 12.0 },
+        { "npc": "Recycleseus", "option": "Scrap Item", "action": "take", "delta_pp": 11.6 }
+      ],
+      "best_allies": [
+        { "hero_id": "dawnbreaker", "delta_pp": 6.1 },
+        { "hero_id": "marci", "delta_pp": 5.7 },
+        { "hero_id": "timbersaw", "delta_pp": 4.7 }
+      ],
+      "worst_allies": [
+        { "hero_id": "spirit_breaker", "delta_pp": -11.8 },
+        { "hero_id": "invoker", "delta_pp": -9.0 },
+        { "hero_id": "techies", "delta_pp": -7.8 }
+      ],
+      "boss_survival_items": [],
+      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #1 confirmado como Watcher's Gaze (correspondência 1:1 com Slide 2 + catálogo público).",
+      "souvenir_pivots": {},
+      "souvenir_builds": [
+        {
+          "souvenir_id": "veil_of_avernus",
+          "core_item_ids_verified": ["vladmirs_offering", "daedalus", "satanic", "aghanims_scepter"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Overwhelming Odds",
+          "souvenir_runs_text": "128 runs",
+          "overall_win_rate_pct": 48,
+          "harlequin_plus_win_rate_pct": 33,
+          "overall_delta_pp": 7.2,
+          "harlequin_plus_delta_pp": -0.4,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 1 Veil of Avernus)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "stonehall_gauntlet",
+          "core_item_ids_verified": ["watchers_gaze", "daedalus", "vladmirs_offering", "satanic"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Outfight Them",
+          "souvenir_runs_text": "1.3k runs",
+          "overall_win_rate_pct": 48,
+          "harlequin_plus_win_rate_pct": 39,
+          "overall_delta_pp": 6.3,
+          "harlequin_plus_delta_pp": 6.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 2 Stonehall Gauntlet)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "shadow_priests_chasuble",
+          "core_item_ids_verified": ["watchers_gaze", "satanic", "consecrated_wraps", "phase_boots"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Moment Of Courage",
+          "souvenir_runs_text": "63 runs",
+          "overall_win_rate_pct": 44,
+          "harlequin_plus_win_rate_pct": 30,
+          "overall_delta_pp": 3.2,
+          "harlequin_plus_delta_pp": -3.4,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 3 Shadow Priest's Chasuble)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "bronze_legion_emblem",
+          "core_item_ids_verified": ["watchers_gaze", "daedalus", "sange_and_yasha", "assault_cuirass"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Moment Of Courage",
+          "souvenir_runs_text": "1.3k runs",
+          "overall_win_rate_pct": 44,
+          "harlequin_plus_win_rate_pct": 36,
+          "overall_delta_pp": 3.0,
+          "harlequin_plus_delta_pp": 2.8,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 4 Bronze Legion Emblem)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "commanders_warhorn",
+          "core_item_ids_verified": ["watchers_gaze", "daedalus", "satanic", "assault_cuirass"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Overwhelming Odds",
+          "souvenir_runs_text": "1.4k runs",
+          "overall_win_rate_pct": 42,
+          "harlequin_plus_win_rate_pct": 36,
+          "overall_delta_pp": 0.9,
+          "harlequin_plus_delta_pp": 2.5,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/15-legion-commander-slide3.jpg (row 5 Commander's Warhorn)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "pyrebrand",
+          "core_item_ids_verified": ["aghanims_scepter", "daedalus", "sange_and_yasha", "satanic"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Press The Attack",
+          "souvenir_runs_text": "874 runs",
+          "overall_win_rate_pct": 41,
+          "harlequin_plus_win_rate_pct": 33,
+          "overall_delta_pp": -0.6,
+          "harlequin_plus_delta_pp": -0.2,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/15-legion-commander-slide3.jpg (row 6 Pyrebrand)"]
+          }
+        }
+      ],
+      "empirical": {
+        "hero_total_runs_exact": 7260,
+        "hero_overall_win_rate_pct": 40,
+        "hero_delta_since_dec10_pp": -1.7,
+        "souvenir_runs_text": "1.3k runs",
+        "souvenir_runs_exact": null,
+        "souvenir_overall_win_rate_pct": 48,
+        "souvenir_overall_delta_pp": 6.3,
+        "souvenir_harlequin_plus_win_rate_pct": 39,
+        "souvenir_harlequin_plus_delta_pp": 6.1
+      },
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/15-legion-commander-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Todos os 4 core items verificados: slot #1 (Watcher's Gaze) confirmado 1:1 contra Slide 2 (Available Antiques) e catalog.json; slots #2-#4 verificados visualmente."
       }
     },
     {
-      "id": "troll_warlord_whirling_trance",
-      "hero_id": "troll_warlord",
-      "name": "Extended Trance — Whirling Axes Low CD",
-      "starting_souvenir": "Extended Trance",
-      "alternate_souvenirs": ["Whirling Tempest"],
-      "damage_profile": "physical",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "quickening_charm", "morbid_mask"],
-        "chapter_2": ["aghanims_scepter", "spell_prism", "treads_of_ermacor"],
-        "chapter_3": ["octarine_core", "devils_will", "satanic"]
-      },
-      "priority_augments": [
-        "Whirling Axes Cooldown & Dispel",
-        "Battle Trance Duration",
-        "Adjacent Amplifier em Treads of Ermacor"
+      "id": "sniper_training_scope_empirical",
+      "hero_id": "sniper",
+      "name": "Sniper — Training Scope (empírica)",
+      "kind": "empirical_build",
+      "starting_souvenir_id": "training_scope",
+      "alternate_souvenir_ids": [
+        "zaru_kina_cape",
+        "chaotic_sacrifice",
+        "gatling_core",
+        "side_gunner",
+        "paragons_hammer"
       ],
-      "boss_survival_items": ["treads_of_ermacor", "euls_scepter", "blink_dagger"],
-      "synergy_notes": "Aghanim's + Spell Prism derrubam o CD de Whirling Axes para dispels constantes e uptime quase permanente de sobrevivência durante Battle Trance.",
-      "souvenir_pivots": {
-        "Whirling Tempest": "Priorize Kaya & Sange + Spell Prism para escalar o dano mágico dos machados contra a armadura do Cogliacci."
-      }
-    },
-    {
-      "id": "timbersaw_chakram_stack",
-      "hero_id": "timbersaw",
-      "name": "Chakram Stacking — Eul's 3-3 Tech",
-      "starting_souvenir": "Sawblade Overdrive",
-      "alternate_souvenirs": ["Reactive Fortress"],
-      "damage_profile": "pure",
-      "chapter_buy_order": {
-        "chapter_1": ["arcane_boots", "voodoo_mask", "quickening_charm"],
-        "chapter_2": ["kaya_and_sange", "euls_scepter", "ristuls_devotion"],
-        "chapter_3": ["octarine_core", "spell_prism", "arcanists_armor"]
-      },
-      "priority_augments": [
-        "Chakram Damage & Cooldown",
-        "Item Extra Charge no Eul's Scepter (+1 carga p/ estágio 3-3 e rodas)",
-        "Adjacent Amplifier no Arcanist's Armor (7 sockets)"
+      "damage_profile": "unknown",
+      "core_item_ids_verified": [
+        "daedalus",
+        "treads_of_ermacor",
+        "satanic",
+        "aghanims_scepter"
       ],
-      "boss_survival_items": ["euls_scepter", "arcanists_armor", "ristuls_devotion"],
-      "synergy_notes": "Dano puro ignora tanto armadura quanto resistência mágica escalada do Tier 4+. Eul's com +1 carga salva o Timbersaw nos padrões duplos do 3-3 e nas rodas do chefe.",
-      "souvenir_pivots": {
-        "Reactive Fortress": "Priorize Sabatons of Mordiggian e Arcanist's Armor para tanquear ondas Eldritch em Tier 5+."
-      }
-    },
-    {
-      "id": "snapfire_spread_kisses",
-      "hero_id": "snapfire",
-      "name": "Spread Shooter — Autocannon Kisses",
-      "starting_souvenir": "Spread Shooter",
-      "alternate_souvenirs": ["Autocannon Kisses"],
-      "damage_profile": "magic",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "kaya", "quickening_charm"],
-        "chapter_2": ["kaya_and_sange", "spell_prism", "vermillion_robe"],
-        "chapter_3": ["octarine_core", "stygian_desolator", "trickster_cloak"]
-      },
+      "unverified_core_item_slots": [],
+      "augment_to_chase": "Concussive Grenade",
+      "chapter_buy_order": null,
       "priority_augments": [
-        "Mortimer Kisses Glob Count & Damage",
-        "Lil' Shredder Armor Reduction",
-        "Adjacent Amplifier em Trickster Cloak"
+        {
+          "label": "Stacks",
+          "source_ability_or_souvenir": "Gatling Core",
+          "overall_win_rate_pct": 60,
+          "harlequin_plus_win_rate_pct": 46,
+          "picked_pct": 1
+        },
+        {
+          "label": "Captain Agility Gain",
+          "source_ability_or_souvenir": "Training Scope",
+          "overall_win_rate_pct": 58,
+          "harlequin_plus_win_rate_pct": 50,
+          "picked_pct": 6
+        },
+        {
+          "label": "Bleed",
+          "source_ability_or_souvenir": "Flightless Tachi",
+          "overall_win_rate_pct": 57,
+          "harlequin_plus_win_rate_pct": 47,
+          "picked_pct": 1
+        },
+        {
+          "label": "Attack Speed",
+          "source_ability_or_souvenir": "Gatling Core",
+          "overall_win_rate_pct": 56,
+          "harlequin_plus_win_rate_pct": 41,
+          "picked_pct": 1
+        },
+        {
+          "label": "Fire Rate",
+          "source_ability_or_souvenir": "Side Gunner",
+          "overall_win_rate_pct": 53,
+          "harlequin_plus_win_rate_pct": 43,
+          "picked_pct": 1
+        }
       ],
-      "boss_survival_items": ["trickster_cloak", "blink_dagger", "euls_scepter"],
-      "synergy_notes": "Spread Shooter reduz a armadura de chefes para o time todo enquanto Mortimer Kisses aplica alto dano mágico à distância segura.",
-      "souvenir_pivots": {
-        "Autocannon Kisses": "Acelere Vermillion Robe + Octarine + Spell Prism; ignore itens puramente físicos."
-      }
-    },
-    {
-      "id": "hoodwink_scurry_acorn",
-      "hero_id": "hoodwink",
-      "name": "Scurry Acorn Trees — Bandit's Net",
-      "starting_souvenir": "Scurry Grove",
-      "alternate_souvenirs": ["Bandit's Net"],
-      "damage_profile": "magic",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "quickening_charm", "kaya"],
-        "chapter_2": ["aghanims_scepter", "spell_prism", "slippers_of_the_abyss"],
-        "chapter_3": ["octarine_core", "hydras_breath", "trickster_cloak"]
+      "top_souvenir_pairs": [
+        {
+          "souvenir_ids": ["skeletal_grimoire", "jaw_of_the_vile"],
+          "overall_win_rate_pct": 69,
+          "harlequin_plus_win_rate_pct": 63,
+          "peak_damage_text": "1.4M",
+          "median_damage_text": "846k"
+        },
+        {
+          "souvenir_ids": ["gatling_core", "nightsilver_glaive"],
+          "overall_win_rate_pct": 64,
+          "harlequin_plus_win_rate_pct": 53,
+          "peak_damage_text": "1.9M",
+          "median_damage_text": "1.0M"
+        },
+        {
+          "souvenir_ids": ["jaw_of_the_vile", "zaru_kina_cape"],
+          "overall_win_rate_pct": 63,
+          "harlequin_plus_win_rate_pct": 59,
+          "peak_damage_text": "1.8M",
+          "median_damage_text": "964k"
+        }
+      ],
+      "npc_highlights": [
+        { "npc": "Ditto", "option": "Duplicate", "action": "take", "delta_pp": 16.4 },
+        { "npc": "Doozy", "option": "Augment Amplifier", "action": "take", "delta_pp": 15.2 },
+        { "npc": "Pogo", "option": "Augment Upgrader", "action": "take", "delta_pp": 12.6 },
+        { "npc": "Fortuna", "option": "Gamble 100-1000", "action": "take", "delta_pp": 10.9 },
+        { "npc": "Doozy", "option": "+1 Item Charge", "action": "take", "delta_pp": 9.6 }
+      ],
+      "best_allies": [
+        { "hero_id": "legion_commander", "delta_pp": 9.3 },
+        { "hero_id": "marci", "delta_pp": 8.2 },
+        { "hero_id": "windranger", "delta_pp": 3.7 }
+      ],
+      "worst_allies": [
+        { "hero_id": "spirit_breaker", "delta_pp": -9.2 },
+        { "hero_id": "ursa", "delta_pp": -7.9 },
+        { "hero_id": "invoker", "delta_pp": -6.6 }
+      ],
+      "boss_survival_items": [],
+      "synergy_notes": "Observação empírica do pacote (não é regra determinística): win rate reflete partidas observadas pós-patch de 09/12. Core item #2 confirmado como Treads of Ermacor (correspondência 1:1 com Slide 2 + catálogo público).",
+      "souvenir_pivots": {},
+      "souvenir_builds": [
+        {
+          "souvenir_id": "zaru_kina_cape",
+          "core_item_ids_verified": ["watchers_gaze", "treads_of_ermacor", "desolator", "monkey_king_bar"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Take Aim",
+          "souvenir_runs_text": "197 runs",
+          "overall_win_rate_pct": 39,
+          "harlequin_plus_win_rate_pct": 28,
+          "overall_delta_pp": 7.7,
+          "harlequin_plus_delta_pp": 6.5,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 1 Zaru'Kina Cape)"]
+          }
+        },
+        {
+          "souvenir_id": "chaotic_sacrifice",
+          "core_item_ids_verified": ["treads_of_ermacor", "satanic", "butterfly", "mjollnir"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Keen Scope",
+          "souvenir_runs_text": "65 runs",
+          "overall_win_rate_pct": 39,
+          "harlequin_plus_win_rate_pct": 29,
+          "overall_delta_pp": 7.0,
+          "harlequin_plus_delta_pp": 7.7,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 2 Chaotic Sacrifice)"]
+          }
+        },
+        {
+          "souvenir_id": "gatling_core",
+          "core_item_ids_verified": ["daedalus", "satanic", "butterfly", "hurricane_pike"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Concussive Grenade",
+          "souvenir_runs_text": "428 runs",
+          "overall_win_rate_pct": 38,
+          "harlequin_plus_win_rate_pct": 27,
+          "overall_delta_pp": 6.7,
+          "harlequin_plus_delta_pp": 5.8,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/24-sniper-slide3.jpg (row 3 Gatling Core, core item #4 = Hurricane Pike)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "training_scope",
+          "core_item_ids_verified": ["daedalus", "treads_of_ermacor", "satanic", "aghanims_scepter"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Concussive Grenade",
+          "souvenir_runs_text": "2.2k runs",
+          "overall_win_rate_pct": 36,
+          "harlequin_plus_win_rate_pct": 27,
+          "overall_delta_pp": 4.9,
+          "harlequin_plus_delta_pp": 5.6,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": [
+              "imagens/24-sniper-slide3.jpg (row 4 Training Scope)",
+              "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+            ]
+          }
+        },
+        {
+          "souvenir_id": "side_gunner",
+          "core_item_ids_verified": ["watchers_gaze", "satanic", "daedalus", "butterfly"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Take Aim",
+          "souvenir_runs_text": "294 runs",
+          "overall_win_rate_pct": 35,
+          "harlequin_plus_win_rate_pct": 24,
+          "overall_delta_pp": 3.6,
+          "harlequin_plus_delta_pp": 3.1,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 5 Side Gunner)"]
+          }
+        },
+        {
+          "souvenir_id": "paragons_hammer",
+          "core_item_ids_verified": ["daedalus", "butterfly", "desolator", "monkey_king_bar"],
+          "unverified_core_item_slots": [],
+          "augment_to_chase": "Assassinate",
+          "souvenir_runs_text": "162 runs",
+          "overall_win_rate_pct": 34,
+          "harlequin_plus_win_rate_pct": 20,
+          "overall_delta_pp": 2.5,
+          "harlequin_plus_delta_pp": -1.0,
+          "provenance": {
+            "source": "pacote-ia-midway-of-madness",
+            "source_date": "2026-12-21",
+            "patch": "2026-12-09",
+            "event": "Midway of Madness",
+            "confidence": "high",
+            "verification_status": "verified_from_image",
+            "evidence": ["imagens/24-sniper-slide3.jpg (row 6 Paragon's Hammer)"]
+          }
+        }
+      ],
+      "empirical": {
+        "hero_total_runs_exact": 10909,
+        "hero_overall_win_rate_pct": 32,
+        "hero_delta_since_dec10_pp": -0.6,
+        "souvenir_runs_text": "2.2k runs",
+        "souvenir_runs_exact": null,
+        "souvenir_overall_win_rate_pct": 36,
+        "souvenir_overall_delta_pp": 4.9,
+        "souvenir_harlequin_plus_win_rate_pct": 27,
+        "souvenir_harlequin_plus_delta_pp": 5.6
       },
-      "priority_augments": [
-        "Acorn Shot Bounces & Bushwhack Stun",
-        "Scurry Charges & Cooldown",
-        "Adjacent Amplifier em Slippers of the Abyss (6 sockets)"
-      ],
-      "boss_survival_items": ["slippers_of_the_abyss", "trickster_cloak", "euls_scepter"],
-      "synergy_notes": "Árvores do Acorn + Bushwhack controlam grupos Eldritch com segurança; alta mobilidade do Scurry facilita desviar das rodas sem depender só de Blink.",
-      "souvenir_pivots": {
-        "Bandit's Net": "Priorize Spell Prism + Octarine para encadear controle de área e dano mágico em ondas densas."
-      }
-    },
-    {
-      "id": "kez_shard_boss_stun",
-      "hero_id": "kez",
-      "name": "Kazurai Control — Shard Low-CD Stun",
-      "starting_souvenir": "Kazurai Mastery",
-      "alternate_souvenirs": ["Shodo Tempo"],
-      "damage_profile": "physical",
-      "chapter_buy_order": {
-        "chapter_1": ["boots_of_speed", "quickening_charm", "morbid_mask"],
-        "chapter_2": ["aghanims_shard", "treads_of_ermacor", "spell_prism"],
-        "chapter_3": ["octarine_core", "princes_knife", "devils_will"]
-      },
-      "priority_augments": [
-        "Falcon Rush / Grappling Claw Cooldown",
-        "Adjacent Amplifier em Prince's Knife (8 sockets)",
-        "Item Extra Charge (Blink / Eul's)"
-      ],
-      "boss_survival_items": ["treads_of_ermacor", "blink_dagger", "euls_scepter"],
-      "synergy_notes": "Aghanim's Shard com CDR alto permite interromper padrões perigosos do chefe repetidamente. Prince's Knife (8 sockets) oferece a maior densidade de sockets do jogo.",
-      "souvenir_pivots": {
-        "Shodo Tempo": "Foque em lifesteal com Devil's Will + Sabatons para sustentar dano contínuo em melee."
-      }
-    },
-    {
-      "id": "dawnbreaker_solar_wheels",
-      "hero_id": "dawnbreaker",
-      "name": "Solar Guardian — CDR & Wheel Heal",
-      "starting_souvenir": "Celestial Beacon",
-      "alternate_souvenirs": ["Starbreaker Impact"],
-      "damage_profile": "support",
-      "chapter_buy_order": {
-        "chapter_1": ["arcane_boots", "quickening_charm", "voodoo_mask"],
-        "chapter_2": ["aghanims_scepter", "guardian_greaves", "ristuls_devotion"],
-        "chapter_3": ["octarine_core", "spell_prism", "arcanists_armor"]
-      },
-      "priority_augments": [
-        "Solar Guardian Heal & Cooldown",
-        "Adjacent Amplifier em Arcanist's Armor (7 sockets)",
-        "Item Extra Charge (Guardian Greaves)"
-      ],
-      "boss_survival_items": ["arcanists_armor", "guardian_greaves", "euls_scepter"],
-      "synergy_notes": "Aghanim's + Octarine + Spell Prism permitem usar Solar Guardian para curar e reposicionar aliados durante as fases de rodas (50% e 25% HP) do Cogliacci.",
-      "souvenir_pivots": {
-        "Starbreaker Impact": "Troque Guardian Greaves por Sabatons of Mordiggian + Kaya & Sange para escalar dano de área."
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "imagens/24-sniper-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Todos os 4 core items verificados: slot #2 (Treads of Ermacor) confirmado 1:1 contra Slide 2 (Available Antiques) e catalog.json; slots #1, #3 e #4 verificados visualmente. Rótulo 'Augment to chase' aparecia truncado como 'Concussive Gren...' no Slide 3 e foi confirmado como 'Concussive Grenade' via sniper/concussive_grenade em catalog.json."
       }
     }
   ]

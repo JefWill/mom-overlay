@@ -1,404 +1,2043 @@
 {
-  "patch": "7.42a",
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "legacy_snapshot_path": "data/legacy/antiques-7.42a.snapshot.json",
+  "provenance": {
+    "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+    "source_date": "2026-12-20",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "high",
+    "verification_status": "unverified",
+    "evidence": [
+      "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+      "imagens/13-kunkka-slide2.jpg",
+      "imagens/15-legion-commander-slide2.jpg",
+      "imagens/24-sniper-slide2.jpg",
+      "data/legacy/antiques-7.42a.snapshot.json"
+    ],
+    "notes": "12 entradas do legado 7.42a removidas de antiques[] ativo e preservadas integralmente em data/legacy/antiques-7.42a.snapshot.json: reclassificadas como itens/componentes normais (não-antiguidades): vampire_fangs, broom_handle, ristuls_devotion, sabatons_of_mordiggian, hydras_breath, stygian_desolator; reclassificada como souvenir: aggrons_lucky_tibia; ausentes do catálogo público atual do modo: mirror_shield, fallen_sky, ex_machina, pirate_hat, seer_stone. As 24 antiguidades da união Kunkka/LC/Sniper foram reconciliadas (augment_slots e roles mantidos null por ausência de fonte primária). Outras 6 antiguidades reais fora do slice (princes_knife, trickster_cloak, trident, book_of_the_dead, devils_will, force_boots) permanecem em antiques[] como unverified. Pré-lote 0 (2026-12-21): as 6 antiguidades antes unverified + wand_of_the_brine foram reconciliadas a partir do catálogo público (augment_slots/roles seguem null)."
+  },
   "base_items": {
-    "ring_of_health": { "id": "ring_of_health", "name": "Ring of Health", "cost": 700 },
-    "void_stone": { "id": "void_stone", "name": "Void Stone", "cost": 700 },
-    "staff_of_wizardry": { "id": "staff_of_wizardry", "name": "Staff of Wizardry", "cost": 1000 },
-    "blade_of_alacrity": { "id": "blade_of_alacrity", "name": "Blade of Alacrity", "cost": 1000 },
-    "ogre_axe": { "id": "ogre_axe", "name": "Ogre Axe", "cost": 1000 },
-    "mithril_hammer": { "id": "mithril_hammer", "name": "Mithril Hammer", "cost": 1600 },
-    "broadsword": { "id": "broadsword", "name": "Broadsword", "cost": 1000 },
-    "claymore": { "id": "claymore", "name": "Claymore", "cost": 1350 },
-    "vitality_booster": { "id": "vitality_booster", "name": "Vitality Booster", "cost": 1000 },
-    "energy_booster": { "id": "energy_booster", "name": "Energy Booster", "cost": 800 },
-    "point_booster": { "id": "point_booster", "name": "Point Booster", "cost": 1200 },
-    "platemail": { "id": "platemail", "name": "Platemail", "cost": 1400 },
-    "cloak": { "id": "cloak", "name": "Cloak", "cost": 800 },
-    "morbid_mask": { "id": "morbid_mask", "name": "Morbid Mask", "cost": 900 },
-    "voodoo_mask": { "id": "voodoo_mask", "name": "Voodoo Mask", "cost": 700 },
-    "boots_of_speed": { "id": "boots_of_speed", "name": "Boots of Speed", "cost": 500 },
-    "gloves_of_haste": { "id": "gloves_of_haste", "name": "Gloves of Haste", "cost": 450 },
-    "band_of_elvenskin": { "id": "band_of_elvenskin", "name": "Band of Elvenskin", "cost": 450 },
-    "belt_of_strength": { "id": "belt_of_strength", "name": "Belt of Strength", "cost": 450 },
-    "robe_of_the_magi": { "id": "robe_of_the_magi", "name": "Robe of the Magi", "cost": 450 },
-    "javelin": { "id": "javelin", "name": "Javelin", "cost": 900 },
-    "crystalys": { "id": "crystalys", "name": "Crystalys", "cost": 2000 },
-    "kaya": { "id": "kaya", "name": "Kaya", "cost": 2050 },
-    "sange": { "id": "sange", "name": "Sange", "cost": 2050 },
-    "yasha": { "id": "yasha", "name": "Yasha", "cost": 2050 },
-    "shadow_amulet": { "id": "shadow_amulet", "name": "Shadow Amulet", "cost": 1000 },
-    "talisman_of_evasion": { "id": "talisman_of_evasion", "name": "Talisman of Evasion", "cost": 1300 },
-    "ultimate_orb": { "id": "ultimate_orb", "name": "Ultimate Orb", "cost": 2800 },
-    "mystic_staff": { "id": "mystic_staff", "name": "Mystic Staff", "cost": 2800 },
-    "eaglesong": { "id": "eaglesong", "name": "Eaglesong", "cost": 2800 },
-    "reaver": { "id": "reaver", "name": "Reaver", "cost": 2800 },
-    "sacred_relic": { "id": "sacred_relic", "name": "Sacred Relic", "cost": 3400 },
-    "demon_edge": { "id": "demon_edge", "name": "Demon Edge", "cost": 2200 },
-    "hyperstone": { "id": "hyperstone", "name": "Hyperstone", "cost": 2000 }
+    "aether_lens": {
+      "id": "aether_lens",
+      "name": "Aether Lens",
+      "gsi_name": "item_aether_lens",
+      "cost": 2100,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "bracer": {
+      "id": "bracer",
+      "name": "Bracer",
+      "gsi_name": "item_bracer",
+      "cost": 505,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "broadsword": {
+      "id": "broadsword",
+      "name": "Broadsword",
+      "gsi_name": "item_broadsword",
+      "cost": 1000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "broom_handle": {
+      "id": "broom_handle",
+      "name": "Broom Handle",
+      "gsi_name": "item_broom_handle",
+      "cost": 600,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "buckler": {
+      "id": "buckler",
+      "name": "Buckler",
+      "gsi_name": "item_buckler",
+      "cost": 425,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "chasm_stone": {
+      "id": "chasm_stone",
+      "name": "Chasm Stone",
+      "gsi_name": "item_chasm_stone",
+      "cost": 900,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "consecrated_wraps": {
+      "id": "consecrated_wraps",
+      "name": "Consecrated Wraps",
+      "gsi_name": "item_consecrated_wraps",
+      "cost": 2600,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "crimson_guard": {
+      "id": "crimson_guard",
+      "name": "Crimson Guard",
+      "gsi_name": "item_crimson_guard",
+      "cost": 3725,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "demon_edge": {
+      "id": "demon_edge",
+      "name": "Demon Edge",
+      "gsi_name": "item_demon_edge",
+      "cost": 2200,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "desolator": {
+      "id": "desolator",
+      "name": "Desolator",
+      "gsi_name": "item_desolator",
+      "cost": 3500,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "dragon_lance": {
+      "id": "dragon_lance",
+      "name": "Dragon Lance",
+      "gsi_name": "item_dragon_lance",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "eaglesong": {
+      "id": "eaglesong",
+      "name": "Eaglesong",
+      "gsi_name": "item_eagle",
+      "cost": 2800,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "fluffy_hat": {
+      "id": "fluffy_hat",
+      "name": "Fluffy Hat",
+      "gsi_name": "item_fluffy_hat",
+      "cost": 250,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "helm_of_iron_will": {
+      "id": "helm_of_iron_will",
+      "name": "Helm of Iron Will",
+      "gsi_name": "item_helm_of_iron_will",
+      "cost": 975,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "hyperstone": {
+      "id": "hyperstone",
+      "name": "Hyperstone",
+      "gsi_name": "item_hyperstone",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "crystalys": {
+      "id": "crystalys",
+      "name": "Crystalys",
+      "gsi_name": "item_lesser_crit",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "mantle_of_intelligence": {
+      "id": "mantle_of_intelligence",
+      "name": "Mantle of Intelligence",
+      "gsi_name": "item_mantle",
+      "cost": 140,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "mask_of_madness": {
+      "id": "mask_of_madness",
+      "name": "Mask of Madness",
+      "gsi_name": "item_mask_of_madness",
+      "cost": 1800,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "mithril_hammer": {
+      "id": "mithril_hammer",
+      "name": "Mithril Hammer",
+      "gsi_name": "item_mithril_hammer",
+      "cost": 1600,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "mystic_staff": {
+      "id": "mystic_staff",
+      "name": "Mystic Staff",
+      "gsi_name": "item_mystic_staff",
+      "cost": 2800,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "null_talisman": {
+      "id": "null_talisman",
+      "name": "Null Talisman",
+      "gsi_name": "item_null_talisman",
+      "cost": 505,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "ogre_axe": {
+      "id": "ogre_axe",
+      "name": "Ogre Axe",
+      "gsi_name": "item_ogre_axe",
+      "cost": 1000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "perseverance": {
+      "id": "perseverance",
+      "name": "Perseverance",
+      "gsi_name": "item_pers",
+      "cost": 1400,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "phase_boots": {
+      "id": "phase_boots",
+      "name": "Phase Boots",
+      "gsi_name": "item_phase_boots",
+      "cost": 1450,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "phylactery": {
+      "id": "phylactery",
+      "name": "Phylactery",
+      "gsi_name": "item_phylactery",
+      "cost": 2600,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "pipe_of_insight": {
+      "id": "pipe_of_insight",
+      "name": "Pipe of Insight",
+      "gsi_name": "item_pipe",
+      "cost": 3725,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "power_treads": {
+      "id": "power_treads",
+      "name": "Power Treads",
+      "gsi_name": "item_power_treads",
+      "cost": 1400,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "radiance": {
+      "id": "radiance",
+      "name": "Radiance",
+      "gsi_name": "item_radiance",
+      "cost": 4700,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "reaver": {
+      "id": "reaver",
+      "name": "Reaver",
+      "gsi_name": "item_reaver",
+      "cost": 2800,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "sacred_relic": {
+      "id": "sacred_relic",
+      "name": "Sacred Relic",
+      "gsi_name": "item_relic",
+      "cost": 3400,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "ring_of_health": {
+      "id": "ring_of_health",
+      "name": "Ring of Health",
+      "gsi_name": "item_ring_of_health",
+      "cost": 700,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "ring_of_protection": {
+      "id": "ring_of_protection",
+      "name": "Ring of Protection",
+      "gsi_name": "item_ring_of_protection",
+      "cost": 175,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "sange": {
+      "id": "sange",
+      "name": "Sange",
+      "gsi_name": "item_sange",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "sages_mask": {
+      "id": "sages_mask",
+      "name": "Sage's Mask",
+      "gsi_name": "item_sobi_mask",
+      "cost": 175,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "staff_of_wizardry": {
+      "id": "staff_of_wizardry",
+      "name": "Staff of Wizardry",
+      "gsi_name": "item_staff_of_wizardry",
+      "cost": 1000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "talisman_of_evasion": {
+      "id": "talisman_of_evasion",
+      "name": "Talisman of Evasion",
+      "gsi_name": "item_talisman_of_evasion",
+      "cost": 1300,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "ultimate_orb": {
+      "id": "ultimate_orb",
+      "name": "Ultimate Orb",
+      "gsi_name": "item_ultimate_orb",
+      "cost": 2800,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "vampire_fangs": {
+      "id": "vampire_fangs",
+      "name": "Vampire Fangs",
+      "gsi_name": "item_vampire_fangs",
+      "cost": 1850,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "vanguard": {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "gsi_name": "item_vanguard",
+      "cost": 1700,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "wind_lace": {
+      "id": "wind_lace",
+      "name": "Wind Lace",
+      "gsi_name": "item_wind_lace",
+      "cost": 225,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "wraith_band": {
+      "id": "wraith_band",
+      "name": "Wraith Band",
+      "gsi_name": "item_wraith_band",
+      "cost": 505,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "yasha": {
+      "id": "yasha",
+      "name": "Yasha",
+      "gsi_name": "item_yasha",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas das 24 antiguidades do vertical slice; custo lido do catálogo público do evento."
+      }
+    },
+    "boots_of_speed": {
+      "id": "boots_of_speed",
+      "name": "Boots of Speed",
+      "gsi_name": "item_boots",
+      "cost": 500,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "dagon_5": {
+      "id": "dagon_5",
+      "name": "Dagon",
+      "gsi_name": "item_dagon_5",
+      "cost": 7400,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "falcon_blade": {
+      "id": "falcon_blade",
+      "name": "Falcon Blade",
+      "gsi_name": "item_falcon_blade",
+      "cost": 1125,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "force_staff": {
+      "id": "force_staff",
+      "name": "Force Staff",
+      "gsi_name": "item_force_staff",
+      "cost": 2200,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "glimmer_cape": {
+      "id": "glimmer_cape",
+      "name": "Glimmer Cape",
+      "gsi_name": "item_glimmer_cape",
+      "cost": 2150,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "kaya": {
+      "id": "kaya",
+      "name": "Kaya",
+      "gsi_name": "item_kaya",
+      "cost": 2000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "kaya_and_sange": {
+      "id": "kaya_and_sange",
+      "name": "Kaya and Sange",
+      "gsi_name": "item_kaya_and_sange",
+      "cost": 4000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "mage_slayer": {
+      "id": "mage_slayer",
+      "name": "Mage Slayer",
+      "gsi_name": "item_mage_slayer",
+      "cost": 3100,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "necronomicon_3": {
+      "id": "necronomicon_3",
+      "name": "Necronomicon",
+      "gsi_name": "item_necronomicon_3",
+      "cost": 5200,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "sange_and_yasha": {
+      "id": "sange_and_yasha",
+      "name": "Sange and Yasha",
+      "gsi_name": "item_sange_and_yasha",
+      "cost": 4000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "solar_crest": {
+      "id": "solar_crest",
+      "name": "Solar Crest",
+      "gsi_name": "item_solar_crest",
+      "cost": 2575,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    },
+    "yasha_and_kaya": {
+      "id": "yasha_and_kaya",
+      "name": "Yasha and Kaya",
+      "gsi_name": "item_yasha_and_kaya",
+      "cost": 4000,
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Componente direto das receitas reconciliadas no Pré-lote 0; custo lido do catálogo público."
+      }
+    }
   },
   "antiques": [
     {
-      "id": "quickening_charm",
-      "name": "Quickening Charm",
-      "is_intermediate": true,
-      "components": ["void_stone", "energy_booster"],
-      "recipe_cost": 300,
-      "total_cost": 1800,
-      "augment_slots": 3,
-      "roles": ["cdr"],
-      "upgradable_to": "spell_prism"
-    },
-    {
-      "id": "fairys_trinket",
-      "name": "Fairy's Trinket",
-      "is_intermediate": true,
-      "components": ["robe_of_the_magi", "voodoo_mask"],
-      "recipe_cost": 350,
-      "total_cost": 1500,
-      "augment_slots": 3,
-      "roles": ["spell_amp", "lifesteal"],
-      "upgradable_to": "vermillion_robe"
-    },
-    {
-      "id": "keen_optic",
-      "name": "Keen Optic",
-      "is_intermediate": true,
-      "components": ["void_stone", "robe_of_the_magi"],
-      "recipe_cost": 250,
-      "total_cost": 1400,
-      "augment_slots": 3,
-      "roles": ["spell_amp", "cdr"],
-      "upgradable_to": "arcanists_armor"
-    },
-    {
-      "id": "vampire_fangs",
-      "name": "Vampire Fangs",
-      "is_intermediate": true,
-      "components": ["morbid_mask", "voodoo_mask"],
-      "recipe_cost": 300,
-      "total_cost": 1900,
-      "augment_slots": 3,
-      "roles": ["lifesteal"],
-      "upgradable_to": "ristuls_devotion"
-    },
-    {
-      "id": "pelt_of_the_old_wolf",
-      "name": "Pelt of the Old Wolf",
-      "is_intermediate": true,
-      "components": ["belt_of_strength", "ring_of_health"],
-      "recipe_cost": 350,
-      "total_cost": 1500,
-      "augment_slots": 3,
-      "roles": ["tank"],
-      "upgradable_to": "sabatons_of_mordiggian"
-    },
-    {
-      "id": "broom_handle",
-      "name": "Broom Handle",
-      "is_intermediate": true,
-      "components": ["broadsword", "belt_of_strength"],
-      "recipe_cost": 250,
-      "total_cost": 1700,
-      "augment_slots": 3,
-      "roles": ["boss_dps"],
-      "upgradable_to": "princes_knife"
-    },
-    {
-      "id": "enchanted_quiver",
-      "name": "Enchanted Quiver",
-      "is_intermediate": true,
-      "components": ["javelin", "band_of_elvenskin"],
-      "recipe_cost": 350,
-      "total_cost": 1700,
-      "augment_slots": 3,
-      "roles": ["boss_dps"],
-      "upgradable_to": "ballista"
-    },
-    {
-      "id": "spell_prism",
-      "name": "Spell Prism",
-      "is_intermediate": false,
-      "components": ["quickening_charm", "staff_of_wizardry", "point_booster"],
-      "recipe_cost": 600,
-      "total_cost": 4600,
-      "augment_slots": 5,
-      "roles": ["cdr", "spell_amp"],
-      "upgradable_to": null
-    },
-    {
-      "id": "vambrace",
-      "name": "Vambrace",
-      "is_intermediate": false,
-      "components": ["belt_of_strength", "band_of_elvenskin", "robe_of_the_magi"],
-      "recipe_cost": 450,
-      "total_cost": 1800,
-      "augment_slots": 5,
-      "roles": ["tank", "spell_amp"],
-      "upgradable_to": null
-    },
-    {
       "id": "apex",
       "name": "Apex",
+      "gsi_name": "item_dc_apex",
       "is_intermediate": false,
-      "components": ["ultimate_orb", "point_booster"],
-      "recipe_cost": 800,
-      "total_cost": 4800,
-      "augment_slots": 5,
-      "roles": ["boss_dps", "tank"],
-      "upgradable_to": null
-    },
-    {
-      "id": "princes_knife",
-      "name": "Prince's Knife",
-      "is_intermediate": false,
-      "components": ["broom_handle", "blade_of_alacrity", "void_stone"],
-      "recipe_cost": 600,
-      "total_cost": 4000,
-      "augment_slots": 8,
-      "roles": ["boss_dps", "save"],
-      "upgradable_to": null
-    },
-    {
-      "id": "ballista",
-      "name": "Ballista",
-      "is_intermediate": false,
-      "components": ["enchanted_quiver", "demon_edge"],
-      "recipe_cost": 700,
-      "total_cost": 4600,
-      "augment_slots": 5,
-      "roles": ["boss_dps"],
-      "upgradable_to": null
-    },
-    {
-      "id": "treads_of_ermacor",
-      "name": "Treads of Ermacor",
-      "is_intermediate": false,
-      "components": ["boots_of_speed", "gloves_of_haste", "band_of_elvenskin", "ogre_axe"],
-      "recipe_cost": 600,
-      "total_cost": 3000,
-      "augment_slots": 7,
-      "roles": ["boss_dps", "save"],
-      "upgradable_to": null
-    },
-    {
-      "id": "trickster_cloak",
-      "name": "Trickster Cloak",
-      "is_intermediate": false,
-      "components": ["cloak", "shadow_amulet", "talisman_of_evasion"],
-      "recipe_cost": 500,
-      "total_cost": 3600,
-      "augment_slots": 7,
-      "roles": ["save", "tank"],
-      "upgradable_to": null
+      "in_achievement_checklist": true,
+      "components": [
+        "vambrace",
+        "reaver"
+      ],
+      "alt_recipes": [
+        [
+          "vambrace",
+          "reaver"
+        ],
+        [
+          "vambrace",
+          "mystic_staff"
+        ],
+        [
+          "vambrace",
+          "eaglesong"
+        ]
+      ],
+      "recipe_cost": 3000,
+      "total_cost": 7800,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4800 -> 7800; recipe_cost: 800 -> 3000; components: [ultimate_orb+point_booster] -> [vambrace+reaver]; augment_slots legado (5) não copiado — mantido null; roles legado (boss_dps,tank) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
       "id": "arcanists_armor",
       "name": "Arcanist's Armor",
+      "gsi_name": "item_dc_arcanists_armor",
       "is_intermediate": false,
-      "components": ["keen_optic", "platemail", "cloak"],
-      "recipe_cost": 600,
-      "total_cost": 4200,
-      "augment_slots": 7,
-      "roles": ["tank", "save", "spell_amp"],
-      "upgradable_to": null
+      "in_achievement_checklist": true,
+      "components": [
+        "consecrated_wraps",
+        "pipe_of_insight",
+        "buckler"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1500,
+      "total_cost": 8250,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4200 -> 8250; recipe_cost: 600 -> 1500; components: [keen_optic+platemail+cloak] -> [consecrated_wraps+pipe_of_insight+buckler]; augment_slots legado (7) não copiado — mantido null; roles legado (tank,save,spell_amp) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "trident",
-      "name": "Trident",
+      "id": "ballista",
+      "name": "Ballista",
+      "gsi_name": "item_dc_ballista",
       "is_intermediate": false,
-      "components": ["kaya", "sange", "yasha"],
-      "recipe_cost": 1,
-      "total_cost": 6151,
-      "augment_slots": 6,
-      "roles": ["spell_amp", "boss_dps", "tank"],
-      "upgradable_to": null
+      "in_achievement_checklist": true,
+      "components": [
+        "enchanted_quiver",
+        "dragon_lance"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1800,
+      "total_cost": 6500,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4600 -> 6500; recipe_cost: 700 -> 1800; components: [enchanted_quiver+demon_edge] -> [enchanted_quiver+dragon_lance]; augment_slots legado (5) não copiado — mantido null; roles legado (boss_dps) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "vermillion_robe",
-      "name": "Vermillion Robe",
+      "id": "elven_tunic",
+      "name": "Elven Tunic",
+      "gsi_name": "item_dc_elven_tunic",
       "is_intermediate": false,
-      "components": ["fairys_trinket", "vitality_booster", "staff_of_wizardry"],
+      "in_achievement_checklist": true,
+      "components": [
+        "pelt_of_the_old_wolf",
+        "hyperstone",
+        "talisman_of_evasion"
+      ],
+      "alt_recipes": null,
       "recipe_cost": 500,
-      "total_cost": 4000,
-      "augment_slots": 6,
-      "roles": ["spell_amp", "lifesteal"],
-      "upgradable_to": null
+      "total_cost": 5500,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "slippers_of_the_abyss",
-      "name": "Slippers of the Abyss",
-      "is_intermediate": false,
-      "components": ["boots_of_speed", "blade_of_alacrity", "shadow_amulet"],
-      "recipe_cost": 600,
-      "total_cost": 3100,
-      "augment_slots": 6,
-      "roles": ["save", "boss_dps"],
-      "upgradable_to": null
-    },
-    {
-      "id": "book_of_the_dead",
-      "name": "Book of the Dead",
-      "is_intermediate": false,
-      "components": ["mystic_staff", "reaver"],
-      "recipe_cost": 800,
-      "total_cost": 6400,
-      "augment_slots": 2,
-      "roles": ["boss_dps", "tank"],
-      "upgradable_to": null
-    },
-    {
-      "id": "devils_will",
-      "name": "Devil's Will",
-      "is_intermediate": false,
-      "components": ["vampire_fangs", "sacred_relic"],
+      "id": "enchanted_quiver",
+      "name": "Enchanted Quiver",
+      "gsi_name": "item_dc_enchanted_quiver",
+      "is_intermediate": true,
+      "in_achievement_checklist": false,
+      "components": [
+        "broadsword",
+        "staff_of_wizardry"
+      ],
+      "alt_recipes": null,
       "recipe_cost": 700,
-      "total_cost": 6000,
-      "augment_slots": 5,
-      "roles": ["boss_dps", "lifesteal"],
-      "upgradable_to": null
+      "total_cost": 2700,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": [
+        "ballista"
+      ],
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 1700 -> 2700; recipe_cost: 350 -> 700; components: [javelin+band_of_elvenskin] -> [broadsword+staff_of_wizardry]; augment_slots legado (3) não copiado — mantido null; roles legado (boss_dps) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "khanda",
-      "name": "Khanda",
-      "is_intermediate": false,
-      "components": ["crystalys", "point_booster", "staff_of_wizardry"],
-      "recipe_cost": 800,
-      "total_cost": 5000,
-      "augment_slots": 5,
-      "roles": ["spell_amp", "boss_dps"],
-      "upgradable_to": null
-    },
-    {
-      "id": "ristuls_devotion",
-      "name": "Ristul's Devotion",
-      "is_intermediate": false,
-      "components": ["vampire_fangs", "ring_of_health", "staff_of_wizardry"],
-      "recipe_cost": 500,
-      "total_cost": 4100,
-      "augment_slots": 5,
-      "roles": ["lifesteal", "spell_amp", "save"],
-      "upgradable_to": null
-    },
-    {
-      "id": "sabatons_of_mordiggian",
-      "name": "Sabatons of Mordiggian",
-      "is_intermediate": false,
-      "components": ["pelt_of_the_old_wolf", "boots_of_speed", "platemail"],
-      "recipe_cost": 500,
-      "total_cost": 3900,
-      "augment_slots": 5,
-      "roles": ["tank", "lifesteal"],
-      "upgradable_to": null
-    },
-    {
-      "id": "hydras_breath",
-      "name": "Hydra's Breath",
-      "is_intermediate": false,
-      "components": ["enchanted_quiver", "eaglesong"],
-      "recipe_cost": 600,
-      "total_cost": 5100,
-      "augment_slots": 5,
-      "roles": ["boss_dps", "spell_amp"],
-      "upgradable_to": null
-    },
-    {
-      "id": "aggrons_lucky_tibia",
-      "name": "Aggron's Lucky Tibia",
-      "is_intermediate": false,
-      "components": ["ogre_axe", "quickening_charm", "mithril_hammer"],
-      "recipe_cost": 600,
-      "total_cost": 5000,
-      "augment_slots": 5,
-      "roles": ["cdr", "boss_dps"],
-      "upgradable_to": null
-    },
-    {
-      "id": "stygian_desolator",
-      "name": "Stygian Desolator",
-      "is_intermediate": false,
-      "components": ["mithril_hammer", "mithril_hammer", "demon_edge"],
-      "recipe_cost": 700,
-      "total_cost": 6100,
-      "augment_slots": 4,
-      "roles": ["boss_dps"],
-      "upgradable_to": null
-    },
-    {
-      "id": "mirror_shield",
-      "name": "Mirror Shield",
-      "is_intermediate": false,
-      "components": ["ring_of_health", "void_stone", "ultimate_orb"],
-      "recipe_cost": 800,
-      "total_cost": 5000,
-      "augment_slots": 5,
-      "roles": ["save", "tank"],
-      "upgradable_to": null
-    },
-    {
-      "id": "fallen_sky",
-      "name": "Fallen Sky",
-      "is_intermediate": false,
-      "components": ["ogre_axe", "staff_of_wizardry", "void_stone"],
-      "recipe_cost": 1200,
-      "total_cost": 3900,
-      "augment_slots": 5,
-      "roles": ["save", "spell_amp"],
-      "upgradable_to": null
+      "id": "fairys_trinket",
+      "name": "Fairy's Trinket",
+      "gsi_name": "item_dc_fairy_trinket",
+      "is_intermediate": true,
+      "in_achievement_checklist": false,
+      "components": [
+        "fluffy_hat",
+        "mantle_of_intelligence"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 460,
+      "total_cost": 850,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": [
+        "timeless_relic"
+      ],
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 1500 -> 850; recipe_cost: 350 -> 460; components: [robe_of_the_magi+voodoo_mask] -> [fluffy_hat+mantle_of_intelligence]; augment_slots legado (3) não copiado — mantido null; roles legado (spell_amp,lifesteal) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
       "id": "giants_ring",
       "name": "Giant's Ring",
+      "gsi_name": "item_dc_giants_ring",
       "is_intermediate": false,
-      "components": ["reaver", "vitality_booster"],
-      "recipe_cost": 700,
-      "total_cost": 4500,
-      "augment_slots": 5,
-      "roles": ["tank"],
-      "upgradable_to": null
+      "in_achievement_checklist": true,
+      "components": [
+        "ring_of_health",
+        "reaver",
+        "ogre_axe"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1200,
+      "total_cost": 5700,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4500 -> 5700; recipe_cost: 700 -> 1200; components: [reaver+vitality_booster] -> [ring_of_health+reaver+ogre_axe]; augment_slots legado (5) não copiado — mantido null; roles legado (tank) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "ex_machina",
-      "name": "Ex Machina",
+      "id": "havoc_hammer",
+      "name": "Havoc Hammer",
+      "gsi_name": "item_dc_havoc_hammer",
       "is_intermediate": false,
-      "components": ["platemail", "quickening_charm", "hyperstone"],
-      "recipe_cost": 800,
-      "total_cost": 6000,
-      "augment_slots": 5,
-      "roles": ["cdr", "tank"],
-      "upgradable_to": null
+      "in_achievement_checklist": true,
+      "components": [
+        "reaver",
+        "chasm_stone",
+        "mithril_hammer"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 0,
+      "total_cost": 5300,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "pirate_hat",
-      "name": "Pirate Hat",
+      "id": "keen_optic",
+      "name": "Keen Optic",
+      "gsi_name": "item_dc_keen_optic",
+      "is_intermediate": true,
+      "in_achievement_checklist": false,
+      "components": [
+        "sages_mask",
+        "mantle_of_intelligence"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 200,
+      "total_cost": 600,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": [
+        "telescope"
+      ],
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 1400 -> 600; recipe_cost: 250 -> 200; components: [void_stone+robe_of_the_magi] -> [sages_mask+mantle_of_intelligence]; augment_slots legado (3) não copiado — mantido null; roles legado (spell_amp,cdr) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos. Soma dos componentes (175 + 140) + receita (200) = 515g vs total_cost reportado no catálogo = 600g (diferença de 85g preservada sem alteração)."
+      }
+    },
+    {
+      "id": "khanda",
+      "name": "Khanda",
+      "gsi_name": "item_dc_khanda",
       "is_intermediate": false,
-      "components": ["hyperstone", "gloves_of_haste", "claymore"],
+      "in_achievement_checklist": true,
+      "components": [
+        "phylactery",
+        "crystalys"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 0,
+      "total_cost": 4600,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 5000 -> 4600; recipe_cost: 800 -> 0; components: [crystalys+point_booster+staff_of_wizardry] -> [phylactery+crystalys]; augment_slots legado (5) não copiado — mantido null; roles legado (spell_amp,boss_dps) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "minotaur_horn",
+      "name": "Minotaur Horn",
+      "gsi_name": "item_dc_minotaur_horn",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "sange",
+        "vanguard",
+        "wind_lace"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 0,
+      "total_cost": 3925,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "paladin_sword",
+      "name": "Paladin Sword",
+      "gsi_name": "item_dc_paladin_sword",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "sange",
+        "vampire_fangs"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1000,
+      "total_cost": 4950,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos. Soma dos componentes (2000 + 1850) + receita (1000) = 4850g vs total_cost reportado no catálogo = 4950g (diferença de 100g preservada sem alteração)."
+      }
+    },
+    {
+      "id": "penta_edged_sword",
+      "name": "Penta-Edged Sword",
+      "gsi_name": "item_dc_penta_edged_sword",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "broom_handle",
+        "broadsword",
+        "sacred_relic"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1500,
+      "total_cost": 6500,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "quickening_charm",
+      "name": "Quickening Charm",
+      "gsi_name": "item_dc_quickening_charm",
+      "is_intermediate": true,
+      "in_achievement_checklist": false,
+      "components": [
+        "perseverance"
+      ],
+      "alt_recipes": null,
       "recipe_cost": 600,
-      "total_cost": 4400,
-      "augment_slots": 5,
-      "roles": ["boss_dps"],
-      "upgradable_to": null
+      "total_cost": 2000,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": [
+        "spell_prism"
+      ],
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 1800 -> 2000; recipe_cost: 300 -> 600; components: [void_stone+energy_booster] -> [perseverance]; augment_slots legado (3) não copiado — mantido null; roles legado (cdr) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
     },
     {
-      "id": "seer_stone",
-      "name": "Seer Stone",
+      "id": "spell_prism",
+      "name": "Spell Prism",
+      "gsi_name": "item_dc_spell_prism",
       "is_intermediate": false,
-      "components": ["keen_optic", "mystic_staff"],
+      "in_achievement_checklist": true,
+      "components": [
+        "quickening_charm",
+        "ultimate_orb"
+      ],
+      "alt_recipes": null,
       "recipe_cost": 600,
-      "total_cost": 4800,
-      "augment_slots": 5,
-      "roles": ["spell_amp", "cdr"],
-      "upgradable_to": null
+      "total_cost": 5400,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4600 -> 5400; components: [quickening_charm+staff_of_wizardry+point_booster] -> [quickening_charm+ultimate_orb]; augment_slots legado (5) não copiado — mantido null; roles legado (cdr,spell_amp) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "telescope",
+      "name": "Telescope",
+      "gsi_name": "item_dc_telescope",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "keen_optic",
+        "aether_lens",
+        "ultimate_orb"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 0,
+      "total_cost": 5675,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos. Soma dos componentes (600 + 2100 + 2800) + receita (0) = 5500g vs total_cost reportado no catálogo = 5675g (diferença de 175g preservada sem alteração)."
+      }
+    },
+    {
+      "id": "timeless_relic",
+      "name": "Timeless Relic",
+      "gsi_name": "item_dc_timeless_relic",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "fairys_trinket",
+        "mystic_staff"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1000,
+      "total_cost": 4650,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "vambrace",
+      "name": "Vambrace",
+      "gsi_name": "item_dc_vambrace",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "bracer",
+        "bracer"
+      ],
+      "alt_recipes": [
+        [
+          "bracer",
+          "bracer"
+        ],
+        [
+          "null_talisman",
+          "null_talisman"
+        ],
+        [
+          "wraith_band",
+          "wraith_band"
+        ]
+      ],
+      "recipe_cost": 990,
+      "total_cost": 2000,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": [
+        "apex",
+        "treads_of_ermacor"
+      ],
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 1800 -> 2000; recipe_cost: 450 -> 990; components: [belt_of_strength+band_of_elvenskin+robe_of_the_magi] -> [bracer+bracer]; augment_slots legado (5) não copiado — mantido null; roles legado (tank,spell_amp) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "vermillion_robe",
+      "name": "Vermillion Robe",
+      "gsi_name": "item_dc_vermillion_robe",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "radiance",
+        "crimson_guard"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1000,
+      "total_cost": 9425,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4000 -> 9425; recipe_cost: 500 -> 1000; components: [fairys_trinket+vitality_booster+staff_of_wizardry] -> [radiance+crimson_guard]; augment_slots legado (6) não copiado — mantido null; roles legado (spell_amp,lifesteal) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "vindicators_axe",
+      "name": "Vindicator's Axe",
+      "gsi_name": "item_dc_vindicators_axe",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "mask_of_madness",
+        "demon_edge",
+        "yasha"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 250,
+      "total_cost": 6250,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "pelt_of_the_old_wolf",
+      "name": "Pelt of the Old Wolf",
+      "gsi_name": "item_pelt_of_the_old_wolf",
+      "is_intermediate": true,
+      "in_achievement_checklist": false,
+      "components": [
+        "wind_lace",
+        "ring_of_protection",
+        "talisman_of_evasion"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 0,
+      "total_cost": 1700,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": [
+        "elven_tunic"
+      ],
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 1500 -> 1700; recipe_cost: 350 -> 0; components: [belt_of_strength+ring_of_health] -> [wind_lace+ring_of_protection+talisman_of_evasion]; augment_slots legado (3) não copiado — mantido null; roles legado (tank) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "slippers_of_the_abyss",
+      "name": "Slippers of the Abyss",
+      "gsi_name": "item_slippers_of_the_abyss",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "phase_boots",
+        "mask_of_madness",
+        "talisman_of_evasion"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1150,
+      "total_cost": 5800,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 3100 -> 5800; recipe_cost: 600 -> 1150; components: [boots_of_speed+blade_of_alacrity+shadow_amulet] -> [phase_boots+mask_of_madness+talisman_of_evasion]; augment_slots legado (6) não copiado — mantido null; roles legado (save,boss_dps) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos. Soma dos componentes (1450 + 1800 + 1300) + receita (1150) = 5700g vs total_cost reportado no catálogo = 5800g (diferença de 100g preservada sem alteração)."
+      }
+    },
+    {
+      "id": "treads_of_ermacor",
+      "name": "Treads of Ermacor",
+      "gsi_name": "item_treads_of_ermacor",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "power_treads",
+        "vambrace"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 2000,
+      "total_cost": 5400,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 3000 -> 5400; recipe_cost: 600 -> 2000; components: [boots_of_speed+gloves_of_haste+band_of_elvenskin+ogre_axe] -> [power_treads+vambrace]; augment_slots legado (7) não copiado — mantido null; roles legado (boss_dps,save) não copiado — mantido null.",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "watchers_gaze",
+      "name": "Watcher's Gaze",
+      "gsi_name": "item_watchers_gaze",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "desolator",
+        "helm_of_iron_will"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1500,
+      "total_cost": 5975,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (data/legacy/antiques-7.42a.snapshot.json).",
+      "provenance": {
+        "source": "mom.thewondercow.workers.dev/assets/catalog.json (ver 20261220150815) + pacote-ia-midway-of-madness Slide 2",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/24-sniper-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, custo total, custo de receita e presença no bloco Available Antiques confirmados na fonte pública e no Slide 2 do slice. Campos augment_slots e roles permanecem null porque o catálogo público não publica esses atributos."
+      }
+    },
+    {
+      "id": "princes_knife",
+      "name": "Prince's Knife",
+      "gsi_name": "item_dc_princes_knife",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "falcon_blade",
+        "mage_slayer"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 750,
+      "total_cost": 4700,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 4000 -> 4700; recipe_cost: 600 -> 750; components: [broom_handle, blade_of_alacrity, void_stone] -> [falcon_blade, mage_slayer]; augment_slots legado (8) mantido null.",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica). Soma componentes+receita = 4975 vs custo publicado 4700; valor publicado preservado sem ajuste."
+      }
+    },
+    {
+      "id": "trickster_cloak",
+      "name": "Trickster Cloak",
+      "gsi_name": "item_dc_trickster_cloak",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "solar_crest",
+        "glimmer_cape"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1200,
+      "total_cost": 5925,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 3600 -> 5925; recipe_cost: 500 -> 1200; components: [cloak, shadow_amulet, talisman_of_evasion] -> [solar_crest, glimmer_cape]; augment_slots legado (7) mantido null.",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
+      }
+    },
+    {
+      "id": "trident",
+      "name": "Trident",
+      "gsi_name": "item_dc_trident",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "kaya",
+        "sange",
+        "yasha"
+      ],
+      "alt_recipes": [
+        [
+          "kaya",
+          "sange",
+          "yasha"
+        ],
+        [
+          "kaya_and_sange",
+          "yasha"
+        ],
+        [
+          "sange_and_yasha",
+          "kaya"
+        ],
+        [
+          "yasha_and_kaya",
+          "sange"
+        ]
+      ],
+      "recipe_cost": 1000,
+      "total_cost": 7000,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 6151 -> 7000; recipe_cost: 1 -> 1000; components: [kaya, sange, yasha] -> [kaya, sange, yasha]; augment_slots legado (6) mantido null.",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
+      }
+    },
+    {
+      "id": "book_of_the_dead",
+      "name": "Book of the Dead",
+      "gsi_name": "item_necronomicon_4",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "necronomicon_3"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1250,
+      "total_cost": 6450,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 6400 -> 6450; recipe_cost: 800 -> 1250; components: [mystic_staff, reaver] -> [necronomicon_3]; augment_slots legado (2) mantido null.",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
+      }
+    },
+    {
+      "id": "devils_will",
+      "name": "Devil's Will",
+      "gsi_name": "item_dc_devils_will",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "dagon_5"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 1100,
+      "total_cost": 8500,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 6000 -> 8500; recipe_cost: 700 -> 1100; components: [vampire_fangs, sacred_relic] -> [dagon_5]; augment_slots legado (5) mantido null.",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
+      }
     },
     {
       "id": "force_boots",
       "name": "Force Boots",
+      "gsi_name": "item_dc_force_boots",
       "is_intermediate": false,
-      "components": ["boots_of_speed", "staff_of_wizardry", "ring_of_health"],
-      "recipe_cost": 900,
-      "total_cost": 3100,
-      "augment_slots": 5,
-      "roles": ["save"],
-      "upgradable_to": null
+      "in_achievement_checklist": true,
+      "components": [
+        "boots_of_speed",
+        "force_staff",
+        "aether_lens"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 0,
+      "total_cost": 4800,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Divergências vs snapshot 7.42a: total_cost: 3100 -> 4800; recipe_cost: 900 -> 0; components: [boots_of_speed, staff_of_wizardry, ring_of_health] -> [boots_of_speed, force_staff, aether_lens]; augment_slots legado (5) mantido null.",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica)."
+      }
+    },
+    {
+      "id": "wand_of_the_brine",
+      "name": "Wand of the Brine",
+      "gsi_name": "item_wand_of_the_brine",
+      "is_intermediate": false,
+      "in_achievement_checklist": true,
+      "components": [
+        "mystic_staff",
+        "kaya"
+      ],
+      "alt_recipes": null,
+      "recipe_cost": 600,
+      "total_cost": 5500,
+      "augment_slots": null,
+      "roles": null,
+      "upgradable_to": null,
+      "legacy_notes": "Ausente no snapshot legado 7.42a (adicionada no Pré-lote 0).",
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Receita, gsi_name, total_cost e recipe_cost lidos do catálogo público (ant: 1). augment_slots e roles mantidos null (catálogo não publica). Soma componentes+receita = 5400 vs custo publicado 5500; valor publicado preservado sem ajuste."
+      }
     }
   ]
 }

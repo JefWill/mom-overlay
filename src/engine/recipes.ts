@@ -16,13 +16,42 @@ export function getAntiqueById(id: string): AntiqueRecord | undefined {
   return antiqueById.get(id);
 }
 
+export function getBaseItemById(id: string) {
+  return antiquesDb.base_items[id];
+}
+
+const GSI_ITEM_ALIASES: Record<string, string> = {
+  vladmir: "vladmirs_offering",
+  greater_crit: "daedalus",
+  ultimate_scepter: "aghanims_scepter",
+  assault: "assault_cuirass",
+  pers: "perseverance",
+  lesser_crit: "crystalys",
+  eagle: "eaglesong",
+  relic: "sacred_relic",
+  sobi_mask: "sages_mask",
+  mantle: "mantle_of_intelligence",
+  pipe: "pipe_of_insight",
+  fairy_trinket: "fairys_trinket",
+  angels_demise: "khanda",
+  heart: "heart_of_tarrasque",
+  skadi: "skadi",
+  boots: "boots_of_speed",
+  lifesteal: "morbid_mask",
+  gloves: "gloves_of_haste",
+  boots_of_elves: "band_of_elvenskin",
+  robe: "robe_of_the_magi",
+};
+
 export function normalizeItemId(rawName: string): string {
-  return rawName
+  const cleaned = rawName
     .trim()
     .toLowerCase()
     .replace(/^item_/, "")
+    .replace(/^dc_/, "")
     .replace(/[^a-z0-9]+/g, "_")
     .replace(/^_|_$/g, "");
+  return GSI_ITEM_ALIASES[cleaned] ?? cleaned;
 }
 
 /**
@@ -35,7 +64,7 @@ export function expandAntiqueRecipe(
 ): ExpandedRecipeResult | null {
   const normalizedTarget = normalizeItemId(targetId);
   const rootAntique = antiqueById.get(normalizedTarget);
-  if (!rootAntique) {
+  if (!rootAntique || !rootAntique.components || rootAntique.total_cost === null || rootAntique.recipe_cost === null) {
     return null;
   }
 
@@ -61,7 +90,7 @@ export function expandAntiqueRecipe(
     const antique = antiqueById.get(itemId);
     const alreadyOwned = consumeOwned(itemId);
 
-    if (antique && !visited.has(itemId)) {
+    if (antique && antique.components && antique.total_cost !== null && !visited.has(itemId)) {
       const nextVisited = new Set(visited);
       nextVisited.add(itemId);
 
@@ -109,7 +138,7 @@ export function expandAntiqueRecipe(
     visited: Set<string>
   ): RecipeComponentNode => {
     const antique = antiqueById.get(itemId);
-    if (antique && !visited.has(itemId)) {
+    if (antique && antique.components && antique.total_cost !== null && !visited.has(itemId)) {
       const nextVisited = new Set(visited);
       nextVisited.add(itemId);
       return {
@@ -179,9 +208,16 @@ export function getAllComponentIdsForAntique(targetId: string): Set<string> {
     const antique = antiqueById.get(id);
     if (!antique || visited.has(id)) return;
     visited.add(id);
-    for (const comp of antique.components) {
-      result.add(comp);
-      walk(comp, visited);
+    const recipeLists = antique.alt_recipes?.length
+      ? antique.alt_recipes
+      : antique.components
+      ? [antique.components]
+      : [];
+    for (const list of recipeLists) {
+      for (const comp of list) {
+        result.add(comp);
+        walk(comp, visited);
+      }
     }
   };
   walk(normalizeItemId(targetId), new Set());

@@ -1,1115 +1,1194 @@
 {
-  "patch": "7.42a",
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "provenance": {
+    "source": "pacote-ia-midway-of-madness (02-indice-herois.csv + imagens Slide 2/3)",
+    "source_date": "2026-12-20",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "medium",
+    "verification_status": "unverified",
+    "evidence": [
+      "02-indice-herois.csv",
+      "imagens/13-kunkka-slide2.jpg",
+      "imagens/13-kunkka-slide3.jpg",
+      "imagens/15-legion-commander-slide2.jpg",
+      "imagens/15-legion-commander-slide3.jpg",
+      "imagens/24-sniper-slide2.jpg",
+      "imagens/24-sniper-slide3.jpg",
+      "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+    ],
+    "notes": "Roster de 31 heróis reconciliado com o pacote; 12 heróis fantasmas removidos. 10 heróis com allowed_antiques nominalmente verificado (slice: Kunkka 15, Legion Commander 17, Sniper 18; Lote 1: Arc Warden 16, Axe 16, Crystal Maiden 15, Dark Seer 16, Dawnbreaker 18, Dazzle 16, Gyrocopter 16). Os outros 21 heróis permanecem mínimos e unverified."
+  },
   "heroes": [
     {
-      "id": "bex_and_bogg",
-      "gsi_name": "npc_dota_hero_bex_and_bogg",
-      "name": "Bex & Bogg",
-      "attribute": "universal",
-      "starter": true,
-      "unlock_cogs": 0,
+      "id": "arc_warden",
+      "name": "Arc Warden",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_arc_warden",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": [
+        "apex",
+        "ballista",
+        "book_of_the_dead",
+        "enchanted_quiver",
+        "fairys_trinket",
+        "force_boots",
+        "khanda",
+        "paladin_sword",
+        "princes_knife",
+        "quickening_charm",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "trident",
+        "vambrace",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "gatling_core",
+        "flux_capacitor",
+        "double_bubble",
+        "blastfire_wraith",
+        "attunement_core",
+        "flightless_tachi",
+        "slyraks_heart",
+        "shodo_tanto",
+        "lightning_generals_hat",
+        "ball_of_light",
+        "ultimyr_hellchains",
+        "kings_pincer",
+        "side_gunner",
+        "frostburn_skull",
+        "old_pebble",
+        "keen_beacon"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/01-arc-warden-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 12 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/01-arc-warden-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
+    },
+    {
+      "id": "axe",
+      "name": "Axe",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_axe",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
       "allowed_antiques": [
         "apex",
         "arcanists_armor",
-        "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
+        "elven_tunic",
+        "fairys_trinket",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "penta_edged_sword",
+        "quickening_charm",
         "spell_prism",
+        "timeless_relic",
         "treads_of_ermacor",
-        "trickster_cloak",
-        "vambrace"
+        "vambrace",
+        "vermillion_robe"
       ],
-      "exclusive_souvenirs": [
-        "Carnival Fireworks",
-        "Double Trouble",
-        "Bogg's Shield",
-        "Juggling Act"
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "oyo_malt_draught",
+        "fundamental_threads",
+        "trample_claws",
+        "slom_whistle",
+        "veil_of_avernus",
+        "old_pebble",
+        "raging_rotor",
+        "bloody_banner",
+        "executioners_whetstone",
+        "bloody_stew",
+        "aziyog_scythe",
+        "rigwarls_backplate",
+        "fishing_pole",
+        "shadow_priests_chasuble",
+        "calming_mask",
+        "nothl_spear"
       ],
-      "main_pool": [
-        "spell_prism",
-        "trickster_cloak",
-        "arcanists_armor"
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/02-axe-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 12 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/02-axe-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
+    },
+    {
+      "id": "bex_and_bogg",
+      "name": "Bex & Bogg",
+      "aliases": [
+        "Bex"
       ],
-      "flex_pool": [
-        "trickster_cloak",
-        "arcanists_armor",
-        "mirror_shield"
-      ]
+      "gsi_name": null,
+      "gsi_name_confidence": "unknown",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "low",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "ID canônico preservado com alias 'Bex'. gsi_name pendente de captura GSI ao vivo. Fora do vertical slice inicial."
+      }
     },
     {
       "id": "crystal_maiden",
-      "gsi_name": "npc_dota_hero_crystal_maiden",
       "name": "Crystal Maiden",
-      "attribute": "intelligence",
-      "starter": true,
-      "unlock_cogs": 0,
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_crystal_maiden",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
       "allowed_antiques": [
         "apex",
+        "arcanists_armor",
+        "book_of_the_dead",
+        "devils_will",
+        "fairys_trinket",
         "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
-        "seer_stone",
+        "keen_optic",
+        "paladin_sword",
+        "quickening_charm",
         "spell_prism",
+        "telescope",
+        "timeless_relic",
         "trickster_cloak",
         "vambrace",
-        "vermillion_robe"
+        "wand_of_the_brine"
       ],
-      "exclusive_souvenirs": [
-        "Glacial Spire",
-        "Arcane Overflow",
-        "Frostbite Chain",
-        "Freezing Tempest"
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 15,
+      "known_souvenir_ids": [
+        "claszureme_cloak",
+        "gorgons_gem",
+        "stormcrafters_armor",
+        "chaotic_sacrifice",
+        "frostburn_skull",
+        "frosty_locket",
+        "miniature_igloo",
+        "chilling_cane",
+        "arctic_coat",
+        "voodoo_staff",
+        "ball_of_light",
+        "staff_of_the_scion",
+        "bright_feather",
+        "calming_mask",
+        "grand_magus_staff",
+        "frogling_bell"
       ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "trickster_cloak"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/04-crystal-maiden-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (15 = 11 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/04-crystal-maiden-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
     },
     {
       "id": "dark_seer",
-      "gsi_name": "npc_dota_hero_dark_seer",
       "name": "Dark Seer",
-      "attribute": "universal",
-      "starter": true,
-      "unlock_cogs": 0,
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_dark_seer",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
       "allowed_antiques": [
         "apex",
         "arcanists_armor",
-        "force_boots",
-        "mirror_shield",
-        "princes_knife",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "trickster_cloak",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Ion Supernova",
-        "Vacuum Singularity",
-        "Surge Overdrive",
-        "Wall of Mirrors"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "arcanists_armor",
-        "trickster_cloak"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "arcanists_armor",
-        "mirror_shield"
-      ]
-    },
-    {
-      "id": "gyrocopter",
-      "gsi_name": "npc_dota_hero_gyrocopter",
-      "name": "Gyrocopter",
-      "attribute": "agility",
-      "starter": true,
-      "unlock_cogs": 0,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "treads_of_ermacor",
-        "trident",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Flak Barrage",
-        "Homing Swarm",
-        "Rocket Payload",
-        "Call Down Salvo"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "treads_of_ermacor",
-        "hydras_breath"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "hoodwink",
-      "gsi_name": "npc_dota_hero_hoodwink",
-      "name": "Hoodwink",
-      "attribute": "agility",
-      "starter": true,
-      "unlock_cogs": 0,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "princes_knife",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "treads_of_ermacor",
-        "trickster_cloak",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Scurry Grove",
-        "Bandit's Net",
-        "Acorn Ricochet",
-        "Sharpshooter Mark"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "slippers_of_the_abyss",
-        "hydras_breath"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "kunkka",
-      "gsi_name": "npc_dota_hero_kunkka",
-      "name": "Kunkka",
-      "attribute": "strength",
-      "starter": true,
-      "unlock_cogs": 0,
-      "allowed_antiques": [
-        "aggrons_lucky_tibia",
-        "apex",
-        "arcanists_armor",
-        "devils_will",
-        "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Captain's Wheel",
-        "Tiny Boat",
-        "Tidebringer Cleave",
-        "Admiral's Rum"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian"
-      ],
-      "flex_pool": [
-        "arcanists_armor",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "legion_commander",
-      "gsi_name": "npc_dota_hero_legion_commander",
-      "name": "Legion Commander",
-      "attribute": "strength",
-      "starter": true,
-      "unlock_cogs": 0,
-      "allowed_antiques": [
-        "aggrons_lucky_tibia",
-        "apex",
-        "arcanists_armor",
-        "devils_will",
+        "book_of_the_dead",
+        "fairys_trinket",
         "force_boots",
         "giants_ring",
-        "mirror_shield",
-        "sabatons_of_mordiggian",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "quickening_charm",
         "spell_prism",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Stonehall Army",
-        "Press the Advantage",
-        "Duelist's Banner",
-        "Overwhelming Volley"
-      ],
-      "main_pool": [
-        "aggrons_lucky_tibia",
-        "sabatons_of_mordiggian",
-        "arcanists_armor"
-      ],
-      "flex_pool": [
-        "arcanists_armor",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "lina",
-      "gsi_name": "npc_dota_hero_lina",
-      "name": "Lina",
-      "attribute": "intelligence",
-      "starter": true,
-      "unlock_cogs": 0,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "khanda",
-        "mirror_shield",
-        "seer_stone",
-        "spell_prism",
-        "trickster_cloak",
-        "trident",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Fiery Overclock",
-        "Dragon's Breath",
-        "Light Strike Cascade",
-        "Laguna Surge"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "trident"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "timbersaw",
-      "gsi_name": "npc_dota_hero_shredder",
-      "name": "Timbersaw",
-      "attribute": "strength",
-      "starter": true,
-      "unlock_cogs": 0,
-      "allowed_antiques": [
-        "apex",
-        "arcanists_armor",
-        "ex_machina",
-        "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Sawblade Overdrive",
-        "Reactive Fortress",
-        "Whirling Timber",
-        "Chain Detonation"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "ristuls_devotion",
-        "arcanists_armor"
-      ],
-      "flex_pool": [
-        "arcanists_armor",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "largo",
-      "gsi_name": "npc_dota_hero_largo",
-      "name": "Largo",
-      "attribute": "strength",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "arcanists_armor",
-        "force_boots",
-        "mirror_shield",
-        "princes_knife",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "trickster_cloak",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Feast & Grow",
-        "Perfect Rhythm",
-        "Encore Crescendo",
-        "Carnival Stomp"
-      ],
-      "main_pool": [
-        "ristuls_devotion",
-        "spell_prism",
-        "trickster_cloak"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "arcanists_armor",
-        "mirror_shield"
-      ]
-    },
-    {
-      "id": "sniper",
-      "gsi_name": "npc_dota_hero_sniper",
-      "name": "Sniper",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "khanda",
-        "mirror_shield",
-        "princes_knife",
-        "slippers_of_the_abyss",
-        "spell_prism",
+        "timeless_relic",
         "treads_of_ermacor",
-        "trident",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Training Scope",
-        "Rapid Fire",
-        "Shrapnel Curtain",
-        "Headshot Caliber"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "hydras_breath",
-        "spell_prism"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "muerta",
-      "gsi_name": "npc_dota_hero_muerta",
-      "name": "Muerta",
-      "attribute": "intelligence",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "khanda",
-        "mirror_shield",
-        "princes_knife",
-        "spell_prism",
-        "trickster_cloak",
-        "trident",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Veil Harvest",
-        "Ricochet",
-        "Dead Shot Echo",
-        "Calling of the Dead"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "trickster_cloak"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "troll_warlord",
-      "gsi_name": "npc_dota_hero_troll_warlord",
-      "name": "Troll Warlord",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "devils_will",
-        "force_boots",
-        "mirror_shield",
-        "pirate_hat",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "treads_of_ermacor",
-        "trident",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Extended Trance",
-        "Whirling Tempest",
-        "Fervor Frenzy",
-        "Berserker's Roar"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "spell_prism",
-        "sabatons_of_mordiggian"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "snapfire",
-      "gsi_name": "npc_dota_hero_snapfire",
-      "name": "Snapfire",
-      "attribute": "universal",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "arcanists_armor",
-        "ballista",
-        "force_boots",
-        "mirror_shield",
-        "spell_prism",
-        "stygian_desolator",
         "trickster_cloak",
         "vambrace",
-        "vermillion_robe"
+        "wand_of_the_brine"
       ],
-      "exclusive_souvenirs": [
-        "Spread Shooter",
-        "Autocannon Kisses",
-        "Scatterblast Mortar",
-        "Firesnap Cookie Jar"
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "oyo_malt_draught",
+        "stormcrafters_armor",
+        "trample_claws",
+        "chaotic_sacrifice",
+        "aiushthas_pendant",
+        "damathryx_belt",
+        "quantum_knuckles",
+        "ishkafels_kaleidoscope",
+        "pocket_mirror",
+        "frostburn_skull",
+        "ball_of_light",
+        "staff_of_the_scion",
+        "olympian_gauntlets",
+        "veil_of_avernus",
+        "axe_souvenir",
+        "explosive_boots"
       ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "trickster_cloak"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "arcanists_armor",
-        "mirror_shield"
-      ]
-    },
-    {
-      "id": "kez",
-      "gsi_name": "npc_dota_hero_kez",
-      "name": "Kez",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "devils_will",
-        "force_boots",
-        "mirror_shield",
-        "pirate_hat",
-        "princes_knife",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "stygian_desolator",
-        "treads_of_ermacor",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Kazurai Mastery",
-        "Shodo Tempo",
-        "Falcon Flurry",
-        "Raptor Dance"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "spell_prism",
-        "slippers_of_the_abyss"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/05-dark-seer-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 13 finais do catálogo + 3 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/05-dark-seer-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
     },
     {
       "id": "dawnbreaker",
-      "gsi_name": "npc_dota_hero_dawnbreaker",
       "name": "Dawnbreaker",
-      "attribute": "strength",
-      "starter": false,
-      "unlock_cogs": 100,
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_dawnbreaker",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
       "allowed_antiques": [
         "apex",
         "arcanists_armor",
-        "fallen_sky",
-        "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian",
+        "elven_tunic",
+        "fairys_trinket",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "penta_edged_sword",
+        "quickening_charm",
         "spell_prism",
-        "vambrace"
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe",
+        "vindicators_axe",
+        "watchers_gaze"
       ],
-      "exclusive_souvenirs": [
-        "Celestial Beacon",
-        "Starbreaker Impact",
-        "Luminosity Nova",
-        "Hammer of Dawn"
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 18,
+      "known_souvenir_ids": [
+        "gleaming_hammer",
+        "pulsar_explosion",
+        "solar_battery",
+        "oyo_malt_draught",
+        "fundamental_threads",
+        "trample_claws",
+        "slom_whistle",
+        "veil_of_avernus",
+        "old_pebble",
+        "aziyog_scythe",
+        "rigwarls_backplate",
+        "shadow_priests_chasuble",
+        "axe_souvenir",
+        "nishai_totem",
+        "sunward_armor",
+        "xins_flame"
       ],
-      "main_pool": [
-        "spell_prism",
-        "ristuls_devotion",
-        "arcanists_armor"
-      ],
-      "flex_pool": [
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/06-dawnbreaker-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (18 = 14 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/06-dawnbreaker-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
+    },
+    {
+      "id": "dazzle",
+      "name": "Dazzle",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_dazzle",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": [
+        "apex",
         "arcanists_armor",
-        "mirror_shield",
-        "force_boots"
-      ]
+        "book_of_the_dead",
+        "fairys_trinket",
+        "force_boots",
+        "keen_optic",
+        "quickening_charm",
+        "spell_prism",
+        "telescope",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "trickster_cloak",
+        "trident",
+        "vambrace",
+        "wand_of_the_brine",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "claszureme_cloak",
+        "gorgons_gem",
+        "stormcrafters_armor",
+        "chaotic_sacrifice",
+        "aiushthas_pendant",
+        "zaru_kina_cape",
+        "dezun_charm",
+        "gravediggers_cloak",
+        "hexbloom_orchid",
+        "nothl_sigil",
+        "voodoo_staff",
+        "fundamental_threads",
+        "circlet_of_the_omniscience",
+        "frogling_bell",
+        "paragons_hammer",
+        "lightning_generals_hat"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/07-dazzle-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 12 finais do catálogo + 4 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/07-dazzle-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
+    },
+    {
+      "id": "gyrocopter",
+      "name": "Gyrocopter",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_gyrocopter",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": [
+        "apex",
+        "ballista",
+        "elven_tunic",
+        "enchanted_quiver",
+        "fairys_trinket",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "princes_knife",
+        "quickening_charm",
+        "slippers_of_the_abyss",
+        "spell_prism",
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vindicators_axe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 16,
+      "known_souvenir_ids": [
+        "slyraks_heart",
+        "nightsilver_glaive",
+        "strygwyrs_tooth",
+        "rocket_rig",
+        "aviators_radio",
+        "napalm_array",
+        "wingmans_badge",
+        "old_pebble",
+        "jaw_of_the_vile",
+        "keen_beacon",
+        "olympian_gauntlets",
+        "lightning_generals_hat",
+        "zaru_kina_cape",
+        "staff_of_the_scion",
+        "chaotic_sacrifice",
+        "explosive_boots"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-21",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "02-indice-herois.csv",
+          "imagens/08-gyrocopter-slide2.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Lote 1 reconciliado: allowed_antiques (16 = 11 finais do catálogo + 5 intermediárias transitivas) conferido exatamente contra a grade 8 colunas/linha de imagens/08-gyrocopter-slide2.jpg. known_souvenir_ids (16) extraído do pool do catálogo público. attribute, starter e unlock_cogs mantidos null."
+      }
+    },
+    {
+      "id": "hoodwink",
+      "name": "Hoodwink",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_hoodwink",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
       "id": "invoker",
-      "gsi_name": "npc_dota_hero_invoker",
       "name": "Invoker",
-      "attribute": "universal",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "ex_machina",
-        "force_boots",
-        "khanda",
-        "mirror_shield",
-        "princes_knife",
-        "seer_stone",
-        "spell_prism",
-        "trickster_cloak",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Quas Resonance",
-        "Wex Velocity",
-        "Exort Cataclysm",
-        "Aghanim's Grimoire",
-        "Invoke Mastery"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "seer_stone"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_invoker",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
-      "id": "drow_ranger",
-      "gsi_name": "npc_dota_hero_drow_ranger",
-      "name": "Drow Ranger",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "stygian_desolator",
-        "treads_of_ermacor",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Glacier Multishot",
-        "Frost Arrow Volley",
-        "Gust Barrier",
-        "Marksmanship Focus"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "hydras_breath",
-        "slippers_of_the_abyss"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "id": "keeper_of_the_light",
+      "name": "Keeper of the Light",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_keeper_of_the_light",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
-      "id": "juggernaut",
-      "gsi_name": "npc_dota_hero_juggernaut",
-      "name": "Juggernaut",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "devils_will",
-        "force_boots",
-        "mirror_shield",
-        "pirate_hat",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "treads_of_ermacor",
-        "trident",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Blade Fury Vortex",
-        "Healing Totem Aura",
-        "Omnislash Echo",
-        "Critical Dance"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "spell_prism",
-        "sabatons_of_mordiggian"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "id": "kez",
+      "name": "Kez",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_kez",
+      "gsi_name_confidence": "medium",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "gsi_name ainda não confirmado via captura GSI ao vivo. Fora do vertical slice inicial."
+      }
     },
     {
-      "id": "luna",
-      "gsi_name": "npc_dota_hero_luna",
-      "name": "Luna",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
+      "id": "kunkka",
+      "name": "Kunkka",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_kunkka",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
       "allowed_antiques": [
         "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "khanda",
-        "mirror_shield",
-        "spell_prism",
-        "treads_of_ermacor",
-        "trident",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Eclipse Overdrive",
-        "Lucent Cascade",
-        "Moon Glaive Storm",
-        "Lunar Blessing"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "hydras_breath"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "phantom_assassin",
-      "gsi_name": "npc_dota_hero_phantom_assassin",
-      "name": "Phantom Assassin",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "devils_will",
-        "force_boots",
-        "mirror_shield",
-        "pirate_hat",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "stygian_desolator",
-        "treads_of_ermacor",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Coup de Grace Chain",
-        "Fan of Daggers",
-        "Blur Phantom",
-        "Strike Ambush"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "stygian_desolator",
-        "slippers_of_the_abyss"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "queen_of_pain",
-      "gsi_name": "npc_dota_hero_queenofpain",
-      "name": "Queen of Pain",
-      "attribute": "intelligence",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "force_boots",
-        "khanda",
-        "mirror_shield",
-        "princes_knife",
-        "ristuls_devotion",
-        "seer_stone",
-        "spell_prism",
-        "trickster_cloak",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Sonic Crescendo",
-        "Scream Nova",
-        "Shadow Strike Spread",
-        "Blink Torment"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "ristuls_devotion",
-        "vermillion_robe"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "sand_king",
-      "gsi_name": "npc_dota_hero_sand_king",
-      "name": "Sand King",
-      "attribute": "universal",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "arcanists_armor",
-        "fallen_sky",
-        "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Epicenter Quake",
-        "Sand Storm Vortex",
-        "Caustic Chain",
-        "Burrow Ambush"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "arcanists_armor",
-        "ristuls_devotion"
-      ],
-      "flex_pool": [
-        "arcanists_armor",
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "slark",
-      "gsi_name": "npc_dota_hero_slark",
-      "name": "Slark",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "devils_will",
-        "force_boots",
-        "mirror_shield",
-        "pirate_hat",
-        "princes_knife",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "treads_of_ermacor",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Essence Harvest",
-        "Dark Pact Surge",
-        "Pounce Snare",
-        "Shadow Barrage"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "slippers_of_the_abyss",
-        "spell_prism"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "sven",
-      "gsi_name": "npc_dota_hero_sven",
-      "name": "Sven",
-      "attribute": "strength",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "aggrons_lucky_tibia",
-        "apex",
-        "devils_will",
-        "force_boots",
+        "fairys_trinket",
         "giants_ring",
-        "mirror_shield",
-        "sabatons_of_mordiggian",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "penta_edged_sword",
+        "quickening_charm",
+        "slippers_of_the_abyss",
         "spell_prism",
-        "stygian_desolator",
-        "vambrace"
+        "timeless_relic",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe",
+        "watchers_gaze"
       ],
-      "exclusive_souvenirs": [
-        "God's Cleave",
-        "Storm Hammer Echo",
-        "Warcry Bastion",
-        "Great Cleave Arc"
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 15,
+      "known_souvenir_ids": [
+        "axe_souvenir",
+        "captains_wheel",
+        "ball_of_light",
+        "skeletal_grimoire",
+        "old_pebble",
+        "rigwarls_backplate",
+        "grand_magus_staff",
+        "phoenix_ash",
+        "nishai_totem",
+        "explosive_boots",
+        "yurneros_katana",
+        "snowball_from_cobalt",
+        "aggrons_lucky_tibia",
+        "tiny_boat",
+        "fishing_pole"
       ],
-      "main_pool": [
-        "sabatons_of_mordiggian",
-        "stygian_desolator",
-        "giants_ring"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide2.jpg",
+          "imagens/13-kunkka-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Vertical slice + Fase A+B: pool nominal allowed_antiques (15 = 12 finais + 3 sub-antiguidades) verificado 1-a-1 contra catalog.json e recorte ampliado do Slide 2 (grade de 8 colunas: 8+7=15; corrige contagem anterior não ampliada de 14). Campos attribute, starter e unlock_cogs seguem null até verificação primária."
+      }
     },
     {
-      "id": "templar_assassin",
-      "gsi_name": "npc_dota_hero_templar_assassin",
-      "name": "Templar Assassin",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
+      "id": "largo",
+      "name": "Largo",
+      "aliases": [],
+      "gsi_name": null,
+      "gsi_name_confidence": "unknown",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "low",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "gsi_name pendente de captura GSI ao vivo. Fora do vertical slice inicial."
+      }
+    },
+    {
+      "id": "legion_commander",
+      "name": "Legion Commander",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_legion_commander",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": [
+        "apex",
+        "arcanists_armor",
+        "elven_tunic",
+        "giants_ring",
+        "havoc_hammer",
+        "minotaur_horn",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "penta_edged_sword",
+        "quickening_charm",
+        "slippers_of_the_abyss",
+        "spell_prism",
+        "treads_of_ermacor",
+        "vambrace",
+        "vermillion_robe",
+        "vindicators_axe",
+        "watchers_gaze"
+      ],
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 17,
+      "known_souvenir_ids": [
+        "veil_of_avernus",
+        "stonehall_gauntlet",
+        "shadow_priests_chasuble",
+        "bronze_legion_emblem",
+        "commanders_warhorn",
+        "pyrebrand",
+        "yurneros_katana",
+        "fishing_pole",
+        "spectral_prowlers",
+        "phoenix_ash",
+        "rigwarls_backplate",
+        "trample_claws",
+        "flightless_tachi",
+        "aggrons_lucky_tibia",
+        "zaru_kina_cape"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide2.jpg",
+          "imagens/15-legion-commander-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Vertical slice + Fase A+B: pool nominal allowed_antiques (17 = 14 finais + 3 sub-antiguidades) verificado 1-a-1 contra catalog.json e recorte ampliado do Slide 2 (grade de 8 colunas: 8+8+1=17; corrige contagem anterior não ampliada de 15). Campos attribute, starter e unlock_cogs seguem null até verificação primária."
+      }
+    },
+    {
+      "id": "lina",
+      "name": "Lina",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_lina",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "marci",
+      "name": "Marci",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_marci",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_mars",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "mirana",
+      "name": "Mirana",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_mirana",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "muerta",
+      "name": "Muerta",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_muerta",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_oracle",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "snapfire",
+      "name": "Snapfire",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_snapfire",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "sniper",
+      "name": "Sniper",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_sniper",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
       "allowed_antiques": [
         "apex",
         "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "princes_knife",
+        "elven_tunic",
+        "enchanted_quiver",
+        "fairys_trinket",
+        "keen_optic",
+        "khanda",
+        "paladin_sword",
+        "pelt_of_the_old_wolf",
+        "quickening_charm",
         "slippers_of_the_abyss",
         "spell_prism",
-        "stygian_desolator",
+        "telescope",
+        "timeless_relic",
         "treads_of_ermacor",
-        "vambrace"
+        "vambrace",
+        "vindicators_axe",
+        "watchers_gaze"
       ],
-      "exclusive_souvenirs": [
-        "Psi Blades Pierce",
-        "Refraction Fortress",
-        "Meld Ambush",
-        "Psionic Detonation"
+      "allowed_antiques_status": "verified",
+      "allowed_antiques_count_observed": 18,
+      "known_souvenir_ids": [
+        "zaru_kina_cape",
+        "chaotic_sacrifice",
+        "gatling_core",
+        "training_scope",
+        "side_gunner",
+        "paragons_hammer",
+        "skeletal_grimoire",
+        "voodoo_staff",
+        "flightless_tachi",
+        "jaw_of_the_vile",
+        "frostburn_skull",
+        "gorgons_gem",
+        "nightsilver_glaive",
+        "slyraks_heart"
       ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "stygian_desolator",
-        "hydras_breath"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness + mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide2.jpg",
+          "imagens/24-sniper-slide3.jpg",
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)"
+        ],
+        "notes": "Vertical slice + Fase A+B: pool nominal allowed_antiques (18 = 12 finais + 6 sub-antiguidades) verificado 1-a-1 contra catalog.json e recorte ampliado do Slide 2 (grade de 8 colunas: 8+8+2=18; corrige contagem anterior não ampliada de 16). Campos attribute, starter e unlock_cogs seguem null até verificação primária."
+      }
+    },
+    {
+      "id": "spirit_breaker",
+      "name": "Spirit Breaker",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_spirit_breaker",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "techies",
+      "name": "Techies",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_techies",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "timbersaw",
+      "name": "Timbersaw",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_shredder",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
+    },
+    {
+      "id": "troll_warlord",
+      "name": "Troll Warlord",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_troll_warlord",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
       "id": "ursa",
-      "gsi_name": "npc_dota_hero_ursa",
       "name": "Ursa",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "devils_will",
-        "force_boots",
-        "giants_ring",
-        "mirror_shield",
-        "pirate_hat",
-        "sabatons_of_mordiggian",
-        "spell_prism",
-        "treads_of_ermacor",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Fury Swipes Stack",
-        "Enrage Unstoppable",
-        "Earthshock Tremor",
-        "Overpower Flurry"
-      ],
-      "main_pool": [
-        "sabatons_of_mordiggian",
-        "treads_of_ermacor",
-        "giants_ring"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_ursa",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
-      "id": "viper",
-      "gsi_name": "npc_dota_hero_viper",
-      "name": "Viper",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "arcanists_armor",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "ristuls_devotion",
-        "spell_prism",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Nethertoxin Melt",
-        "Poison Attack Pandemic",
-        "Corrosive Shell",
-        "Viper Strike Burst"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "arcanists_armor"
-      ],
-      "flex_pool": [
-        "arcanists_armor",
-        "mirror_shield",
-        "force_boots"
-      ]
+      "id": "venomancer",
+      "name": "Venomancer",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_venomancer",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
-      "id": "weaver",
-      "gsi_name": "npc_dota_hero_weaver",
-      "name": "Weaver",
-      "attribute": "agility",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "princes_knife",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "stygian_desolator",
-        "treads_of_ermacor",
-        "vambrace"
-      ],
-      "exclusive_souvenirs": [
-        "Geminate Swarm",
-        "Shukuchi Trail",
-        "Time Lapse Anchor",
-        "Beetle Armor Shred"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "slippers_of_the_abyss",
-        "hydras_breath"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
+      "id": "void_spirit",
+      "name": "Void Spirit",
+      "aliases": [],
+      "gsi_name": "npc_dota_hero_void_spirit",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "Fora do vertical slice inicial; atributos, souvenirs, unlock_cogs e allowed_antiques ainda não verificados."
+      }
     },
     {
       "id": "windranger",
-      "gsi_name": "npc_dota_hero_windrunner",
       "name": "Windranger",
-      "attribute": "universal",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "ballista",
-        "force_boots",
-        "hydras_breath",
-        "mirror_shield",
-        "princes_knife",
-        "slippers_of_the_abyss",
-        "spell_prism",
-        "treads_of_ermacor",
-        "trident",
-        "vambrace"
+      "aliases": [
+        "Windrunner"
       ],
-      "exclusive_souvenirs": [
-        "Focus Fire Barrage",
-        "Powershot Piercer",
-        "Windrun Gale",
-        "Shackleshot Tether"
-      ],
-      "main_pool": [
-        "treads_of_ermacor",
-        "hydras_breath",
-        "spell_prism"
-      ],
-      "flex_pool": [
-        "mirror_shield",
-        "force_boots"
-      ]
-    },
-    {
-      "id": "witch_doctor",
-      "gsi_name": "npc_dota_hero_witch_doctor",
-      "name": "Witch Doctor",
-      "attribute": "intelligence",
-      "starter": false,
-      "unlock_cogs": 100,
-      "allowed_antiques": [
-        "apex",
-        "book_of_the_dead",
-        "force_boots",
-        "mirror_shield",
-        "ristuls_devotion",
-        "spell_prism",
-        "trickster_cloak",
-        "vambrace",
-        "vermillion_robe"
-      ],
-      "exclusive_souvenirs": [
-        "Death Ward Carnival",
-        "Maledict Cascade",
-        "Paralyzing Cask Bounce",
-        "Voodoo Restoration"
-      ],
-      "main_pool": [
-        "spell_prism",
-        "vermillion_robe",
-        "trickster_cloak"
-      ],
-      "flex_pool": [
-        "trickster_cloak",
-        "mirror_shield",
-        "force_boots"
-      ]
+      "gsi_name": "npc_dota_hero_windrunner",
+      "gsi_name_confidence": "high",
+      "attribute": null,
+      "starter": null,
+      "unlock_cogs": null,
+      "allowed_antiques": null,
+      "allowed_antiques_status": "unverified",
+      "allowed_antiques_count_observed": null,
+      "known_souvenir_ids": [],
+      "provenance": {
+        "source": "02-indice-herois.csv",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "medium",
+        "verification_status": "unverified",
+        "evidence": [
+          "02-indice-herois.csv"
+        ],
+        "notes": "ID canônico preservado com alias 'Windrunner'. Fora do vertical slice inicial."
+      }
     }
   ]
 }

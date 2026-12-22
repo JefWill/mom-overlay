@@ -80,8 +80,12 @@ export function StrangeExchangeTab() {
           className="flex w-full items-center justify-center gap-1.5 rounded bg-carnival-gold px-3 py-1.5 text-[11px] font-bold text-carnival-bg hover:bg-amber-300"
         >
           <Sparkles className="h-3.5 w-3.5" />
-          Aplicar Ordem Ótima ({optimal.spentPoints}/{strangeExchangePoints} pts)
+          Aplicar recomendação empírica ({optimal.spentPoints}/{strangeExchangePoints} pts)
         </button>
+
+        <p className="rounded border border-carnival-border/70 bg-carnival-bg/70 px-2 py-1 text-[9.5px] leading-snug text-carnival-muted">
+          {optimal.layerNote}
+        </p>
 
         <label className="flex cursor-pointer items-center gap-2 text-[10px] text-carnival-muted">
           <input

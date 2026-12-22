@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 
 pub const GSI_CFG_FILENAME: &str = "gamestate_integration_mom_overlay.cfg";
 pub const STEAM_LAUNCH_OPTION: &str = "-gamestateintegration";
+pub const DEFAULT_GSI_TOKEN: &str = "mom_overlay_local_v1";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GsiInstallResult {
@@ -14,8 +15,8 @@ pub struct GsiInstallResult {
     pub message: String,
 }
 
-/// Gera o conteúdo oficial do arquivo GSI para o Dota 2 com buffer "0.1".
-pub fn build_gsi_cfg_content(port: u16) -> String {
+/// Gera o conteúdo oficial do arquivo GSI para o Dota 2 usando o token efetivo configurado.
+pub fn build_gsi_cfg_content(port: u16, token: &str) -> String {
     format!(
         r#""Midway of Madness Overlay"
 {{
@@ -35,7 +36,7 @@ pub fn build_gsi_cfg_content(port: u16) -> String {
     }}
     "auth"
     {{
-        "token"         "mom_overlay_local_v1"
+        "token"         "{token}"
     }}
 }}
 "#
@@ -59,9 +60,9 @@ pub fn detect_dota2_root() -> Option<PathBuf> {
 }
 
 /// Instala o arquivo `gamestate_integration_mom_overlay.cfg` dentro de
-/// `<dota_root>/game/dota/cfg/gamestate_integration/`.
-pub fn install_gsi_cfg(custom_dota_root: Option<&str>, port: u16) -> GsiInstallResult {
-    let cfg_content = build_gsi_cfg_content(port);
+/// `<dota_root>/game/dota/cfg/gamestate_integration/` usando o token efetivo configurado.
+pub fn install_gsi_cfg(custom_dota_root: Option<&str>, port: u16, token: &str) -> GsiInstallResult {
+    let cfg_content = build_gsi_cfg_content(port, token);
 
     let target_root = match custom_dota_root.map(str::trim).filter(|s| !s.is_empty()) {
         Some(custom) => Some(PathBuf::from(custom)),
@@ -131,7 +132,7 @@ mod tests {
 
     #[test]
     fn builds_valid_gsi_cfg_content() {
-        let cfg = build_gsi_cfg_content(4099);
+        let cfg = build_gsi_cfg_content(4099, "custom_tok_42");
         assert!(cfg.contains("\"http://127.0.0.1:4099\""));
         assert!(cfg.contains("\"buffer\"        \"0.1\""));
         assert!(cfg.contains("\"provider\"      \"1\""));
@@ -140,7 +141,25 @@ mod tests {
         assert!(cfg.contains("\"hero\"          \"1\""));
         assert!(cfg.contains("\"abilities\"     \"1\""));
         assert!(cfg.contains("\"items\"         \"1\""));
-        assert!(cfg.contains("\"token\"         \"mom_overlay_local_v1\""));
+        assert!(cfg.contains("\"token\"         \"custom_tok_42\""));
+        assert!(!cfg.contains(DEFAULT_GSI_TOKEN));
+    }
+
+    #[test]
+    fn install_gsi_cfg_writes_exact_effective_token() {
+        let temp_root = std::env::temp_dir().join(format!(
+            "mom_overlay_gsi_test_{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&temp_root);
+        let result = install_gsi_cfg(temp_root.to_str(), 4123, "my_secret_token_99");
+        assert!(result.success);
+        let installed = PathBuf::from(result.installed_path.expect("installed_path"));
+        let disk_content = fs::read_to_string(&installed).expect("ler cfg gravado");
+        assert_eq!(disk_content, build_gsi_cfg_content(4123, "my_secret_token_99"));
+        assert!(disk_content.contains("\"token\"         \"my_secret_token_99\""));
+        assert!(!disk_content.contains(DEFAULT_GSI_TOKEN));
+        let _ = fs::remove_dir_all(&temp_root);
     }
 
     #[test]

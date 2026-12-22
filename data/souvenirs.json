@@ -1,0 +1,1812 @@
+{
+  "schema_version": 2,
+  "patch": "2026-12-09",
+  "provenance": {
+    "source": "pacote-ia-midway-of-madness (imagens Slide 3 de Kunkka, Legion Commander e Sniper)",
+    "source_date": "2026-12-18",
+    "patch": "2026-12-09",
+    "event": "Midway of Madness",
+    "confidence": "high",
+    "verification_status": "verified_from_image",
+    "evidence": [
+      "imagens/13-kunkka-slide3.jpg",
+      "imagens/15-legion-commander-slide3.jpg",
+      "imagens/24-sniper-slide3.jpg"
+    ],
+    "notes": "Catálogo determinístico mínimo dos souvenirs observados visualmente nos 3 heróis do vertical slice. Campo scope permanece 'unknown' porque os slides não comprovam exclusividade global nos outros 28 heróis."
+  },
+  "souvenirs": [
+    {
+      "id": "axe_souvenir",
+      "name": "Axe",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "dark_seer",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "captains_wheel",
+      "name": "Captain's Wheel",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "ball_of_light",
+      "name": "Ball of Light",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "arc_warden",
+        "crystal_maiden",
+        "dark_seer"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "skeletal_grimoire",
+      "name": "Skeletal Grimoire",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "sniper"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg",
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "old_pebble",
+      "name": "Old Pebble",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "arc_warden",
+        "axe",
+        "dawnbreaker",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "rigwarls_backplate",
+      "name": "Rigwarl's Backplate",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "legion_commander",
+        "axe",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg",
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "grand_magus_staff",
+      "name": "Grand Magus Staff",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "phoenix_ash",
+      "name": "Phoenix Ash",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg",
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "nishai_totem",
+      "name": "Nishai Totem",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "explosive_boots",
+      "name": "Explosive Boots",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "dark_seer",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "yurneros_katana",
+      "name": "Yurnero's Katana",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg",
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "snowball_from_cobalt",
+      "name": "Snowball from Cobalt",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "aggrons_lucky_tibia",
+      "name": "Aggron's Lucky Tibia",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg",
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "tiny_boat",
+      "name": "Tiny Boat",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "fishing_pole",
+      "name": "Fishing Pole",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "kunkka",
+        "legion_commander",
+        "axe"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/13-kunkka-slide3.jpg",
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "veil_of_avernus",
+      "name": "Veil of Avernus",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander",
+        "axe",
+        "dark_seer",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "stonehall_gauntlet",
+      "name": "Stonehall Gauntlet",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "shadow_priests_chasuble",
+      "name": "Shadow Priest's Chasuble",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander",
+        "axe",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "bronze_legion_emblem",
+      "name": "Bronze Legion Emblem",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "commanders_warhorn",
+      "name": "Commander's Warhorn",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "pyrebrand",
+      "name": "Pyrebrand",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "spectral_prowlers",
+      "name": "Spectral Prowlers",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "trample_claws",
+      "name": "Trample Claws",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander",
+        "axe",
+        "dark_seer",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "flightless_tachi",
+      "name": "Flightless Tachi",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander",
+        "sniper",
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg",
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "zaru_kina_cape",
+      "name": "Zaru'Kina Cape",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "legion_commander",
+        "sniper",
+        "dazzle",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/15-legion-commander-slide3.jpg",
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "chaotic_sacrifice",
+      "name": "Chaotic Sacrifice",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "gatling_core",
+      "name": "Gatling Core",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "training_scope",
+      "name": "Training Scope",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "side_gunner",
+      "name": "Side Gunner",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "paragons_hammer",
+      "name": "Paragon's Hammer",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "voodoo_staff",
+      "name": "Voodoo Staff",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "crystal_maiden",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "jaw_of_the_vile",
+      "name": "Jaw of the Vile",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "frostburn_skull",
+      "name": "Frostburn Skull",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "arc_warden",
+        "crystal_maiden",
+        "dark_seer"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "gorgons_gem",
+      "name": "Gorgon's Gem",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "crystal_maiden",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "nightsilver_glaive",
+      "name": "Nightsilver Glaive",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "slyraks_heart",
+      "name": "Slyrak's Heart",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "sniper",
+        "arc_warden",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "pacote-ia-midway-of-madness",
+        "source_date": "2026-12-18",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_from_image",
+        "evidence": [
+          "imagens/24-sniper-slide3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "flux_capacitor",
+      "name": "Flux Capacitor",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_flux_repulsor. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "double_bubble",
+      "name": "Double Bubble",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_double_bubble. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "blastfire_wraith",
+      "name": "Blastfire Wraith",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_blastfire_wraith. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "attunement_core",
+      "name": "Attunement Core",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_attunement_core. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "shodo_tanto",
+      "name": "Shodo Tanto",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_mark. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "lightning_generals_hat",
+      "name": "Lightning General's Hat",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden",
+        "dazzle",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_overload. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "ultimyr_hellchains",
+      "name": "Ultimyr Hellchains",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_fatal_bonds. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "kings_pincer",
+      "name": "King's Pincer",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_caustic_finale. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "keen_beacon",
+      "name": "Keen Beacon",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "arc_warden",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/01-arc-warden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_deploy_turrets. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "oyo_malt_draught",
+      "name": "Oyo Malt Draught",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe",
+        "dark_seer",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_oyo_malt_draught. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "fundamental_threads",
+      "name": "Fundamental Threads",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe",
+        "dawnbreaker",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_tether. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "slom_whistle",
+      "name": "Slom Whistle",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_wild_raptors. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "raging_rotor",
+      "name": "Raging Rotor",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_raging_rotor. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "bloody_banner",
+      "name": "Bloody Banner",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_red_mist_war_drum. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "executioners_whetstone",
+      "name": "Executioner's Whetstone",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_executioners_whetstone. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "bloody_stew",
+      "name": "Bloody Stew",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_bloody_stew. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "aziyog_scythe",
+      "name": "Aziyog Scythe",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe",
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_dark_rift_scythe. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "calming_mask",
+      "name": "Calming Mask",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe",
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_healing_ward. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "nothl_spear",
+      "name": "Nothl Spear",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "axe"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/02-axe-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_berserkers_blood. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "claszureme_cloak",
+      "name": "Claszureme Cloak",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_clasureme_cloak. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "stormcrafters_armor",
+      "name": "Stormcrafter's Armor",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden",
+        "dark_seer",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_stormcrafters_armor. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "frosty_locket",
+      "name": "Frosty Locket",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_frosty_locket. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "miniature_igloo",
+      "name": "Miniature Igloo",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_miniature_igloo. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "chilling_cane",
+      "name": "Chilling Cane",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_chilling_cane. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "arctic_coat",
+      "name": "Arctic Coat",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_arctic_coat. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "staff_of_the_scion",
+      "name": "Staff of the Scion",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden",
+        "dark_seer",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_arcane_bolt. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "bright_feather",
+      "name": "Bright Feather",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_sun_beam. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "frogling_bell",
+      "name": "Frogling Bell",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "crystal_maiden",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/04-crystal-maiden-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_froglings. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "aiushthas_pendant",
+      "name": "Aiushtha's Pendant",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dark_seer",
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/05-dark-seer-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_holy_persuasion. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "damathryx_belt",
+      "name": "Damathryx' Belt",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dark_seer"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/05-dark-seer-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_damathryx_belt. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "quantum_knuckles",
+      "name": "Quantum Knuckles",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dark_seer"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/05-dark-seer-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_quantum_knuckles. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "ishkafels_kaleidoscope",
+      "name": "Ishkafel's Kaleidoscope",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dark_seer"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/05-dark-seer-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_ishkafels_kaleidoscope. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "pocket_mirror",
+      "name": "Pocket Mirror",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dark_seer"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/05-dark-seer-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_pocket_mirror. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "olympian_gauntlets",
+      "name": "Olympian Gauntlets",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dark_seer",
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/05-dark-seer-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_lightning_hands. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "gleaming_hammer",
+      "name": "Gleaming Hammer",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/06-dawnbreaker-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_gleaming_hammer. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "pulsar_explosion",
+      "name": "Pulsar Explosion",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/06-dawnbreaker-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_pulsar_explosion. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "solar_battery",
+      "name": "Solar Battery",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/06-dawnbreaker-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_solar_battery. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "sunward_armor",
+      "name": "Sunward Armor",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/06-dawnbreaker-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_sunward_armor. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "xins_flame",
+      "name": "Xin's Flame",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dawnbreaker"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/06-dawnbreaker-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_fire_remnant. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "dezun_charm",
+      "name": "Dezun Charm",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/07-dazzle-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_dezun_charm. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "gravediggers_cloak",
+      "name": "Gravedigger's Cloak",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/07-dazzle-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_gravediggers_cloak. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "hexbloom_orchid",
+      "name": "Hexbloom Orchid",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/07-dazzle-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_hexbloom_orchid. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "nothl_sigil",
+      "name": "Nothl Sigil",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/07-dazzle-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_nothl_sigil. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "circlet_of_the_omniscience",
+      "name": "Circlet of the Omniscience",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "dazzle"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/07-dazzle-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_purification. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "strygwyrs_tooth",
+      "name": "Strygwyr's Tooth",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/08-gyrocopter-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_strygwyrs_tooth. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "rocket_rig",
+      "name": "Rocket Rig",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/08-gyrocopter-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_rocket_rig. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "aviators_radio",
+      "name": "Aviator's Radio",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/08-gyrocopter-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_aviators_radio. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "napalm_array",
+      "name": "Napalm Array",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/08-gyrocopter-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_napalm_array. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    },
+    {
+      "id": "wingmans_badge",
+      "name": "Wingman's Badge",
+      "scope": "unknown",
+      "observed_hero_ids": [
+        "gyrocopter"
+      ],
+      "provenance": {
+        "source": "https://mom.thewondercow.workers.dev/assets/catalog.json",
+        "source_date": "2026-12-20",
+        "patch": "2026-12-09",
+        "event": "Midway of Madness",
+        "confidence": "high",
+        "verification_status": "verified_public_tracker",
+        "evidence": [
+          "https://mom.thewondercow.workers.dev/assets/catalog.json (ver: 20261220150815)",
+          "imagens/08-gyrocopter-slide2.jpg"
+        ],
+        "notes": "Chave no catálogo público: item_dark_carnival_relic_wingmans_badge. Campo scope mantido 'unknown' até cobertura dos 31 heróis."
+      }
+    }
+  ]
+}

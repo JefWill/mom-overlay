@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import {
   fetchAppConfig,
   fetchGsiSnapshot,
+  fetchTemplatesDiagnostics,
   fetchVisionRois,
   fetchWindowState,
   subscribeOverlayEvents,
@@ -24,6 +25,7 @@ export default function App() {
     setConfig,
     setGsi,
     setRois,
+    setTemplatesDiagnostics,
     setActiveTab,
     setLastVisionScan,
   } = useOverlayStore();
@@ -34,6 +36,7 @@ export default function App() {
     fetchAppConfig().then((c) => mounted && setConfig(c));
     fetchGsiSnapshot().then((snap) => mounted && setGsi(snap));
     fetchVisionRois().then((loaded) => mounted && loaded.length > 0 && setRois(loaded));
+    fetchTemplatesDiagnostics().then((diag) => mounted && setTemplatesDiagnostics(diag));
 
     let unlisten = () => {};
     subscribeOverlayEvents({
@@ -53,7 +56,15 @@ export default function App() {
       mounted = false;
       unlisten();
     };
-  }, [setActiveTab, setConfig, setGsi, setLastVisionScan, setRois, setWindowState]);
+  }, [
+    setActiveTab,
+    setConfig,
+    setGsi,
+    setLastVisionScan,
+    setRois,
+    setTemplatesDiagnostics,
+    setWindowState,
+  ]);
 
   const handleManualVisionTrigger = async () => {
     const result = await triggerVisionScan(rois);
